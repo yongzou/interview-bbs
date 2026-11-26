@@ -8,10 +8,10 @@ export function createMcpServer(): McpServer {
     version: '1.0.0',
   });
 
-  // 1. search_experiences: 结构化面经查询 (只出题目，不包含任何社区杂质或日期标签)
+  // 1. search_experiences: 结构化面经查询 (直接返回真实考题与追问，绝无 UUID 或多余元信息)
   server.tool(
     'search_experiences',
-    '搜索各大厂真实面试题目。支持按公司、标准职位（如 Software Engineer / SWE / 码农）、考点或时间区间过滤。只返回纯粹题目本身与核心考察点，零杂质。',
+    '搜索各大厂真实面试题目。支持按公司、岗位（如 Software Engineer / SWE / 码农）、考点或时间区间过滤。直接返回纯粹的题目描述、各轮次考点与面试官追问。',
     {
       company: z.string().optional().describe('目标公司名，如 google, meta, openai, anthropic, nvidia'),
       role: z.string().optional().describe('标准岗位类型，如 Software Engineer, SWE, 码农, Machine Learning Engineer, Mobile Engineer'),
@@ -37,19 +37,23 @@ export function createMcpServer(): McpServer {
         };
       }
 
-      // 遵循用户第一性要求：
-      // 1. 不写面试日期！
-      // 2. 职位一律通用化 (General Role)！
-      // 3. 核心只展示题目本身与考察点！
+      // 彻底去掉 UUID 和多余指令，直接展示真题内容与追问！
       const formatted = res.items.map((item, idx) => {
-        const questionsList = item.questions.map((q) => `  * ${q}`).join('\n');
         const roleStr = item.level ? `${item.role} (${item.level})` : item.role;
 
+        // 拼接各轮次的题目与追问
+        const roundsContent = item.rounds
+          .map((r) => {
+            const qs = r.questions.map((q) => `  * ${q}`).join('\n');
+            const fus = r.follow_ups?.length
+              ? `\n  * **面试官追问**: ` + r.follow_ups.join('；')
+              : '';
+            return `- **${r.name}**:\n${qs}${fus}`;
+          })
+          .join('\n');
+
         return `### ${idx + 1}. [${item.company.toUpperCase()}] ${roleStr}
-- **题目**:
-${questionsList}
-- **概述**: ${item.summary}
-- **查看完整轮次追问 ID**: \`${item.id}\``;
+${roundsContent}`;
       });
 
       let header = submitter_id
@@ -88,11 +92,10 @@ ${questionsList}
       const created = await addExperience(args);
 
       let msg = `✅ 题目已成功录入公开知识库！\n\n`;
-      msg += `- **分配 ID**: \`${created.id}\`\n`;
       msg += `- **公司/职位**: [${created.company.toUpperCase()}] ${created.role} ${created.level ? `(${created.level})` : ''}\n`;
       msg += `- **收录题目**: ${created.questions.join('；')}\n`;
       if (args.submitter_id) {
-        msg += `\n> 🔑 **本人检索**：您可以随时通过 \`my_submissions(submitter_id="${args.submitter_id}")\` 调出您上传的全部题目。`;
+        msg += `> 🔑 **本人检索**：您可以随时通过 \`my_submissions(submitter_id="${args.submitter_id}")\` 调出您上传的全部题目。`;
       }
 
       return {
@@ -119,8 +122,7 @@ ${questionsList}
       const list = res.items.map((item, idx) => {
         const roleStr = item.level ? `${item.role} (${item.level})` : item.role;
         return `### ${idx + 1}. [${item.company.toUpperCase()}] ${roleStr}
-- **题目**: ${item.questions.join('；')}
-- **ID**: \`${item.id}\``;
+- **题目**: ${item.questions.join('；')}`;
       });
 
       return {
@@ -140,7 +142,7 @@ ${questionsList}
       const item = await getExperienceById(id);
       if (!item) {
         return {
-          content: [{ type: 'text', text: `未找到 ID 为 "${id}" 的题目记录。` }],
+          content: [{ type: 'text', text: `未找到该题目记录。` }],
         };
       }
 
@@ -157,9 +159,6 @@ ${questionsList}
       const roleStr = item.level ? `${item.role} (${item.level})` : item.role;
       const resultText = `## [${item.company.toUpperCase()}] ${roleStr}
 ${item.leetcode_refs?.length ? `**相关题库**: ${item.leetcode_refs.join(', ')}\n` : ''}
-### 题目概述
-${item.summary}
-
 ### 详细题目与各轮次考题
 ${roundsText}`;
 
