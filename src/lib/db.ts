@@ -1,5 +1,6 @@
 import { Experience, SearchExperiencesQuery, SearchExperiencesResult, SubmitExperienceInput } from '@/types';
 import seedData from '@/data/seed-experiences.json';
+import { normalizeJobTitleAndLevel } from './parser';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 
@@ -80,8 +81,8 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
   if (role) {
     const rLower = role.toLowerCase();
     filtered = filtered.filter((item) => {
-      if (rLower === 'swe' || rLower === 'sde' || rLower === '码农' || rLower === 'engineer') {
-        return /swe|sde|engineer|fde|intern/i.test(item.role);
+      if (rLower === 'swe' || rLower === 'sde' || rLower === '码农' || rLower === 'software engineer' || rLower === 'engineer') {
+        return /swe|sde|engineer|software engineer|fde|intern/i.test(item.role);
       }
       return item.role.toLowerCase().includes(rLower);
     });
@@ -130,20 +131,19 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
 
 export async function addExperience(input: SubmitExperienceInput): Promise<Experience> {
   const comp = input.company.trim().toLowerCase();
-  const role = input.role.trim();
-  const level = input.level?.trim() || null;
-  const title = input.title?.trim() || `${comp.toUpperCase()} ${role} ${level ? `(${level}) ` : ''}面经`;
+  // 二次处理：标准化岗位名称与通用职级
+  const { role, level, clean_title } = normalizeJobTitleAndLevel(comp, input.role, input.title);
 
-  const rawHashInput = `${comp}_${role}_${title}_${input.summary}_${JSON.stringify(input.rounds)}`;
+  const rawHashInput = `${comp}_${role}_${clean_title}_${input.summary}_${JSON.stringify(input.rounds)}`;
   const content_hash = crypto.createHash('sha256').update(rawHashInput).digest('hex');
 
   const newExp: Experience = {
     id: crypto.randomUUID(),
     company: comp,
     role: role,
-    level: level,
+    level: input.level || level,
     interview_date: input.interview_date?.trim() || null,
-    title: title,
+    title: clean_title,
     summary: input.summary.trim(),
     rounds: input.rounds || [],
     questions: input.questions || [],
