@@ -1,56 +1,58 @@
-export interface Round {
-  name: string;
-  questions: string[];
-  follow_ups?: string[];
-}
+export type QuestionCategory = 'Coding' | 'System Design' | 'ML Architecture' | 'Mobile System Design';
 
-export interface Experience {
+export interface QuestionItem {
   id: string;
-  board_id?: string;
   company: string;
   role: string;
   level?: string | null;
-  interview_date?: string | null; // ISO YYYY-MM-DD
+  category: QuestionCategory;
   title: string;
-  summary: string;
-  rounds: Round[];
-  questions: string[];
-  leetcode_refs: string[];
+  requirements: string[]; // 题设与递进要求 1, 2, 3...
+  leetcode_ref?: string | null;
   tags: string[];
   content_hash: string;
   status: 'approved' | 'pending' | 'rejected';
-  submitter_id?: string | null; // 提交者专属凭证/ID，仅用于本人检索，对外永不展示
+  interview_date?: string | null; // 内部时间戳，仅用于时间切片过滤，对外不展示
+  submitter_id?: string | null; // 提交者识别码，仅用于本人检索
   created_at?: string;
 }
 
-export interface SearchExperiencesQuery {
+// 兼容别名
+export type Experience = QuestionItem;
+
+export interface SearchQuestionsQuery {
   company?: string;
   role?: string;
+  category?: string; // 'Coding' | 'System Design' 等
   since?: string; // ISO date
   until?: string; // ISO date
   topic?: string;
-  submitter_id?: string; // 仅本人可查自己的提交
+  submitter_id?: string;
   limit?: number;
   cursor?: string;
 }
 
-export interface SearchExperiencesResult {
-  items: Experience[];
+export interface SearchQuestionsResult {
+  items: QuestionItem[];
   total: number;
   excluded_no_date: number;
   next_cursor?: string | null;
 }
 
-export interface SubmitExperienceInput {
+export type SearchExperiencesResult = SearchQuestionsResult;
+export type SearchExperiencesQuery = SearchQuestionsQuery;
+
+export interface SubmitQuestionInput {
   company: string;
   role: string;
   level?: string;
-  interview_date?: string;
-  title?: string;
-  summary: string;
-  rounds: Round[];
-  questions: string[];
-  leetcode_refs?: string[];
+  category: QuestionCategory;
+  title: string;
+  requirements: string[]; // 题目描述与要求 1, 2, 3...
+  leetcode_ref?: string;
   tags?: string[];
-  submitter_id?: string; // 提交者自定义识别码（如邮箱、UUID 或昵称）
+  interview_date?: string;
+  submitter_id?: string;
 }
+
+export type SubmitExperienceInput = SubmitQuestionInput;

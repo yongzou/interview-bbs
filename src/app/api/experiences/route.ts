@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { searchExperiences, addExperience } from '@/lib/db';
-import { SubmitExperienceInput } from '@/types';
+import { SubmitQuestionInput } from '@/types';
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const company = searchParams.get('company') || undefined;
     const role = searchParams.get('role') || undefined;
+    const category = searchParams.get('category') || undefined;
     const since = searchParams.get('since') || undefined;
     const until = searchParams.get('until') || undefined;
     const topic = searchParams.get('topic') || undefined;
@@ -16,6 +17,7 @@ export async function GET(req: NextRequest) {
     const result = await searchExperiences({
       company,
       role,
+      category,
       since,
       until,
       topic,
@@ -31,10 +33,10 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const body: SubmitExperienceInput = await req.json();
-    if (!body.company || !body.role || !body.summary || !body.rounds || !body.questions) {
+    const body: SubmitQuestionInput = await req.json();
+    if (!body.company || !body.role || !body.title || !body.requirements || !body.requirements.length) {
       return NextResponse.json(
-        { error: 'Missing required fields: company, role, summary, rounds, questions' },
+        { error: 'Missing required fields: company, role, title, requirements' },
         { status: 400 }
       );
     }

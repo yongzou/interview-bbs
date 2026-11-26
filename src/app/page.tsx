@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Building2, ChevronRight, BookOpen, Terminal, X, Code2, Cpu, PlusCircle, UserCheck } from 'lucide-react';
-import { Experience, SearchExperiencesResult } from '@/types';
+import { Search, Building2, Terminal, X, Code2, Cpu, PlusCircle, UserCheck, Layers } from 'lucide-react';
+import { QuestionItem, SearchQuestionsResult, QuestionCategory } from '@/types';
 
 const COMPANIES = [
   { id: '', label: '全部公司' },
@@ -13,38 +13,48 @@ const COMPANIES = [
   { id: 'nvidia', label: 'Nvidia' },
 ];
 
+const CATEGORIES = [
+  { id: '', label: '全部分类' },
+  { id: 'Coding', label: 'Coding 算法' },
+  { id: 'System Design', label: 'System Design 系统设计' },
+  { id: 'ML Architecture', label: 'ML 架构' },
+  { id: 'Mobile System Design', label: '移动端系统设计' },
+];
+
 export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
   const [submitterFilter, setSubmitterFilter] = useState('');
-  const [results, setResults] = useState<SearchExperiencesResult | null>(null);
+  const [results, setResults] = useState<SearchQuestionsResult | null>(null);
   const [loading, setLoading] = useState(false);
-  const [selectedItem, setSelectedItem] = useState<Experience | null>(null);
+  const [selectedItem, setSelectedItem] = useState<QuestionItem | null>(null);
   const [showMcpGuide, setShowMcpGuide] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
 
   // Form states for submission
   const [newCompany, setNewCompany] = useState('Google');
   const [newRole, setNewRole] = useState('Software Engineer');
-  const [newLevel, setNewLevel] = useState('L5');
-  const [newDate, setNewDate] = useState('2026-11-20');
-  const [newSummary, setNewSummary] = useState('');
-  const [newRoundName, setNewRoundName] = useState('Coding: 动态规划');
-  const [newQuestionText, setNewQuestionText] = useState('');
-  const [newFollowUp, setNewFollowUp] = useState('');
+  const [newLevel, setNewLevel] = useState('Senior');
+  const [newCategory, setNewCategory] = useState<QuestionCategory>('Coding');
+  const [newTitle, setNewTitle] = useState('');
+  const [newReq1, setNewReq1] = useState('');
+  const [newReq2, setNewReq2] = useState('');
+  const [newReq3, setNewReq3] = useState('');
   const [newLcRef, setNewLcRef] = useState('');
   const [mySubmitterId, setMySubmitterId] = useState('');
   const [submitSuccessMsg, setSubmitSuccessMsg] = useState('');
 
   useEffect(() => {
-    fetchExperiences();
-  }, [selectedCompany, submitterFilter]);
+    fetchQuestions();
+  }, [selectedCompany, selectedCategory, submitterFilter]);
 
-  async function fetchExperiences() {
+  async function fetchQuestions() {
     setLoading(true);
     try {
       const params = new URLSearchParams();
       if (selectedCompany) params.set('company', selectedCompany);
+      if (selectedCategory) params.set('category', selectedCategory);
       if (submitterFilter) params.set('submitter_id', submitterFilter);
       if (searchTerm.trim()) {
         params.set('topic', searchTerm.trim());
@@ -61,33 +71,27 @@ export default function HomePage() {
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
-    fetchExperiences();
+    fetchQuestions();
   }
 
-  async function handleCreateExperience(e: React.FormEvent) {
+  async function handleCreateQuestion(e: React.FormEvent) {
     e.preventDefault();
-    if (!newCompany || !newRole || !newSummary || !newQuestionText) {
-      alert('请填写完整：公司、岗位、考题概括与详细考题');
+    if (!newCompany || !newRole || !newTitle || !newReq1) {
+      alert('请填写完整：公司、岗位、题目名称与至少第 1 个题设要求');
       return;
     }
 
     try {
+      const reqs = [newReq1, newReq2, newReq3].filter(Boolean);
       const payload = {
         company: newCompany,
         role: newRole,
         level: newLevel,
-        interview_date: newDate,
-        summary: newSummary,
-        rounds: [
-          {
-            name: newRoundName,
-            questions: [newQuestionText],
-            follow_ups: newFollowUp ? [newFollowUp] : [],
-          },
-        ],
-        questions: [newQuestionText],
-        leetcode_refs: newLcRef ? [newLcRef] : [],
-        tags: ['community-submitted'],
+        category: newCategory,
+        title: newTitle,
+        requirements: reqs,
+        leetcode_ref: newLcRef || undefined,
+        tags: [newCategory.toLowerCase().replace(/\s+/g, '-')],
         submitter_id: mySubmitterId || undefined,
       };
 
@@ -98,8 +102,8 @@ export default function HomePage() {
       });
 
       if (res.ok) {
-        setSubmitSuccessMsg('✅ 题目已成功录入公开题库！公开展示 100% 匿名，无任何用户信息展示。');
-        fetchExperiences();
+        setSubmitSuccessMsg('✅ 独立题目已成功录入公开题库！公开展示 100% 匿名，无任何用户信息展示。');
+        fetchQuestions();
         setTimeout(() => {
           setShowSubmitModal(false);
           setSubmitSuccessMsg('');
@@ -113,20 +117,18 @@ export default function HomePage() {
     }
   }
 
-  const getCompanyColor = (company: string) => {
-    switch (company.toLowerCase()) {
-      case 'google':
-        return 'bg-blue-50 text-blue-700 border-blue-200';
-      case 'meta':
-        return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-      case 'openai':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      case 'anthropic':
-        return 'bg-amber-50 text-amber-700 border-amber-200';
-      case 'nvidia':
-        return 'bg-green-50 text-green-700 border-green-200';
+  const getCategoryBadge = (category: string) => {
+    switch (category) {
+      case 'System Design':
+        return 'bg-purple-100 text-purple-800 border-purple-200';
+      case 'Coding':
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 'ML Architecture':
+        return 'bg-amber-100 text-amber-800 border-amber-200';
+      case 'Mobile System Design':
+        return 'bg-teal-100 text-teal-800 border-teal-200';
       default:
-        return 'bg-slate-50 text-slate-700 border-slate-200';
+        return 'bg-slate-100 text-slate-800 border-slate-200';
     }
   };
 
@@ -144,7 +146,7 @@ export default function HomePage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            纯粹题目本身 · 标准化职位索引 · 零社区杂质 · 原生支持 Muse、Claude、Cursor 等 AI Agent 自由连接与题目更新
+            单题独立成篇 · Coding 与 System Design 彻底拆分 · 纯题目与要点要求 1、2、3 · 原生支持各类 AI Agent 自由连接与更新
           </p>
         </div>
 
@@ -154,7 +156,7 @@ export default function HomePage() {
             className="flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>提交新题目</span>
+            <span>录入独立题目</span>
           </button>
 
           <button
@@ -179,7 +181,7 @@ export default function HomePage() {
             </button>
           </div>
           <p className="text-slate-300 mb-2">
-            本项目完全免费、公开开放。任何人、任何 Agent 都可以通过公开端点直接连接并使用：
+            本项目完全免费、公开开放。每道真题均为独立单篇（Coding 与 System Design 彻底拆分，只展示纯题目）：
           </p>
 
           <div className="grid md:grid-cols-2 gap-3 my-3">
@@ -202,10 +204,6 @@ export default function HomePage() {
               </pre>
             </div>
           </div>
-
-          <p className="text-xs text-slate-400">
-            支持的公开 Tools: <code className="text-amber-300">search_experiences</code>（搜索查题，纯题目返回）、<code className="text-amber-300">submit_experience</code>（写功能，更新题目）、<code className="text-amber-300">my_submissions</code>（本人凭识别码调取自己上传的题目）、<code className="text-amber-300">get_experience</code>（完整轮次详情）。
-          </p>
         </div>
       )}
 
@@ -214,7 +212,7 @@ export default function HomePage() {
         <div className="mb-4 flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800">
           <div className="flex items-center gap-2">
             <UserCheck className="w-4 h-4 text-blue-600" />
-            <span>正在查看本人上传的专属题目（识别码: <strong>{submitterFilter}</strong>）</span>
+            <span>正在查看本人上传的独立真题（识别码: <strong>{submitterFilter}</strong>）</span>
           </div>
           <button
             onClick={() => setSubmitterFilter('')}
@@ -245,11 +243,11 @@ export default function HomePage() {
         </div>
       </form>
 
-      {/* Company Filter Pills & My Submissions query */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <div className="flex flex-wrap gap-2 items-center">
+      {/* Filters: Company & Category */}
+      <div className="space-y-3 mb-8">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1">
-            <Building2 className="w-3.5 h-3.5" /> 目标公司:
+            <Building2 className="w-3.5 h-3.5" /> 公司:
           </span>
           {COMPANIES.map((comp) => {
             const isSelected = selectedCompany === comp.id;
@@ -257,7 +255,7 @@ export default function HomePage() {
               <button
                 key={comp.id}
                 onClick={() => setSelectedCompany(comp.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                className={`px-3 py-1 rounded-full text-xs font-medium transition ${
                   isSelected
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
@@ -269,36 +267,59 @@ export default function HomePage() {
           })}
         </div>
 
-        {/* Quick query for user's own submissions */}
-        <div className="flex items-center gap-1.5">
-          <input
-            type="text"
-            placeholder="输入识别码查本人提交..."
-            value={mySubmitterId}
-            onChange={(e) => setMySubmitterId(e.target.value)}
-            className="px-2.5 py-1 text-xs border border-slate-300 rounded-lg w-40 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
-          <button
-            onClick={() => setSubmitterFilter(mySubmitterId)}
-            className="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition"
-          >
-            查我的题
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1">
+              <Layers className="w-3.5 h-3.5" /> 题型:
+            </span>
+            {CATEGORIES.map((cat) => {
+              const isSelected = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium transition ${
+                    isSelected
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <input
+              type="text"
+              placeholder="识别码查本人提交..."
+              value={mySubmitterId}
+              onChange={(e) => setMySubmitterId(e.target.value)}
+              className="px-2.5 py-1 text-xs border border-slate-300 rounded-lg w-36 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            <button
+              onClick={() => setSubmitterFilter(mySubmitterId)}
+              className="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition"
+            >
+              查我的题
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Loading state */}
       {loading && (
         <div className="py-12 text-center text-slate-400 text-sm">
-          正在检索题库...
+          正在检索独立题目...
         </div>
       )}
 
-      {/* Experiences List */}
+      {/* Questions List */}
       {!loading && results && results.items.length === 0 && (
         <div className="py-16 text-center bg-white rounded-xl border border-dashed border-slate-300">
-          <p className="text-slate-500 text-base font-medium">未查询到符合条件的题目记录</p>
-          <p className="text-slate-400 text-xs mt-1">请尝试更换检索关键词或清空公司筛选</p>
+          <p className="text-slate-500 text-base font-medium">未查询到符合条件的独立真题</p>
+          <p className="text-slate-400 text-xs mt-1">请尝试更换检索关键词或清空题型筛选</p>
         </div>
       )}
 
@@ -312,59 +333,46 @@ export default function HomePage() {
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`px-2.5 py-0.5 rounded-md text-xs font-semibold border ${getCompanyColor(
-                      item.company
-                    )}`}
-                  >
+                  <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-900 text-white">
                     {item.company.toUpperCase()}
                   </span>
-                  <span className="text-xs font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                  <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${getCategoryBadge(item.category)}`}>
+                    {item.category}
+                  </span>
+                  <span className="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                     {item.role} {item.level ? `(${item.level})` : ''}
                   </span>
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition mb-2">
+              <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition mb-3">
                 {item.title}
               </h3>
 
-              <p className="text-sm text-slate-600 line-clamp-2 mb-3">
-                {item.summary}
-              </p>
-
-              {/* Questions List */}
-              <div className="space-y-1 mb-3">
-                {item.questions.map((q, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs text-slate-800">
-                    <span className="text-blue-500 font-bold">•</span>
-                    <span className="line-clamp-1">{q}</span>
+              {/* Requirements 1, 2, 3 */}
+              <div className="space-y-1.5 mb-3 bg-slate-50 p-3.5 rounded-lg border border-slate-100">
+                {item.requirements.slice(0, 3).map((req, idx) => (
+                  <div key={idx} className="flex items-start gap-2 text-xs text-slate-800 leading-relaxed">
+                    <span className="font-bold text-blue-600">{idx + 1}.</span>
+                    <span className="line-clamp-2">{req}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Tags & Actions */}
-              <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-500">
+              {/* Tags & References */}
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {item.leetcode_refs?.map((ref, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium"
-                    >
+                  {item.leetcode_ref && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">
                       <Code2 className="w-3 h-3" />
-                      LC {ref}
+                      {item.leetcode_ref}
                     </span>
-                  ))}
-                  {item.tags?.slice(0, 3).map((t, idx) => (
+                  )}
+                  {item.tags?.map((t, idx) => (
                     <span key={idx} className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">
                       #{t}
                     </span>
                   ))}
-                </div>
-
-                <div className="flex items-center gap-1 text-blue-600 font-medium group-hover:translate-x-0.5 transition">
-                  <span>查看全套考题与追问</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
                 </div>
               </div>
             </div>
@@ -375,19 +383,17 @@ export default function HomePage() {
       {/* Detail Modal */}
       {selectedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl max-h-[85vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-            {/* Modal Header */}
+          <div className="relative w-full max-w-xl max-h-[85vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
             <div className="p-6 border-b border-slate-200 flex justify-between items-start">
               <div>
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span
-                    className={`px-2.5 py-0.5 rounded-md text-xs font-semibold border ${getCompanyColor(
-                      selectedItem.company
-                    )}`}
-                  >
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-900 text-white">
                     {selectedItem.company.toUpperCase()}
                   </span>
-                  <span className="text-xs font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                  <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${getCategoryBadge(selectedItem.category)}`}>
+                    {selectedItem.category}
+                  </span>
+                  <span className="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                     {selectedItem.role} {selectedItem.level ? `(${selectedItem.level})` : ''}
                   </span>
                 </div>
@@ -403,57 +409,28 @@ export default function HomePage() {
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-6 overflow-y-auto space-y-6">
-              <div>
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">题目核心概括</h4>
-                <p className="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100">
-                  {selectedItem.summary}
-                </p>
+            <div className="p-6 overflow-y-auto space-y-4">
+              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">题目具体设定与递进要求</h4>
+              <div className="space-y-3">
+                {selectedItem.requirements.map((req, idx) => (
+                  <div key={idx} className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-3 text-xs leading-relaxed text-slate-900">
+                    <span className="font-extrabold text-blue-600 text-sm">{idx + 1}.</span>
+                    <span>{req}</span>
+                  </div>
+                ))}
               </div>
 
-              <div>
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">各轮次详细考题与追问</h4>
-                <div className="space-y-4">
-                  {selectedItem.rounds.map((round, rIdx) => (
-                    <div key={rIdx} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <h5 className="text-sm font-bold text-slate-900 mb-2 flex items-center gap-2">
-                        <BookOpen className="w-4 h-4 text-blue-600" />
-                        {round.name}
-                      </h5>
-
-                      <div className="space-y-2 mb-3">
-                        {round.questions.map((q, qIdx) => (
-                          <div key={qIdx} className="text-xs leading-relaxed text-slate-800 pl-3 border-l-2 border-blue-400">
-                            {q}
-                          </div>
-                        ))}
-                      </div>
-
-                      {round.follow_ups && round.follow_ups.length > 0 && (
-                        <div className="mt-3 pt-3 border-t border-slate-200/60">
-                          <span className="text-[11px] font-semibold text-slate-500 block mb-1">
-                            面试官深度追问 (Follow-ups):
-                          </span>
-                          <ul className="list-disc list-inside space-y-1 text-xs text-slate-700">
-                            {round.follow_ups.map((f, fIdx) => (
-                              <li key={fIdx}>{f}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+              {selectedItem.leetcode_ref && (
+                <div className="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                  <span className="font-semibold text-slate-800">相关公开题库参考：</span> {selectedItem.leetcode_ref}
                 </div>
-              </div>
+              )}
             </div>
 
-            {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
-              <span className="font-mono">ID: {selectedItem.id}</span>
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
               <button
                 onClick={() => setSelectedItem(null)}
-                className="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg font-medium transition"
+                className="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-xs font-medium transition"
               >
                 关闭
               </button>
@@ -465,18 +442,18 @@ export default function HomePage() {
       {/* Submit Modal */}
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+          <div className="relative w-full max-w-lg max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex justify-between items-center">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">向公开题库提交新考题</h3>
-                <p className="text-xs text-slate-500">对外 100% 匿名展示，不泄露任何用户信息</p>
+                <h3 className="text-lg font-bold text-slate-900">录入独立真题</h3>
+                <p className="text-xs text-slate-500">每道题独立成篇，Coding 与 System Design 分开录入</p>
               </div>
               <button onClick={() => setShowSubmitModal(false)} className="text-slate-400 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateExperience} className="p-6 overflow-y-auto space-y-4 text-xs">
+            <form onSubmit={handleCreateQuestion} className="p-6 overflow-y-auto space-y-4 text-xs">
               {submitSuccessMsg ? (
                 <div className="p-4 bg-emerald-50 text-emerald-800 rounded-xl text-center font-medium">
                   {submitSuccessMsg}
@@ -496,6 +473,22 @@ export default function HomePage() {
                   />
                 </div>
                 <div>
+                  <label className="block font-semibold text-slate-700 mb-1">题目类别 *</label>
+                  <select
+                    value={newCategory}
+                    onChange={(e) => setNewCategory(e.target.value as QuestionCategory)}
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+                  >
+                    <option value="Coding">Coding 算法</option>
+                    <option value="System Design">System Design 系统设计</option>
+                    <option value="ML Architecture">ML 架构</option>
+                    <option value="Mobile System Design">移动端系统设计</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
                   <label className="block font-semibold text-slate-700 mb-1">通用职位与职级 *</label>
                   <div className="flex gap-2">
                     <input
@@ -504,84 +497,82 @@ export default function HomePage() {
                       value={newRole}
                       onChange={(e) => setNewRole(e.target.value)}
                       placeholder="Software Engineer"
-                      className="w-2/3 px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500"
+                      className="w-2/3 px-3 py-2 border border-slate-300 rounded-lg"
                     />
                     <input
                       type="text"
                       value={newLevel}
                       onChange={(e) => setNewLevel(e.target.value)}
-                      placeholder="L5 / Senior"
-                      className="w-1/3 px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500"
+                      placeholder="Senior"
+                      className="w-1/3 px-3 py-2 border border-slate-300 rounded-lg"
                     />
                   </div>
+                </div>
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">您的专属识别码 (可选)</label>
+                  <input
+                    type="text"
+                    value={mySubmitterId}
+                    onChange={(e) => setMySubmitterId(e.target.value)}
+                    placeholder="仅用于日后检索自己上传的题"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">您的识别码 (可选)</label>
-                <input
-                  type="text"
-                  value={mySubmitterId}
-                  onChange={(e) => setMySubmitterId(e.target.value)}
-                  placeholder="仅用于日后检索自己上传的题"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">考题核心概述 *</label>
+                <label className="block font-semibold text-slate-700 mb-1">题目名称 *</label>
                 <input
                   type="text"
                   required
-                  value={newSummary}
-                  onChange={(e) => setNewSummary(e.target.value)}
-                  placeholder="一句话说明核心考题与考点"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  placeholder="如: 电商售后智能体工作流设计 或 员工排班区间切片合并"
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">轮次 / 题型 *</label>
-                <input
-                  type="text"
-                  required
-                  value={newRoundName}
-                  onChange={(e) => setNewRoundName(e.target.value)}
-                  placeholder="如 Coding: 动态规划 或 System Design"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">详细题目描述与输入输出 *</label>
+                <label className="block font-semibold text-slate-700 mb-1">题设描述 / 要求 1 *</label>
                 <textarea
                   required
-                  rows={4}
-                  value={newQuestionText}
-                  onChange={(e) => setNewQuestionText(e.target.value)}
-                  placeholder="输入题目要求、输入输出样例、特殊条件约束..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px]"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">面试官深度追问 (Follow-ups)</label>
-                <input
-                  type="text"
-                  value={newFollowUp}
-                  onChange={(e) => setNewFollowUp(e.target.value)}
-                  placeholder="时空复杂度要求、拓展边界、规模放大..."
+                  rows={2}
+                  value={newReq1}
+                  onChange={(e) => setNewReq1(e.target.value)}
+                  placeholder="1. 基础题意、输入输出、初始架构或数据结构要求..."
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">相关 LeetCode 题目号 (可选)</label>
+                <label className="block font-semibold text-slate-700 mb-1">要求 2 (可选)</label>
+                <textarea
+                  rows={2}
+                  value={newReq2}
+                  onChange={(e) => setNewReq2(e.target.value)}
+                  placeholder="2. 约束条件、边界场景、人机协同或幂等要求..."
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">要求 3 / 规模优化 (可选)</label>
+                <textarea
+                  rows={2}
+                  value={newReq3}
+                  onChange={(e) => setNewReq3(e.target.value)}
+                  placeholder="3. 时空复杂度上限、分布式扩展或容灾容错..."
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">相关题库参考 (可选)</label>
                 <input
                   type="text"
                   value={newLcRef}
                   onChange={(e) => setNewLcRef(e.target.value)}
-                  placeholder="如 1109 Corporate Flight Bookings"
+                  placeholder="如 LeetCode 1109 变体"
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                 />
               </div>
@@ -598,7 +589,7 @@ export default function HomePage() {
                   type="submit"
                   className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow"
                 >
-                  确认提交到题库
+                  确认录入独立题目
                 </button>
               </div>
             </form>
