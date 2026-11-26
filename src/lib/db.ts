@@ -1,5 +1,5 @@
-import { QuestionItem, SearchQuestionsQuery, SearchQuestionsResult, SubmitQuestionInput } from '@/types';
-import seedData from '@/data/seed-experiences.json';
+import { QuestionItem, SearchQuestionsQuery, SearchQuestionsResult, SubmitQuestionInput } from '../types';
+import seedData from '../data/seed-experiences.json';
 import { normalizeJobTitleAndLevel } from './parser';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
