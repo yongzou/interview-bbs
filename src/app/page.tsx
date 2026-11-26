@@ -1,8 +1,29 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Building2, Terminal, X, Code2, Cpu, PlusCircle, UserCheck, Layers } from 'lucide-react';
+import {
+  Search,
+  Building2,
+  Terminal,
+  X,
+  Code2,
+  Cpu,
+  PlusCircle,
+  UserCheck,
+  Layers,
+  LogOut,
+  Info,
+  ShieldCheck,
+} from 'lucide-react';
 import { QuestionItem, SearchQuestionsResult, QuestionCategory } from '@/types';
+import {
+  getSupabaseBrowser,
+  signInWithGoogle,
+  signOut,
+  getUserDisplayName,
+  getUserAvatar,
+} from '@/lib/supabase-browser';
+import { User } from '@supabase/supabase-js';
 
 const COMPANIES = [
   { id: '', label: '全部公司' },
@@ -21,6 +42,29 @@ const CATEGORIES = [
   { id: 'Mobile System Design', label: '移动端系统设计' },
 ];
 
+function GoogleIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+      />
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState('');
@@ -31,6 +75,11 @@ export default function HomePage() {
   const [selectedItem, setSelectedItem] = useState<QuestionItem | null>(null);
   const [showMcpGuide, setShowMcpGuide] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [showAuthGuideModal, setShowAuthGuideModal] = useState(false);
+
+  // Auth state
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
   // Form states for submission
   const [newCompany, setNewCompany] = useState('Google');
@@ -44,6 +93,38 @@ export default function HomePage() {
   const [newLcRef, setNewLcRef] = useState('');
   const [mySubmitterId, setMySubmitterId] = useState('');
   const [submitSuccessMsg, setSubmitSuccessMsg] = useState('');
+
+  // Initialize Supabase auth listener
+  useEffect(() => {
+    const supabase = getSupabaseBrowser();
+    if (!supabase) {
+      setAuthLoading(false);
+      return;
+    }
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      const user = session?.user ?? null;
+      setCurrentUser(user);
+      if (user?.email) {
+        setMySubmitterId(user.email);
+      }
+      setAuthLoading(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      const user = session?.user ?? null;
+      setCurrentUser(user);
+      if (user?.email) {
+        setMySubmitterId(user.email);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     fetchQuestions();
@@ -74,6 +155,42 @@ export default function HomePage() {
     fetchQuestions();
   }
 
+  async function handleGoogleLogin() {
+    try {
+      await signInWithGoogle();
+    } catch (err: any) {
+      if (err?.message === 'SUPABASE_NOT_CONFIGURED') {
+        setShowAuthGuideModal(true);
+      } else {
+        console.error('Google login error:', err);
+        alert(`登录提示: ${err?.message || '请确认 Supabase 已配置 Google Provider'}`);
+      }
+    }
+  }
+
+  async function handleSignOut() {
+    await signOut();
+    setCurrentUser(null);
+    setSubmitterFilter('');
+    setMySubmitterId('');
+  }
+
+  // Quick mock login for local dev or demo testing when env not connected
+  function handleMockLogin() {
+    const mockUser: any = {
+      id: 'demo-google-uid-1001',
+      email: 'demo.engineer@gmail.com',
+      user_metadata: {
+        full_name: 'Demo Engineer',
+        name: 'Demo Engineer',
+        avatar_url: '',
+      },
+    };
+    setCurrentUser(mockUser);
+    setMySubmitterId('demo.engineer@gmail.com');
+    setShowAuthGuideModal(false);
+  }
+
   async function handleCreateQuestion(e: React.FormEvent) {
     e.preventDefault();
     if (!newCompany || !newRole || !newTitle || !newReq1) {
@@ -83,6 +200,8 @@ export default function HomePage() {
 
     try {
       const reqs = [newReq1, newReq2, newReq3].filter(Boolean);
+      const effectiveSubmitterId = mySubmitterId.trim() || (currentUser?.email ? currentUser.email : undefined);
+
       const payload = {
         company: newCompany,
         role: newRole,
@@ -92,7 +211,7 @@ export default function HomePage() {
         requirements: reqs,
         leetcode_ref: newLcRef || undefined,
         tags: [newCategory.toLowerCase().replace(/\s+/g, '-')],
-        submitter_id: mySubmitterId || undefined,
+        submitter_id: effectiveSubmitterId,
       };
 
       const res = await fetch('/api/experiences', {
@@ -132,6 +251,8 @@ export default function HomePage() {
     }
   };
 
+  const userIdentifier = currentUser ? (currentUser.email || currentUser.id) : '';
+
   return (
     <div className="min-h-screen max-w-5xl mx-auto px-4 py-8">
       {/* Header */}
@@ -150,7 +271,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setShowSubmitModal(true)}
             className="flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition"
@@ -164,8 +285,47 @@ export default function HomePage() {
             className="flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition"
           >
             <Terminal className="w-4 h-4 text-blue-600" />
-            <span>公开 MCP 接入指南</span>
+            <span>公开 MCP 指南</span>
           </button>
+
+          {/* Google Auth Button / User Profile */}
+          {!authLoading && (
+            currentUser ? (
+              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+                <div className="flex items-center gap-2 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg">
+                  {getUserAvatar(currentUser) ? (
+                    <img
+                      src={getUserAvatar(currentUser)!}
+                      alt={getUserDisplayName(currentUser)}
+                      className="w-5 h-5 rounded-full"
+                    />
+                  ) : (
+                    <div className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">
+                      {getUserDisplayName(currentUser).charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                  <span className="text-xs font-medium text-slate-700 max-w-[110px] truncate">
+                    {getUserDisplayName(currentUser)}
+                  </span>
+                </div>
+                <button
+                  onClick={handleSignOut}
+                  title="退出登录"
+                  className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-slate-100 rounded-lg transition"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleGoogleLogin}
+                className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition"
+              >
+                <GoogleIcon className="w-4 h-4" />
+                <span>Google 登录</span>
+              </button>
+            )
+          )}
         </div>
       </header>
 
@@ -189,7 +349,7 @@ export default function HomePage() {
               <span className="text-xs font-bold text-blue-400 block mb-1">1. 任何远程 Agent (Claude Desktop / Cursor / Web)</span>
               <pre className="text-xs text-emerald-300 font-mono overflow-x-auto">
 {`"interview-bbs": {
-  "url": "https://your-domain.vercel.app/api/mcp"
+  "url": "https://interview-bbs.vercel.app/api/mcp"
 }`}
               </pre>
             </div>
@@ -212,7 +372,9 @@ export default function HomePage() {
         <div className="mb-4 flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800">
           <div className="flex items-center gap-2">
             <UserCheck className="w-4 h-4 text-blue-600" />
-            <span>正在查看本人上传的独立真题（识别码: <strong>{submitterFilter}</strong>）</span>
+            <span>
+              正在查看本人上传的独立真题（账号 / 识别码: <strong>{submitterFilter}</strong>）
+            </span>
           </div>
           <button
             onClick={() => setSubmitterFilter('')}
@@ -243,7 +405,7 @@ export default function HomePage() {
         </div>
       </form>
 
-      {/* Filters: Company & Category */}
+      {/* Filters: Company & Category & My Submissions */}
       <div className="space-y-3 mb-8">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1">
@@ -290,20 +452,39 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <input
-              type="text"
-              placeholder="识别码查本人提交..."
-              value={mySubmitterId}
-              onChange={(e) => setMySubmitterId(e.target.value)}
-              className="px-2.5 py-1 text-xs border border-slate-300 rounded-lg w-36 focus:outline-none focus:ring-1 focus:ring-blue-500"
-            />
-            <button
-              onClick={() => setSubmitterFilter(mySubmitterId)}
-              className="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition"
-            >
-              查我的题
-            </button>
+          {/* Submissions filter button or input */}
+          <div className="flex items-center gap-2">
+            {currentUser ? (
+              <button
+                onClick={() => {
+                  setSubmitterFilter(submitterFilter === userIdentifier ? '' : userIdentifier);
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-lg transition ${
+                  submitterFilter === userIdentifier
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100'
+                }`}
+              >
+                <UserCheck className="w-3.5 h-3.5" />
+                <span>{submitterFilter === userIdentifier ? '返回全部题库' : '查看我的题目'}</span>
+              </button>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  placeholder="识别码查本人提交..."
+                  value={mySubmitterId}
+                  onChange={(e) => setMySubmitterId(e.target.value)}
+                  className="px-2.5 py-1 text-xs border border-slate-300 rounded-lg w-36 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+                <button
+                  onClick={() => setSubmitterFilter(mySubmitterId)}
+                  className="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition"
+                >
+                  查我的题
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -460,6 +641,33 @@ export default function HomePage() {
                 </div>
               ) : null}
 
+              {/* Login Status Banner inside form */}
+              {currentUser ? (
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between text-blue-900">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-blue-600" />
+                    <span>
+                      已关联您的 Google 账号：<strong>{currentUser.email}</strong>
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-blue-600 font-medium">公开检索 100% 匿名</span>
+                </div>
+              ) : (
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-slate-600">
+                  <span className="text-slate-600">
+                    建议先登录 Google 账号，录入后可一键管理自己的题目
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleGoogleLogin}
+                    className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-white border border-slate-300 rounded shadow-xs hover:bg-slate-100"
+                  >
+                    <GoogleIcon className="w-3.5 h-3.5" />
+                    <span>登录</span>
+                  </button>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">目标公司 *</label>
@@ -509,12 +717,14 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">您的专属识别码 (可选)</label>
+                  <label className="block font-semibold text-slate-700 mb-1">
+                    {currentUser ? '专属识别码 (已自动关联)' : '您的专属识别码 (可选)'}
+                  </label>
                   <input
                     type="text"
                     value={mySubmitterId}
                     onChange={(e) => setMySubmitterId(e.target.value)}
-                    placeholder="仅用于日后检索自己上传的题"
+                    placeholder={currentUser?.email || '仅用于日后检索自己上传的题'}
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                   />
                 </div>
@@ -593,6 +803,54 @@ export default function HomePage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Supabase Google Auth Guide / Mock Modal */}
+      {showAuthGuideModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 overflow-hidden">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <GoogleIcon className="w-5 h-5" />
+                <span>Google 登录配置说明</span>
+              </h3>
+              <button
+                onClick={() => setShowAuthGuideModal(false)}
+                className="text-slate-400 hover:text-slate-700"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              当前本地环境尚未检测到 <code>NEXT_PUBLIC_SUPABASE_URL</code> 和 <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>。
+              在生产环境配置后，点击即可直接拉起 Google 官方授权窗。
+            </p>
+
+            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2 mb-4 text-slate-700">
+              <div className="font-semibold text-slate-900">3 步启用生产 Google 登录：</div>
+              <div>1. 进入 Supabase 控制台 -&gt; Authentication -&gt; Providers -&gt; Google。</div>
+              <div>2. 填入 Google Cloud OAuth Client ID &amp; Secret 并开启。</div>
+              <div>3. 在 Vercel 或 <code>.env.local</code> 注入 Supabase 环境变量。</div>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-slate-100">
+              <button
+                onClick={handleMockLogin}
+                className="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow transition flex items-center justify-center gap-2"
+              >
+                <UserCheck className="w-4 h-4" />
+                <span>立即以本地模拟账号登录 (体验完整功能)</span>
+              </button>
+              <button
+                onClick={() => setShowAuthGuideModal(false)}
+                className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-lg transition"
+              >
+                知道了
+              </button>
+            </div>
           </div>
         </div>
       )}
