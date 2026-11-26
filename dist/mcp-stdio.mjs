@@ -50947,6 +50947,29 @@ var seed_experiences_default = [
     interview_date: "2026-11-03",
     content_hash: "ee347f4e4227361d7e923ffb44b25170df2f3d69946a2bf010b75297abc2fecc",
     status: "approved"
+  },
+  {
+    id: "q-google-014",
+    company: "google",
+    role: "Software Engineer",
+    level: "Senior",
+    category: "Coding",
+    title: "\u6709\u5411\u9053\u8DEF\u56FE\u6700\u5C0F\u53CD\u5411\u884C\u9A76\u6B21\u6570\u4E0E\u52A0\u6743\u6536\u8D39\u8DEF\u5F84 (0-1 BFS / Dijkstra)",
+    requirements: [
+      "\u7ED9\u5B9A\u4E00\u7EC4\u6709\u5411\u9053\u8DEF\u8FDE\u63A5\u70B9 (u, v)\u3002\u8981\u6C42\u8BA1\u7B97\u4ECE\u8D77\u70B9\u5230\u7EC8\u70B9\u6240\u9700\u53CD\u5411\u884C\u9A76\u7684\u6700\u5C11\u9053\u8DEF\u6B21\u6570\u3002",
+      "\u5C06\u95EE\u9898\u5EFA\u6A21\u4E3A 0-1 \u6743\u503C\u56FE\uFF1A\u6B63\u5411\u8FB9 u -> v \u6743\u91CD\u8BBE\u4E3A 0\uFF0C\u53CD\u5411\u8FB9 v -> u \u6743\u91CD\u8BBE\u4E3A 1\u3002\u4F7F\u7528\u53CC\u7AEF\u961F\u5217\uFF08Deque\uFF09\u5B9E\u73B0 0-1 BFS\uFF0C\u6743\u503C\u4E3A 0 \u7684\u8FB9\u63D2\u5230\u961F\u5934\uFF0C\u6743\u503C\u4E3A 1 \u7684\u8FB9\u63D2\u5230\u961F\u5C3E\uFF0C\u5728 O(V + E) \u65F6\u95F4\u5185\u6C42\u89E3\u6700\u4F18\u8DEF\u5F84\u3002",
+      "\u8FDB\u9636\u6269\u5C55\uFF1A\u82E5\u6BCF\u6761\u53CD\u5411\u9053\u8DEF\u8BBE\u6709\u4E0D\u540C\u7684\u6536\u8D39\u4EE3\u4EF7\uFF08Toll\uFF09\uFF0C\u5C06\u7B97\u6CD5\u5E73\u6ED1\u6269\u5C55\u81F3\u5E26\u4F18\u5148\u961F\u5217\u7684\u5C0F\u9876\u5806 Dijkstra \u7B97\u6CD5\u6C42\u6700\u4F4E\u8D39\u7528\u8DEF\u5F84\u3002"
+    ],
+    leetcode_ref: "1368 Minimum Cost to Make at Least One Valid Path (\u53D8\u4F53)",
+    tags: [
+      "graph",
+      "0-1-bfs",
+      "dijkstra",
+      "shortest-path"
+    ],
+    interview_date: "2026-11-25",
+    content_hash: "12217e4482cd57f61f210f6c1b79c6636a39c6cad1b88d010b4f639a1429d78c",
+    status: "approved"
   }
 ];
 

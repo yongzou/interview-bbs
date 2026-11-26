@@ -388,6 +388,26 @@ questions = [
         "interview_date": "2026-11-03",
         "content_hash": hashlib.sha256("q-openai-001".encode()).hexdigest(),
         "status": "approved"
+    },
+
+    # 14. Google (Newly Crawled 2026-11-25)
+    {
+        "id": "q-google-014",
+        "company": "google",
+        "role": "Software Engineer",
+        "level": "Senior",
+        "category": "Coding",
+        "title": "有向道路图最小反向行驶次数与加权收费路径 (0-1 BFS / Dijkstra)",
+        "requirements": [
+            "给定一组有向道路连接点 (u, v)。要求计算从起点到终点所需反向行驶的最少道路次数。",
+            "将问题建模为 0-1 权值图：正向边 u -> v 权重设为 0，反向边 v -> u 权重设为 1。使用双端队列（Deque）实现 0-1 BFS，权值为 0 的边插到队头，权值为 1 的边插到队尾，在 O(V + E) 时间内求解最优路径。",
+            "进阶扩展：若每条反向道路设有不同的收费代价（Toll），将算法平滑扩展至带优先队列的小顶堆 Dijkstra 算法求最低费用路径。"
+        ],
+        "leetcode_ref": "1368 Minimum Cost to Make at Least One Valid Path (变体)",
+        "tags": ["graph", "0-1-bfs", "dijkstra", "shortest-path"],
+        "interview_date": "2026-11-25",
+        "content_hash": hashlib.sha256("q-google-014".encode()).hexdigest(),
+        "status": "approved"
     }
 ]
 
