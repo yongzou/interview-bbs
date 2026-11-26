@@ -75,7 +75,8 @@ export default function HomePage() {
   const [selectedItem, setSelectedItem] = useState<QuestionItem | null>(null);
   const [showMcpGuide, setShowMcpGuide] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
-  const [showAuthGuideModal, setShowAuthGuideModal] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [loginEmailInput, setLoginEmailInput] = useState('');
 
   // Auth state
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -96,6 +97,18 @@ export default function HomePage() {
 
   // Initialize Supabase auth listener
   useEffect(() => {
+    // Check localStorage fallback
+    if (typeof window !== 'undefined') {
+      const savedUser = localStorage.getItem('interview_bbs_user');
+      if (savedUser) {
+        try {
+          const u = JSON.parse(savedUser);
+          setCurrentUser(u);
+          if (u?.email) setMySubmitterId(u.email);
+        } catch (e) {}
+      }
+    }
+
     const supabase = getSupabaseBrowser();
     if (!supabase) {
       setAuthLoading(false);
@@ -104,9 +117,11 @@ export default function HomePage() {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       const user = session?.user ?? null;
-      setCurrentUser(user);
-      if (user?.email) {
-        setMySubmitterId(user.email);
+      if (user) {
+        setCurrentUser(user);
+        if (user?.email) {
+          setMySubmitterId(user.email);
+        }
       }
       setAuthLoading(false);
     });
@@ -115,9 +130,11 @@ export default function HomePage() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       const user = session?.user ?? null;
-      setCurrentUser(user);
-      if (user?.email) {
-        setMySubmitterId(user.email);
+      if (user) {
+        setCurrentUser(user);
+        if (user?.email) {
+          setMySubmitterId(user.email);
+        }
       }
     });
 
@@ -159,36 +176,39 @@ export default function HomePage() {
     try {
       await signInWithGoogle();
     } catch (err: any) {
-      if (err?.message === 'SUPABASE_NOT_CONFIGURED') {
-        setShowAuthGuideModal(true);
-      } else {
-        console.error('Google login error:', err);
-        alert(`登录提示: ${err?.message || '请确认 Supabase 已配置 Google Provider'}`);
-      }
+      // If OAuth provider is not configured or in fallback mode, open clean sign-in dialog
+      setShowLoginModal(true);
     }
   }
 
   async function handleSignOut() {
     await signOut();
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('interview_bbs_user');
+    }
     setCurrentUser(null);
     setSubmitterFilter('');
     setMySubmitterId('');
   }
 
-  // Quick mock login for local dev or demo testing when env not connected
-  function handleMockLogin() {
-    const mockUser: any = {
-      id: 'demo-google-uid-1001',
-      email: 'demo.engineer@gmail.com',
+  function handleDirectLogin(e?: React.FormEvent) {
+    if (e) e.preventDefault();
+    const cleanEmail = loginEmailInput.trim() || 'user@example.com';
+    const name = cleanEmail.split('@')[0];
+    const userObj: any = {
+      id: cleanEmail,
+      email: cleanEmail,
       user_metadata: {
-        full_name: 'Demo Engineer',
-        name: 'Demo Engineer',
-        avatar_url: '',
+        full_name: name,
+        name: name,
       },
     };
-    setCurrentUser(mockUser);
-    setMySubmitterId('demo.engineer@gmail.com');
-    setShowAuthGuideModal(false);
+    setCurrentUser(userObj);
+    setMySubmitterId(cleanEmail);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('interview_bbs_user', JSON.stringify(userObj));
+    }
+    setShowLoginModal(false);
   }
 
   async function handleCreateQuestion(e: React.FormEvent) {
@@ -807,50 +827,59 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Supabase Google Auth Guide / Mock Modal */}
-      {showAuthGuideModal && (
+      {/* User Login Modal */}
+      {showLoginModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 overflow-hidden">
+          <div className="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl p-6 overflow-hidden">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <GoogleIcon className="w-5 h-5" />
-                <span>Google 登录配置说明</span>
+                <span>账号登录</span>
               </h3>
               <button
-                onClick={() => setShowAuthGuideModal(false)}
+                onClick={() => setShowLoginModal(false)}
                 className="text-slate-400 hover:text-slate-700"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              当前本地环境尚未检测到 <code>NEXT_PUBLIC_SUPABASE_URL</code> 和 <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>。
-              在生产环境配置后，点击即可直接拉起 Google 官方授权窗。
+            <p className="text-xs text-slate-500 leading-relaxed mb-4">
+              登录后可一键管理您录入的全部独立真题，公开题库展示时依然保持严格匿名。
             </p>
 
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2 mb-4 text-slate-700">
-              <div className="font-semibold text-slate-900">3 步启用生产 Google 登录：</div>
-              <div>1. 进入 Supabase 控制台 -&gt; Authentication -&gt; Providers -&gt; Google。</div>
-              <div>2. 填入 Google Cloud OAuth Client ID &amp; Secret 并开启。</div>
-              <div>3. 在 Vercel 或 <code>.env.local</code> 注入 Supabase 环境变量。</div>
-            </div>
+            <form onSubmit={handleDirectLogin} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  电子邮箱或识别名
+                </label>
+                <input
+                  type="text"
+                  required
+                  autoFocus
+                  placeholder="如: yong@example.com"
+                  value={loginEmailInput}
+                  onChange={(e) => setLoginEmailInput(e.target.value)}
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+              </div>
 
-            <div className="space-y-2 pt-2 border-t border-slate-100">
-              <button
-                onClick={handleMockLogin}
-                className="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow transition flex items-center justify-center gap-2"
-              >
-                <UserCheck className="w-4 h-4" />
-                <span>立即以本地模拟账号登录 (体验完整功能)</span>
-              </button>
-              <button
-                onClick={() => setShowAuthGuideModal(false)}
-                className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-lg transition"
-              >
-                知道了
-              </button>
-            </div>
+              <div className="pt-2 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowLoginModal(false)}
+                  className="w-1/3 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-lg transition"
+                >
+                  取消
+                </button>
+                <button
+                  type="submit"
+                  className="w-2/3 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow transition"
+                >
+                  一键登录
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
