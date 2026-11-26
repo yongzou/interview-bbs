@@ -5,39 +5,32 @@
     "role": "Software Engineer",
     "level": "L3",
     "interview_date": null,
-    "title": "Google | Software Engineer (L3)",
+    "title": "GOOGLE | Software Engineer (L3)",
     "summary": "员工排班区间合并、广告调度状态机设计、魔幻子串字符集匹配。",
     "rounds": [
       {
-        "name": "Coding: 排班时间表区间合并",
+        "name": "排班时间表区间合并",
         "questions": [
           "给出一个人员名单和各自的排班时间表，要求返回最终合并后的排班表，显示每个互斥时间切片（开始时间，结束时间）以及该时间段内在班的所有人员名单。",
-          "输入示例：roster = [['Mary', 10, 40], ['John', 30, 50], ['Peter', 50, 80], ['Crystal', 100, 150], ['Jane', 120, 180]]",
-          "输出示例：[[10, 30, ['Mary']], [30, 40, ['Mary', 'John']], [40, 50, ['John']], [50, 80, ['Peter']], [80, 100, []], [100, 120, ['Crystal']], [120, 150, ['Crystal', 'Jane']], [150, 180, ['Jane']]]"
-        ],
-        "follow_ups": [
+          "输入示例：roster = [['Mary', 10, 40], ['John', 30, 50], ['Peter', 50, 80], ['Crystal', 100, 150], ['Jane', 120, 180]]；输出示例：[[10, 30, ['Mary']], [30, 40, ['Mary', 'John']], [40, 50, ['John']], [50, 80, ['Peter']], [80, 100, []], [100, 120, ['Crystal']], [120, 150, ['Crystal', 'Jane']], [150, 180, ['Jane']]]。",
           "优化扫描线（Line Sweep）或差分事件点的时间复杂度。",
-          "无人在班的空档期区间的边界处理。"
+          "正确处理无人在班的空档期区间的边界。"
         ]
       },
       {
-        "name": "System / Class Design: 广告服务类 (AdService)",
+        "name": "广告服务类 (AdService) 设计",
         "questions": [
-          "设计广告服务类 AdService，实现 InsertAd(content: str, score: int) 和 GetAd() -> str。",
-          "GetAd 约束：1. 必须返回当前分数最高广告；2. 任何广告不能被连续重复取出；3. 取出后有效分数自动减 1。"
-        ],
-        "follow_ups": [
+          "设计广告服务类 AdService，实现 InsertAd(content: str, score: int) 和 GetAd() -> str 两个接口。",
+          "GetAd 约束：1. 必须返回当前分数最高广告；2. 任何广告不能被连续重复取出；3. 取出后有效分数自动减 1。",
           "使用大根堆 + 上次取出暂存指针在 O(log N) 内完成 GetAd。",
-          "所有广告分数递减至 0 或只剩单个广告时的边界处理。"
+          "处理所有广告分数递减至 0 或只剩单个广告时的边界状态。"
         ]
       },
       {
-        "name": "Coding: 魔幻字符串对计数",
+        "name": "魔幻字符串对计数",
         "questions": [
-          "给定全由小写字母构成的字符串 s。若两个非空子串 s1 和 s2 包含的不同字符集合完全相同，则构成魔幻字符串对。",
-          "求满足索引限制 i <= j < k 且 s[i: j+1] 与 s[j+1: k+1] 构成魔幻对的三元组 (i, j, k) 总数。"
-        ],
-        "follow_ups": [
+          "给定全由小写字母构成的字符串 s。若两个非空子串 s1 和 s2 包含的不同字符集合完全相同，则称它们构成魔幻字符串对。",
+          "求满足索引限制 i <= j < k 且 s[i: j+1] 与 s[j+1: k+1] 构成魔幻对的三元组 (i, j, k) 总数。",
           "使用 26 位 bitmask 状态压缩优化前缀与后缀哈希计数。"
         ]
       }
@@ -68,27 +61,23 @@
     "role": "Software Engineer",
     "level": "L5",
     "interview_date": null,
-    "title": "Google | Software Engineer (L5)",
-    "summary": "字典模板变量替换与循环引用检测、BigQuery 日志流每日最慢查询分析系统设计。",
+    "title": "GOOGLE | Software Engineer (L5)",
+    "summary": "字典模板变量替换与循环引用检测、海量日志流每日最慢查询分析系统设计。",
     "rounds": [
       {
-        "name": "Coding: 字典占位符字符串替换 (String Substitution)",
+        "name": "字典占位符字符串替换 (String Substitution)",
         "questions": [
-          "给定字典（如 {'A': 'abc', 'B': 'def'}），以及输入文本（如 '%A%_%B%'），将文本中所有以 % 包裹的 key 替换为字典中的对应 value。"
-        ],
-        "follow_ups": [
-          "若字典值中包含嵌套定义（例如 A 映射为 %B%），如何检测并防止循环引用 (Cycle Detection)？",
-          "单次线性扫描流式解析优化。"
+          "给定字典（如 {'A': 'abc', 'B': 'def'}），以及输入文本（如 '%A%_%B%'），将文本中所有以 % 包裹的 key 替换为字典中的对应 value。",
+          "若字典值中包含嵌套定义（例如 A 映射为 %B%），检测并防止循环引用 (Cycle Detection)。",
+          "实现单次线性扫描流式解析优化。"
         ]
       },
       {
-        "name": "System Design: BigQuery 每日最慢查询检测分析系统",
+        "name": "海量日志流每日最慢查询检测分析系统",
         "questions": [
-          "设计一个每天从海量 BigQuery 查询日志中，找出当天最慢 Query 的系统。以固定天（Fixed Daily Window）而非滑动窗口为时间切片。"
-        ],
-        "follow_ups": [
-          "日志摄入管道吞吐估算、Top-K / Heavy Hitters 分批聚合策略。",
-          "冷热数据分层与跨分区容灾机制。"
+          "设计一个每天从海量查询日志流中，找出当天最慢 Query 的系统。以固定天（Fixed Daily Window）而非滑动窗口为时间切片。",
+          "针对海量日志设计高吞吐摄入管道与 Top-K / Heavy Hitters 分批聚合策略。",
+          "实现冷热数据分层与跨分区容灾机制。"
         ]
       }
     ],
@@ -113,20 +102,22 @@
     "role": "Software Engineer",
     "level": "L4",
     "interview_date": null,
-    "title": "Google | Software Engineer (L4)",
-    "summary": "音符连续手位分组与指法分配（区间极差 <= 4 贪心扫描），多源 BFS 最短路径与节点容错扩展。",
+    "title": "GOOGLE | Software Engineer (L4)",
+    "summary": "连续音符手位极差贪心扫描与指法分配、多源 BFS 拓扑最短路径。",
     "rounds": [
       {
-        "name": "Coding: 音符手位分组与指法分配",
+        "name": "音符手位分组与指法分配",
         "questions": [
           "给定一组连续音符序列，要求将其分成若干组，使得每组最大音符与最小音符的差不超过 4（模拟单手 5 指跨度）。每次换手位移动次数 moves 加 1。同时按照音符与组内最小值的差分配手指编号（0 代表拇指，4 代表小指）。",
-          "输入：[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
-          "输出：moves = 1, 指法列表 = [4, 3, 2, 1, 0, 4, 3, 2, 1, 0]"
-        ],
-        "follow_ups": [
-          "维护区间 (max - min) 与仅判断相邻差的区别陷阱。",
-          "贪心扩展最优性证明：组内贪心尽量多吃为什么换手总次数最少？",
-          "多源 BFS 图上服务器故障传播最短路径追问。"
+          "输入示例：[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]；输出：moves = 1, 指法列表 = [4, 3, 2, 1, 0, 4, 3, 2, 1, 0]。",
+          "维护区间 (max - min) 与仅判断相邻差的区别及反例分析。",
+          "贪心扩展最优性证明：组内贪心尽量多吃为什么保证换手总次数最少。"
+        ]
+      },
+      {
+        "name": "图上多源 BFS 最短路径与节点容错",
+        "questions": [
+          "在分布式拓扑图上，针对突发故障节点设计多源 BFS 最短路径传播与流量重定向算法。"
         ]
       }
     ],
@@ -151,16 +142,15 @@
     "role": "Machine Learning Engineer",
     "level": "L5",
     "interview_date": null,
-    "title": "Google | Machine Learning Engineer (L5)",
-    "summary": "高通量工业图像流分子级别视觉识别清洗与模型在线推理流水线设计。",
+    "title": "GOOGLE | Machine Learning Engineer (L5)",
+    "summary": "工业级高通量图像特征提取与近实时在线模型推理架构。",
     "rounds": [
       {
-        "name": "System Architecture: 工业级高通量图像识别流水线",
+        "name": "高通量图像检测与清洗流水线",
         "questions": [
           "设计近实时、高吞吐的工业级图像检测与流处理清洗系统：实现废品分类与分子级图像识别。",
-          "高并发图像特征向量检索与模型在线推理链路的弹性伸缩与批处理优化。"
-        ],
-        "follow_ups": []
+          "高并发图像特征向量检索与模型在线推理链路的弹性伸缩与动态批处理 (Dynamic Batching) 优化。"
+        ]
       }
     ],
     "questions": [
@@ -182,17 +172,16 @@
     "role": "Software Engineer",
     "level": "Intern",
     "interview_date": null,
-    "title": "Google | Software Engineer (Intern)",
-    "summary": "考试成绩区间分档统计、状态机指令流处理。",
+    "title": "GOOGLE | Software Engineer (Intern)",
+    "summary": "考试成绩区间分档统计与状态转移模拟。",
     "rounds": [
       {
-        "name": "Coding: 成绩区间分桶聚合",
+        "name": "成绩区间分档统计",
         "questions": [
-          "给定 N 名学生的考试成绩数组 results，按规则分类：Failed (<50%)，Passed with Honors (>80%)，其余为 Passed without Honors (50%~80%)。",
+          "给定 N 名学生的考试成绩数组 results，按规则分类：Failed (<50%)，Passed with Honors (>80%)，其余为 Passed without Honors (50%~80% 闭区间)。",
           "返回长度为 3 的数组：[不及格人数, 普通通过人数, 优秀通过人数]。",
-          "示例：results = [50, 80, 81, 99, 30, 77, 67] -> 返回 [1, 4, 2]"
-        ],
-        "follow_ups": []
+          "示例：results = [50, 80, 81, 99, 30, 77, 67] -> 返回 [1, 4, 2]；时间复杂度要求 O(N)。"
+        ]
       }
     ],
     "questions": [
@@ -213,27 +202,23 @@
     "role": "Software Engineer",
     "level": "Senior",
     "interview_date": "2026-11-05",
-    "title": "Google | Software Engineer (Senior)",
-    "summary": "售后退换货自动智能体流程与人机协同审批设计、区间差分数组与前缀和。",
+    "title": "GOOGLE | Software Engineer (Senior)",
+    "summary": "电商售后智能体工作流设计与人机协同审批、区间差分数组与前缀和累计。",
     "rounds": [
       {
-        "name": "System Design: 智能体工作流设计 (Agentic Flow & Human-in-the-Loop)",
+        "name": "电商售后智能体工作流设计 (Agentic Flow & Human-in-the-Loop)",
         "questions": [
           "设计支持电商售后自动退货发起、实时库存核验、退款触发与跟进的 Agentic Flow。",
-          "设计 Human-in-the-Loop (HITL) 机制：当退款金额异常或库存不符时，工作流如何安全挂起、等待人工审批并在通过后自动恢复执行？"
-        ],
-        "follow_ups": [
-          "工作流状态机持久化（Durable Execution）与幂等保证。",
-          "Tool Calling 工具调用异常时的原子回滚机制。"
+          "设计人机协同 (Human-in-the-Loop) 机制：当退款金额异常或库存不符时，工作流如何安全挂起、等待人工审批并在通过后自动恢复执行？",
+          "实现工作流状态机持久化（Durable Execution）与幂等保证。",
+          "实现工具调用（Tool Calling）异常时的原子回滚机制。"
         ]
       },
       {
-        "name": "Coding: 差分数组与前缀和区间累计",
+        "name": "区间差分数组与前缀和累计 (LeetCode 1109 变体)",
         "questions": [
-          "给定区间变更序列与预订变动请求，使用差分数组（Difference Array）结合前缀和（Prefix Sum）高效求解各区间的累计载荷变化。"
-        ],
-        "follow_ups": [
-          "将时间复杂度由暴力 O(N*K) 降低至 O(N + K)。"
+          "给定区间变更序列与预订变动请求，使用差分数组（Difference Array）结合前缀和（Prefix Sum）高效求解各区间的累计载荷变化。",
+          "将单次批量区间更新的时间复杂度由暴力 O(N*K) 降低至 O(N + K)。"
         ]
       }
     ],
@@ -261,18 +246,16 @@
     "role": "Software Engineer",
     "level": "Intern",
     "interview_date": "2026-11-11",
-    "title": "Google | Software Engineer (Intern)",
+    "title": "GOOGLE | Software Engineer (Intern)",
     "summary": "保持相对顺序的双整数序列去重拓扑合并、序列唯一性判定与字典序最小化构造。",
     "rounds": [
       {
-        "name": "Coding: 保持相对顺序的双序列去重合并",
+        "name": "保持相对顺序的双序列去重拓扑合并",
         "questions": [
-          "给定两个整数序列（例如: seq1 = [1, 2, 15, 8], seq2 = [2, 4, 7, 8]），判断能否将它们合并成一个不包含重复数字的单一序列，同时保持每个原始序列中数字的先后相对顺序不变。"
-        ],
-        "follow_ups": [
-          "合并结果在什么条件下是唯一的？在循环中修改哪单行代码即可完成唯一性判定？",
-          "如果存在多个合法合并结果，如何构造字典序最小（Lexicographically Minimal）的序列并修改实现？",
-          "走查边界示例 [[1, 2], [1, 2]] 的执行流程。"
+          "给定两个整数序列（例如: seq1 = [1, 2, 15, 8], seq2 = [2, 4, 7, 8]），判断能否将它们合并成一个不包含重复数字的单一序列，同时保持每个原始序列中数字的先后相对顺序不变。",
+          "在什么条件下合并序列是唯一的？在循环中修改哪单行代码即可完成唯一性判定？",
+          "若存在多个合法合并结果，如何构造字典序最小（Lexicographically Minimal）的序列并修改实现？",
+          "走查边界示例 [[1, 2], [1, 2]] 的执行流程与死循环规避。"
         ]
       }
     ],
@@ -296,26 +279,22 @@
     "role": "Software Engineer",
     "level": "Staff",
     "interview_date": "2026-11-10",
-    "title": "Meta | Software Engineer (Staff)",
-    "summary": "厨房多菜品跨工位作业调度优化、字母表限制下最大化唯一字符单词子集选取。",
+    "title": "META | Software Engineer (Staff)",
+    "summary": "多工序流水线作业排程优化、字符约束下最大化唯一字符单词子集选取。",
     "rounds": [
       {
-        "name": "Coding: 厨房工位流水线作业调度优化 (Job Shop Scheduling)",
+        "name": "流水线作业工位排程优化 (Job Shop Scheduling)",
         "questions": [
-          "多个菜品需要经过固定的工位步骤制作，每个步骤可分配给 3 名不同处理速度的厨师。目标是找出全局完成时间最短的调度排程方案。",
-          "需要统筹工位依赖、步骤顺序与厨师能力，避免闲置等待。"
-        ],
-        "follow_ups": [
-          "流水线调度状态机建模与剪枝策略。"
+          "多个菜品需要经过固定的工位步骤制作，每个步骤可分配给 3 名不同处理速度的工作者。目标是找出全局完成时间最短的调度排程方案。",
+          "需要统筹工位依赖、步骤顺序与资源能力，避免阻塞等待。",
+          "建立作业调度状态机模型与分支剪枝策略。"
         ]
       },
       {
-        "name": "Coding: 字母表配额约束下的单词子集选取",
+        "name": "字符配额约束下的单词子集最大覆盖选取",
         "questions": [
-          "给定单词列表和一个限定字母表，要求选取单词的一个子集，在满足字符配额约束下，最大化选出单词所覆盖的唯一字符数量。"
-        ],
-        "follow_ups": [
-          "集合覆盖 (Set Cover) 回溯分支限界剪枝优化。"
+          "给定单词列表和一个限定字母表，要求选取单词的一个子集，在满足字符配额约束下，最大化选出单词所覆盖的唯一字符数量。",
+          "针对集合覆盖 (Set Cover) 设计回溯分支限界 (Branch & Bound) 剪枝算法。"
         ]
       }
     ],
@@ -339,18 +318,16 @@
     "role": "Software Engineer",
     "level": "Intern",
     "interview_date": "2026-11-10",
-    "title": "Google | Software Engineer (Intern)",
-    "summary": "二叉树整棵左右子树跨节点和与乘积关系统计、后序遍历自底向上状态维护。",
+    "title": "GOOGLE | Software Engineer (Intern)",
+    "summary": "二叉树整棵左右子树跨节点和与乘积关系统计、后序遍历自底向上极值维护。",
     "rounds": [
       {
-        "name": "Coding: 二叉树整棵左右子树跨节点统计",
+        "name": "二叉树全子树跨节点关系判断",
         "questions": [
           "给定一棵二叉树，统计满足条件的节点数量：分别从该节点的左子树和右子树中各取一个节点值，比较它们的和、乘积与当前节点值的大小。",
-          "比较范围是左右【整棵子树】的任意节点组合，而非仅限直接左右孩子。"
-        ],
-        "follow_ups": [
-          "后序遍历（Post-order Traversal）自底向上维护子树最值与集合，避免重复扫描达到 O(N)。",
-          "节点值包含负数时，乘积极值由负负得正产生的最值维护策略。"
+          "比较范围是左右【整棵子树】的任意节点组合，而非仅限直接左右孩子。",
+          "设计后序遍历（Post-order Traversal）自底向上维护子树最值与集合，避免重复扫描达到 O(N) 时间复杂度。",
+          "当节点值允许包含负数时，处理乘积极值由负负得正产生的最值维护策略。"
         ]
       }
     ],
@@ -374,18 +351,17 @@
     "role": "Software Engineer",
     "level": "L4",
     "interview_date": null,
-    "title": "Google | Software Engineer (L4)",
-    "summary": "生产系统低延迟架构优化方案深度复盘、系统 Trade-off 论证与工程推动。",
+    "title": "GOOGLE | Software Engineer (L4)",
+    "summary": "生产系统低延迟架构方案设计与权衡论证。",
     "rounds": [
       {
-        "name": "System Architecture: 生产环境低延迟架构设计复盘",
+        "name": "高并发系统低延迟架构设计与度量",
         "questions": [
-          "深度复盘在生产环境大幅降低系统 Latency 的实际架构方案：",
-          "1. 延迟瓶颈如何定位与度量？",
-          "2. 最终架构与备选方案间的权衡取舍（一致性、吞吐量、复杂度）？",
-          "3. 方案落地过程中遇到的主要技术阻力与量化结果验证？"
-        ],
-        "follow_ups": []
+          "设计高并发线上系统大幅降低 Latency 的架构方案：",
+          "系统延迟瓶颈的精准定位、全链路跟踪与度量方法。",
+          "方案在强一致性、吞吐量与系统复杂度之间的权衡取舍 (Trade-offs)。",
+          "跨团队技术方案论证与上线后量化效果验证机制。"
+        ]
       }
     ],
     "questions": [
@@ -406,18 +382,15 @@
     "role": "Software Engineer",
     "level": "Senior",
     "interview_date": "2026-11-07",
-    "title": "Anthropic | Software Engineer",
-    "summary": "结对编程：严格遵循 TDD (Red-Green-Refactor) 从零实现自定义 Set 数据结构（禁用标准库）。",
+    "title": "ANTHROPIC | Software Engineer",
+    "summary": "TDD 驱动从零手写 Set 数据结构（禁用内置集合类）。",
     "rounds": [
       {
-        "name": "Collaborative Pairing: TDD 手写 Set 数据结构",
+        "name": "测试驱动开发 (TDD) 从零实现 Set 集合",
         "questions": [
-          "结对编程共享 IDE：口述思路与测试用例，严格遵循 TDD (Red -> Green -> Refactor) 循环。",
-          "禁止使用标准库内置 Set，从零实现包含 isEmpty(), add(), contains(), remove(), size() 的自定义集合。"
-        ],
-        "follow_ups": [
-          "哈希冲突处理（拉链法 vs 开放寻址法）与负载因子扩容时机。",
-          "泛型支持与 Null 值语义支持。"
+          "禁用系统标准库内置 Set，严格遵循 TDD (Red -> Green -> Refactor) 循环，从零实现包含 isEmpty(), add(), contains(), remove(), size() 的自定义集合。",
+          "实现哈希冲突处理（拉链法 vs 开放寻址法）与基于负载因子的动态扩容机制。",
+          "实现泛型支持与 Null 值语义。"
         ]
       }
     ],
@@ -442,19 +415,22 @@
     "role": "Software Engineer",
     "level": "Senior",
     "interview_date": "2026-11-04",
-    "title": "Nvidia | Software Engineer (Senior)",
+    "title": "NVIDIA | Software Engineer (Senior)",
     "summary": "分布式任务调度器 (Job Scheduler) 核心机制设计、Exactly-Once 执行、分布式租约与指标聚合系统。",
     "rounds": [
       {
-        "name": "System Design: 分布式任务调度器 (Distributed Job Scheduler)",
+        "name": "高可靠分布式任务调度器 (Distributed Job Scheduler)",
         "questions": [
-          "设计高可靠分布式任务调度器：",
-          "1. 如何保证定时任务在分布式节点中【严格只执行一次】（Exactly-Once Execution）？",
-          "2. 如何确保同一任务不被多个 Worker 并发抢占（分布式锁、租约机制 Lease 与心跳失效保护）？",
-          "3. 节点宕机故障转移、指数退避重试 (Exponential Backoff with Jitter) 与死信队列？",
-          "4. 分布式指标收集与实时聚合架构 (Metrics Logging & Aggregation)。"
-        ],
-        "follow_ups": []
+          "设计高可靠分布式任务调度系统，保证定时任务在分布式节点中【严格只执行一次】（Exactly-Once Execution）。",
+          "设计分布式互斥机制，确保同一任务不被多个 Worker 并发抢占（分布式锁、租约机制 Lease 与心跳失效保护）。",
+          "设计 Worker 宕机时的故障转移、指数退避重试 (Exponential Backoff with Jitter) 与死信队列。"
+        ]
+      },
+      {
+        "name": "海量分布式指标收集与实时聚合架构 (Metrics Logging & Aggregation)",
+        "questions": [
+          "设计支持每秒数百万指标上报的高并发流式摄入与窗口聚合系统。"
+        ]
       }
     ],
     "questions": [
@@ -477,18 +453,16 @@
     "role": "Mobile Engineer",
     "level": "Senior",
     "interview_date": "2026-11-03",
-    "title": "OpenAI | Mobile Engineer (Senior)",
+    "title": "OPENAI | Mobile Engineer (Senior)",
     "summary": "移动端限额保护功能设计：429 API 协议契约、多语言支持、UI 竞态处理与状态机。",
     "rounds": [
       {
-        "name": "Mobile System Design: 客户端使用限额控制 (Usage Limit)",
+        "name": "移动端限额控制系统 (Usage Limit)",
         "questions": [
-          "设计客户端使用限额控制系统：",
-          "1. API 契约：用户达到限额时返回 429 状态码、Retry-After 倒计时、升级链接；客户端如何支持国际化多语言？",
-          "2. UI 提示与竞态：连续快速点击发送时，提示队列如何避免闪烁与状态丢弃？",
-          "3. 响应式 UI 状态流管理与本地缓存交互。"
-        ],
-        "follow_ups": []
+          "设计客户端使用限额控制系统：定义当用户达到限额时后端的 429 API 协议契约（状态码、Retry-After 倒计时、升级链接），并在客户端实现国际化多语言文案适配。",
+          "解决连续快速点击发送时的 UI 竞态问题，设计提示队列避免提示闪烁与状态丢弃。",
+          "设计响应式 UI 状态流与本地离线缓存的交互一致性。"
+        ]
       }
     ],
     "questions": [
