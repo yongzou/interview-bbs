@@ -1,8 +1,9 @@
-import { Experience, SearchExperiencesQuery, SearchExperiencesResult } from '@/types';
+import { Experience, SearchExperiencesQuery, SearchExperiencesResult, SubmitExperienceInput } from '@/types';
 import seedData from '@/data/seed-experiences.json';
 import { createClient } from '@supabase/supabase-js';
+import crypto from 'crypto';
 
-// Environment variables for Supabase
+// Environment variables for Supabase (100% Free tier compatible)
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -13,7 +14,7 @@ const supabase = isSupabaseConfigured ? createClient(supabaseUrl!, supabaseKey!)
 let localExperiences: Experience[] = [...(seedData as Experience[])];
 
 export async function searchExperiences(query: SearchExperiencesQuery): Promise<SearchExperiencesResult> {
-  const { company, role, since, until, topic, limit = 20 } = query;
+  const { company, role, since, until, topic, submitter_id, limit = 20 } = query;
 
   if (isSupabaseConfigured && supabase) {
     let q = supabase
@@ -21,6 +22,9 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
       .select('*', { count: 'exact' })
       .eq('status', 'approved');
 
+    if (submitter_id) {
+      q = q.eq('submitter_id', submitter_id.trim());
+    }
     if (company) {
       q = q.eq('company', company.toLowerCase());
     }
@@ -41,7 +45,6 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
 
     const { data, error, count } = await q;
     if (!error && data) {
-      // Check how many were excluded due to missing date if date filter was provided
       let excludedNoDate = 0;
       if (since || until) {
         let noDateQuery = supabase
@@ -66,6 +69,10 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
   // Local fallback filtering
   let filtered = localExperiences.filter((item) => item.status === 'approved');
 
+  if (submitter_id) {
+    filtered = filtered.filter((item) => item.submitter_id === submitter_id.trim());
+  }
+
   if (company) {
     filtered = filtered.filter((item) => item.company.toLowerCase() === company.toLowerCase());
   }
@@ -73,7 +80,6 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
   if (role) {
     const rLower = role.toLowerCase();
     filtered = filtered.filter((item) => {
-      // Support matching general SWE/码农 keywords
       if (rLower === 'swe' || rLower === 'sde' || rLower === '码农' || rLower === 'engineer') {
         return /swe|sde|engineer|fde|intern/i.test(item.role);
       }
@@ -107,7 +113,6 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
     });
   }
 
-  // Sort by interview_date desc (nulls last)
   filtered.sort((a, b) => {
     if (!a.interview_date) return 1;
     if (!b.interview_date) return -1;
@@ -121,6 +126,45 @@ export async function searchExperiences(query: SearchExperiencesQuery): Promise<
     excluded_no_date: excludedNoDate,
     next_cursor: null,
   };
+}
+
+export async function addExperience(input: SubmitExperienceInput): Promise<Experience> {
+  const comp = input.company.trim().toLowerCase();
+  const role = input.role.trim();
+  const level = input.level?.trim() || null;
+  const title = input.title?.trim() || `${comp.toUpperCase()} ${role} ${level ? `(${level}) ` : ''}面经`;
+
+  const rawHashInput = `${comp}_${role}_${title}_${input.summary}_${JSON.stringify(input.rounds)}`;
+  const content_hash = crypto.createHash('sha256').update(rawHashInput).digest('hex');
+
+  const newExp: Experience = {
+    id: crypto.randomUUID(),
+    company: comp,
+    role: role,
+    level: level,
+    interview_date: input.interview_date?.trim() || null,
+    title: title,
+    summary: input.summary.trim(),
+    rounds: input.rounds || [],
+    questions: input.questions || [],
+    leetcode_refs: input.leetcode_refs || [],
+    tags: input.tags || [],
+    content_hash: content_hash,
+    status: 'approved',
+    submitter_id: input.submitter_id?.trim() || null,
+    created_at: new Date().toISOString(),
+  };
+
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase.from('experiences').insert(newExp).select().single();
+    if (!error && data) {
+      return data as Experience;
+    }
+    console.error('Supabase insert error, falling back to local memory store:', error);
+  }
+
+  localExperiences.unshift(newExp);
+  return newExp;
 }
 
 export async function getExperienceById(id: string): Promise<Experience | null> {

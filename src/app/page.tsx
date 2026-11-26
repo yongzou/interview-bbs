@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Building2, Calendar, Tag, ChevronRight, BookOpen, Terminal, X, Code2, Cpu } from 'lucide-react';
+import { Search, Building2, Calendar, ChevronRight, BookOpen, Terminal, X, Code2, Cpu, PlusCircle, UserCheck } from 'lucide-react';
 import { Experience, SearchExperiencesResult } from '@/types';
 
 const COMPANIES = [
@@ -16,20 +16,36 @@ const COMPANIES = [
 export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState('');
+  const [submitterFilter, setSubmitterFilter] = useState('');
   const [results, setResults] = useState<SearchExperiencesResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [selectedItem, setSelectedItem] = useState<Experience | null>(null);
   const [showMcpGuide, setShowMcpGuide] = useState(false);
+  const [showSubmitModal, setShowSubmitModal] = useState(false);
+
+  // Form states for submission
+  const [newCompany, setNewCompany] = useState('Google');
+  const [newRole, setNewRole] = useState('SWE');
+  const [newLevel, setNewLevel] = useState('L5');
+  const [newDate, setNewDate] = useState('2026-11-20');
+  const [newSummary, setNewSummary] = useState('');
+  const [newRoundName, setNewRoundName] = useState('Round 1: Coding');
+  const [newQuestionText, setNewQuestionText] = useState('');
+  const [newFollowUp, setNewFollowUp] = useState('');
+  const [newLcRef, setNewLcRef] = useState('');
+  const [mySubmitterId, setMySubmitterId] = useState('');
+  const [submitSuccessMsg, setSubmitSuccessMsg] = useState('');
 
   useEffect(() => {
     fetchExperiences();
-  }, [selectedCompany]);
+  }, [selectedCompany, submitterFilter]);
 
   async function fetchExperiences() {
     setLoading(true);
     try {
       const params = new URLSearchParams();
       if (selectedCompany) params.set('company', selectedCompany);
+      if (submitterFilter) params.set('submitter_id', submitterFilter);
       if (searchTerm.trim()) {
         params.set('topic', searchTerm.trim());
       }
@@ -46,6 +62,55 @@ export default function HomePage() {
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
     fetchExperiences();
+  }
+
+  async function handleCreateExperience(e: React.FormEvent) {
+    e.preventDefault();
+    if (!newCompany || !newRole || !newSummary || !newQuestionText) {
+      alert('请填写完整：公司、岗位、考题概括与至少一道详细题目');
+      return;
+    }
+
+    try {
+      const payload = {
+        company: newCompany,
+        role: newRole,
+        level: newLevel,
+        interview_date: newDate,
+        summary: newSummary,
+        rounds: [
+          {
+            name: newRoundName,
+            questions: [newQuestionText],
+            follow_ups: newFollowUp ? [newFollowUp] : [],
+          },
+        ],
+        questions: [newQuestionText],
+        leetcode_refs: newLcRef ? [newLcRef] : [],
+        tags: ['community-submitted'],
+        submitter_id: mySubmitterId || undefined,
+      };
+
+      const res = await fetch('/api/experiences', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        setSubmitSuccessMsg('✅ 题目已成功录入公开题库！公开展示 100% 匿名，无任何用户信息展示。');
+        fetchExperiences();
+        setTimeout(() => {
+          setShowSubmitModal(false);
+          setSubmitSuccessMsg('');
+        }, 2000);
+      } else {
+        alert('提交失败，请重试');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('提交异常');
+    }
   }
 
   const getCompanyColor = (company: string) => {
@@ -72,24 +137,34 @@ export default function HomePage() {
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
-              面经 Agent 知识库
+              公开面经 Agent 知识库
             </h1>
-            <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-              MCP Enabled
+            <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              100% Free & Open MCP
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            纯净结构化大厂面试真题 · 零第三方杂质 · 原生支持 Muse 及各类 AI Agent 自由连接
+            纯净结构化大厂面试真题 · 零第三方杂质 · 原生支持任何人、任何 AI Agent（Muse, Claude, Cursor 等）公开连接与题目更新
           </p>
         </div>
 
-        <button
-          onClick={() => setShowMcpGuide(!showMcpGuide)}
-          className="flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition"
-        >
-          <Terminal className="w-4 h-4 text-blue-600" />
-          <span>Muse / Agent 接入配置</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowSubmitModal(true)}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>提交新题目</span>
+          </button>
+
+          <button
+            onClick={() => setShowMcpGuide(!showMcpGuide)}
+            className="flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition"
+          >
+            <Terminal className="w-4 h-4 text-blue-600" />
+            <span>公开 MCP 接入指南</span>
+          </button>
+        </div>
       </header>
 
       {/* MCP Guide Panel */}
@@ -97,23 +172,56 @@ export default function HomePage() {
         <div className="mb-8 p-5 rounded-xl bg-slate-900 text-slate-100 shadow-md border border-slate-800 text-sm">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-semibold text-base flex items-center gap-2 text-white">
-              <Cpu className="w-4 h-4 text-emerald-400" /> 让 Muse 直接连接本库
+              <Cpu className="w-4 h-4 text-emerald-400" /> 公开 MCP 服务（推广接入说明）
             </h3>
             <button onClick={() => setShowMcpGuide(false)} className="text-slate-400 hover:text-white">
               <X className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-slate-300 mb-3">
-            在 <code className="bg-slate-800 text-amber-300 px-1 py-0.5 rounded">~/.config/muse/settings.json</code> 的 <code className="bg-slate-800 text-amber-300 px-1 py-0.5 rounded">mcp_servers</code> 中加入：
+          <p className="text-slate-300 mb-2">
+            本项目完全免费、公开开放。任何人、任何 Agent 都可以通过公开端点直接连接并使用：
           </p>
-          <pre className="p-3 bg-slate-950 rounded-lg overflow-x-auto text-xs text-emerald-300 font-mono">
+
+          <div className="grid md:grid-cols-2 gap-3 my-3">
+            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+              <span className="text-xs font-bold text-blue-400 block mb-1">1. 任何远程 Agent (Claude Desktop / Cursor / Web)</span>
+              <pre className="text-xs text-emerald-300 font-mono overflow-x-auto">
 {`"interview-bbs": {
-  "url": "http://localhost:3000/api/mcp"
+  "url": "https://your-domain.vercel.app/api/mcp"
 }`}
-          </pre>
-          <p className="mt-3 text-xs text-slate-400">
-            连接后在终端问 Muse：<i>“我想看一下 Google 最近 3 个月码农的面经”</i>，Muse 即可直接通过 MCP 调用题库返回详细结构化题目与追问。
+              </pre>
+            </div>
+
+            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+              <span className="text-xs font-bold text-blue-400 block mb-1">2. 本地 Meta Muse CLI (~/.config/muse/settings.json)</span>
+              <pre className="text-xs text-emerald-300 font-mono overflow-x-auto">
+{`"interview-bbs": {
+  "command": "node",
+  "args": [".../scripts/mcp-stdio.ts"]
+}`}
+              </pre>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-400">
+            支持的公开 Tools: <code className="text-amber-300">search_experiences</code>（搜索查题，无用户信息）、<code className="text-amber-300">submit_experience</code>（写功能，更新题目）、<code className="text-amber-300">my_submissions</code>（本人凭识别码调取自己上传的题目）、<code className="text-amber-300">get_experience</code>（完整轮次详情）。
           </p>
+        </div>
+      )}
+
+      {/* Submitter Filter Bar */}
+      {submitterFilter && (
+        <div className="mb-4 flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800">
+          <div className="flex items-center gap-2">
+            <UserCheck className="w-4 h-4 text-blue-600" />
+            <span>正在查看本人上传的专属题目（识别码: <strong>{submitterFilter}</strong>）</span>
+          </div>
+          <button
+            onClick={() => setSubmitterFilter('')}
+            className="text-blue-600 hover:text-blue-800 font-medium underline"
+          >
+            退出本人视图，返回全量公开题库
+          </button>
         </div>
       )}
 
@@ -137,27 +245,46 @@ export default function HomePage() {
         </div>
       </form>
 
-      {/* Company Filter Pills */}
-      <div className="flex flex-wrap gap-2 mb-8 items-center">
-        <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1">
-          <Building2 className="w-3.5 h-3.5" /> 目标公司:
-        </span>
-        {COMPANIES.map((comp) => {
-          const isSelected = selectedCompany === comp.id;
-          return (
-            <button
-              key={comp.id}
-              onClick={() => setSelectedCompany(comp.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
-                isSelected
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-              }`}
-            >
-              {comp.label}
-            </button>
-          );
-        })}
+      {/* Company Filter Pills & My Submissions query */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div className="flex flex-wrap gap-2 items-center">
+          <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1">
+            <Building2 className="w-3.5 h-3.5" /> 目标公司:
+          </span>
+          {COMPANIES.map((comp) => {
+            const isSelected = selectedCompany === comp.id;
+            return (
+              <button
+                key={comp.id}
+                onClick={() => setSelectedCompany(comp.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                  isSelected
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                {comp.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quick query for user's own submissions */}
+        <div className="flex items-center gap-1.5">
+          <input
+            type="text"
+            placeholder="输入识别码查本人提交..."
+            value={mySubmitterId}
+            onChange={(e) => setMySubmitterId(e.target.value)}
+            className="px-2.5 py-1 text-xs border border-slate-300 rounded-lg w-40 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+          <button
+            onClick={() => setSubmitterFilter(mySubmitterId)}
+            className="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition"
+          >
+            查我的题
+          </button>
+        </div>
       </div>
 
       {/* Results Header */}
@@ -253,7 +380,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex items-center gap-1 text-blue-600 font-medium group-hover:translate-x-0.5 transition">
-                  <span>查看全套轮次</span>
+                  <span>查看全套轮次与追问</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </div>
               </div>
@@ -351,6 +478,161 @@ export default function HomePage() {
                 关闭
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Submit Modal */}
+      {showSubmitModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div className="p-5 border-b border-slate-200 flex justify-between items-center">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">向公开题库提交新考题</h3>
+                <p className="text-xs text-slate-500">对外 100% 匿名展示，不泄露任何用户信息</p>
+              </div>
+              <button onClick={() => setShowSubmitModal(false)} className="text-slate-400 hover:text-slate-700">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateExperience} className="p-6 overflow-y-auto space-y-4 text-xs">
+              {submitSuccessMsg ? (
+                <div className="p-4 bg-emerald-50 text-emerald-800 rounded-xl text-center font-medium">
+                  {submitSuccessMsg}
+                </div>
+              ) : null}
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">目标公司 *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newCompany}
+                    onChange={(e) => setNewCompany(e.target.value)}
+                    placeholder="如 Google, Meta, Stripe..."
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">岗位与职级 *</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={newRole}
+                      onChange={(e) => setNewRole(e.target.value)}
+                      placeholder="SWE / SDE"
+                      className="w-2/3 px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500"
+                    />
+                    <input
+                      type="text"
+                      value={newLevel}
+                      onChange={(e) => setNewLevel(e.target.value)}
+                      placeholder="L5 / E6"
+                      className="w-1/3 px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">面试日期</label>
+                  <input
+                    type="date"
+                    value={newDate}
+                    onChange={(e) => setNewDate(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">您的识别码 (可选)</label>
+                  <input
+                    type="text"
+                    value={mySubmitterId}
+                    onChange={(e) => setMySubmitterId(e.target.value)}
+                    placeholder="仅用于日后检索自己上传的题"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">题目核心概述 *</label>
+                <input
+                  type="text"
+                  required
+                  value={newSummary}
+                  onChange={(e) => setNewSummary(e.target.value)}
+                  placeholder="一句话说明核心考题与考点"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">轮次名称 *</label>
+                <input
+                  type="text"
+                  required
+                  value={newRoundName}
+                  onChange={(e) => setNewRoundName(e.target.value)}
+                  placeholder="如 Round 1: Coding (前缀和) 或 System Design"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">详细题目描述与输入输出 *</label>
+                <textarea
+                  required
+                  rows={4}
+                  value={newQuestionText}
+                  onChange={(e) => setNewQuestionText(e.target.value)}
+                  placeholder="输入题目要求、输入输出样例、特殊条件约束..."
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">面试官追问 (Follow-ups)</label>
+                <input
+                  type="text"
+                  value={newFollowUp}
+                  onChange={(e) => setNewFollowUp(e.target.value)}
+                  placeholder="时空复杂度要求、拓展边界、规模放大..."
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">相关 LeetCode 题目号 (可选)</label>
+                <input
+                  type="text"
+                  value={newLcRef}
+                  onChange={(e) => setNewLcRef(e.target.value)}
+                  placeholder="如 1109 Corporate Flight Bookings"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                />
+              </div>
+
+              <div className="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSubmitModal(false)}
+                  className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-100"
+                >
+                  取消
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow"
+                >
+                  确认提交到题库
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

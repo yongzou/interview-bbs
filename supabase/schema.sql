@@ -1,5 +1,6 @@
--- Interview Knowledge Base & MCP Backend Schema
+-- Public Interview Knowledge Base & MCP Backend Schema
 -- Clean pure factual question indexing with zero third-party traces.
+-- 100% Free Tier Compatible (Supabase Free Tier)
 
 -- 1. Boards
 CREATE TABLE IF NOT EXISTS boards (
@@ -34,7 +35,7 @@ CREATE TABLE IF NOT EXISTS experiences (
   tags TEXT[] NOT NULL DEFAULT '{}'::text[], -- ["coding", "system-design", "ai-coding", "greedy"]
   content_hash TEXT UNIQUE NOT NULL, -- SHA-256 digest for deduplication (no site URLs)
   status TEXT NOT NULL DEFAULT 'approved', -- 'approved', 'pending', 'rejected'
-  submitted_by UUID,
+  submitter_id TEXT,                 -- Submitter's custom key/id (only used for their own retrieval, NEVER shown publicly)
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -44,18 +45,9 @@ CREATE INDEX IF NOT EXISTS idx_experiences_role ON experiences(role);
 CREATE INDEX IF NOT EXISTS idx_experiences_interview_date ON experiences(interview_date DESC NULLS LAST);
 CREATE INDEX IF NOT EXISTS idx_experiences_tags ON experiences USING GIN(tags);
 CREATE INDEX IF NOT EXISTS idx_experiences_status ON experiences(status);
+CREATE INDEX IF NOT EXISTS idx_experiences_submitter ON experiences(submitter_id);
 
 -- Full text search index
 CREATE INDEX IF NOT EXISTS idx_experiences_fts ON experiences USING GIN(
   to_tsvector('english', coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || array_to_string(questions, ' '))
-);
-
--- 3. API Keys (for write authentication)
-CREATE TABLE IF NOT EXISTS api_keys (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID,
-  key_hash TEXT UNIQUE NOT NULL,
-  scope TEXT NOT NULL DEFAULT 'read', -- 'read', 'write', 'admin'
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  last_used_at TIMESTAMPTZ
 );
