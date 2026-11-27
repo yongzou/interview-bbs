@@ -51330,6 +51330,270 @@ var seed_experiences_default = [
     interview_date: "2026-11-23",
     content_hash: "017109ca8c5835ef4a3373cf6703be4e4462288d0a7f5e260003b7aafee42ab3",
     status: "approved"
+  },
+  {
+    id: "q-amazon-ed2919ad",
+    company: "amazon",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "\u5B9E\u73B0\u4E00\u4E2A\u6ED1\u52A8\u7A97\u53E3\u9650\u6D41\u5668 (Sliding Window Rate Limiter)",
+    requirements: [
+      "Implement a sliding window rate limiter.",
+      "For each user, allow at most 'k' requests within the last 't' seconds.",
+      "Clarify window boundaries: requests within the time interval (now - t, now] are considered.",
+      "Clarify handling of rejected requests: rejected requests should not be counted or added to the queue.",
+      "Consider an implementation using a hash map where each user maintains a deque of request timestamps."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "rate-limiter",
+      "sliding-window",
+      "deque",
+      "hash-map",
+      "concurrency"
+    ],
+    interview_date: "2026-11-23",
+    content_hash: "ed2919ad51c6bed69b8fd77acefb21d26b9fdfeca63f063d1c6521d76b7d73d5",
+    status: "approved"
+  },
+  {
+    id: "q-nvidia-d2483c10",
+    company: "nvidia",
+    role: "Software Engineer",
+    level: "Intern",
+    category: "Coding",
+    title: "Layer Scheduling Order (Topological Sort)",
+    requirements: [
+      "Given a network (N), implement a function to determine a legal scheduling order for its layers.",
+      "The problem tests knowledge of topological sorting."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "graph",
+      "topological-sort",
+      "scheduling"
+    ],
+    interview_date: null,
+    content_hash: "d2483c10533851206deff85d7e57d3be8fda607b6a534d55817b6e84e17a15f2",
+    status: "approved"
+  },
+  {
+    id: "q-google-d37a474e",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "\u6709\u5411\u9053\u8DEF\u6700\u5C0F\u53CD\u5411\u884C\u9A76\u6B21\u6570 (0-1 BFS)",
+    requirements: [
+      "Given a directed graph representing a network of roads.",
+      "Find the minimum number of times one must traverse a road in the reverse direction (against its original directed flow) to get from a specified source node S to a target node T.",
+      "Example: Given roads (0,1), (2,1), (2,3), (4,3). To go from node 0 to node 4, one possible path is 0 \u2192 1 \u2192 2 \u2192 3 \u2192 4. In this path, 1 \u2192 2 is a reverse traversal (original was 2 \u2192 1) and 3 \u2192 4 is a reverse traversal (original was 4 \u2192 3). The total number of reverse traversals is 2.",
+      "Hint: Consider modeling the problem as a graph where original directed edges have a weight of 0, and potential reverse traversals have a weight of 1. Since edge weights are only 0 or 1, a 0-1 BFS algorithm can be used. When traversing an edge with weight 0, add it to the front of a deque; for an edge with weight 1, add it to the back."
+    ],
+    leetcode_ref: "1263 Minimum Cost to Make At Least One Valid Path in a Grid (\u53D8\u4F53)",
+    tags: [
+      "graph",
+      "shortest-path",
+      "0-1-bfs",
+      "bfs",
+      "deque"
+    ],
+    interview_date: "2026-11-25",
+    content_hash: "d37a474ee46c48b4dd0ee1085ea3cd05a845c28c89d3aa37d49b668212ca4c4a",
+    status: "approved"
+  },
+  {
+    id: "q-google-ca4232a0",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "\u6709\u5411\u9053\u8DEF\u6700\u5C0F\u8D39\u7528 (Dijkstra)",
+    requirements: [
+      "Building upon the previous problem, assume that each reverse traversal now incurs a specific, potentially different, 'toll' (cost). All tolls are non-negative.",
+      "Find the minimum total cost to get from a specified source node S to a target node T.",
+      "Hint: Since edge weights (tolls for reverse traversals, and 0 for forward traversals) are now arbitrary non-negative values, Dijkstra's algorithm should be used to find the shortest path by cost."
+    ],
+    leetcode_ref: "743 Network Delay Time (\u53D8\u4F53)",
+    tags: [
+      "graph",
+      "shortest-path",
+      "dijkstra",
+      "priority-queue"
+    ],
+    interview_date: "2026-11-25",
+    content_hash: "ca4232a05238d7433641d79b6e50ed7a1dcc310e969e9a6835ff7cd89b44bc47",
+    status: "approved"
+  },
+  {
+    id: "q-nvidia-d12f1d17",
+    company: "nvidia",
+    role: "Software Engineer",
+    level: "Senior",
+    category: "System Design",
+    title: "Design a Distributed Job Scheduler",
+    requirements: [
+      "Design a Job Scheduler.",
+      "How to ensure a scheduled work executes only once?",
+      "How to ensure the same work is not picked up by multiple executors?",
+      "How to handle common errors and fallback mechanisms?"
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "distributed-systems",
+      "job-scheduler",
+      "fault-tolerance",
+      "concurrency",
+      "idempotency"
+    ],
+    interview_date: "2026-11-04",
+    content_hash: "d12f1d17b6a46ebcee6cec7077bd4fe190b3a87998ec243937f4ececef104081",
+    status: "approved"
+  },
+  {
+    id: "q-nvidia-dfa3f972",
+    company: "nvidia",
+    role: "Software Engineer",
+    level: "Senior",
+    category: "System Design",
+    title: "Design a Distributed Metrics Logging and Aggregation System",
+    requirements: [
+      "Design a Distributed Metrics Logging and Aggregation System."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "distributed-systems",
+      "metrics",
+      "logging",
+      "aggregation",
+      "monitoring"
+    ],
+    interview_date: "2026-11-04",
+    content_hash: "dfa3f972ca4ea0f5133b9cee130bd50950ea4c72671e2616e092939f298fd022",
+    status: "approved"
+  },
+  {
+    id: "q-google-90761a54",
+    company: "google",
+    role: "Software Engineer",
+    level: "Intern",
+    category: "Coding",
+    title: "Merge Two Sequences: No Duplicates, Relative Order Preserved",
+    requirements: [
+      "Given two integer sequences as input, determine if they can be merged into a single sequence that contains no duplicate numbers, while maintaining the relative order of numbers within each original sequence.",
+      "Example: For input sequences `seq1 = [1, 2, 15, 8]` and `seq2 = [2, 4, 7, 8]`, determine if a valid merged sequence exists.",
+      "Under what conditions is the consolidation unique? What single line in your loop would you change to check for uniqueness?",
+      "How would you obtain the lexicographically minimal merged sequence? Describe the necessary code modifications."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "array",
+      "sequence",
+      "merge",
+      "duplicates",
+      "relative-order",
+      "greedy",
+      "dynamic-programming"
+    ],
+    interview_date: "2026-11-11",
+    content_hash: "90761a542c8b390a5e37f03de59acbcd0e2fa642bd07c0e6666d8fcd9f22d79e",
+    status: "approved"
+  },
+  {
+    id: "q-meta-1a8dc0e0",
+    company: "meta",
+    role: "Software Engineer",
+    level: "E6",
+    category: "Coding",
+    title: "Kitchen Orders Scheduling",
+    requirements: [
+      "A kitchen has to cook an order made of several dishes. Each dish follows a recipe, which is a fixed sequence of station steps. You need to assign every step to one of three chefs.",
+      "The goal is to finish the whole order as fast as possible.",
+      "Consider that picking the fastest chef for each step is a good start, but the order you schedule those steps in matters too. Provide an optimal scheduling strategy."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "scheduling",
+      "optimization",
+      "greedy",
+      "dynamic-programming"
+    ],
+    interview_date: "2026-11-10",
+    content_hash: "1a8dc0e0255e8e612eed107c258f53245e7d5c32eab6940e9ca8608f9babe1fa",
+    status: "approved"
+  },
+  {
+    id: "q-meta-c2d0859a",
+    company: "meta",
+    role: "Software Engineer",
+    level: "E6",
+    category: "Coding",
+    title: "Maximize Unique Characters from Word Subset",
+    requirements: [
+      "Given a list of words and an alphabet, pick a subset of words whose combined character coverage is as large as possible.",
+      "The constraint is that no two picked words are allowed to share even one character."
+    ],
+    leetcode_ref: "1239. Maximum Length of a Concatenated String with Unique Characters (\u53D8\u4F53)",
+    tags: [
+      "backtracking",
+      "bitmask",
+      "string",
+      "subset",
+      "optimization"
+    ],
+    interview_date: "2026-11-10",
+    content_hash: "c2d0859a6608e71ee710acddcaa5878f3521eb17839eb8c411dfc7abd6161bec",
+    status: "approved"
+  },
+  {
+    id: "q-meta-c4038ad5",
+    company: "meta",
+    role: "Software Engineer",
+    level: "E6",
+    category: "System Design",
+    title: "Ads Click Aggregator",
+    requirements: [
+      "Design a system to aggregate ad clicks efficiently and at scale."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "data-aggregation",
+      "real-time",
+      "analytics",
+      "distributed-systems",
+      "scalability"
+    ],
+    interview_date: "2026-11-10",
+    content_hash: "c4038ad5c883813e800f6d87f3e97547ab676302d04cb5b3756125863c7fb6db",
+    status: "approved"
+  },
+  {
+    id: "q-meta-8b532e0e",
+    company: "meta",
+    role: "Software Engineer",
+    level: "E6",
+    category: "System Design",
+    title: "News Feed System",
+    requirements: [
+      "Design a scalable and highly available news feed system."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "news-feed",
+      "fanout",
+      "real-time",
+      "distributed-systems",
+      "scalability",
+      "database"
+    ],
+    interview_date: "2026-11-10",
+    content_hash: "8b532e0ec3fb2652abb6ad62ababcbae6cffc886f12f24d20ce380d5ba07950f",
+    status: "approved"
   }
 ];
 
