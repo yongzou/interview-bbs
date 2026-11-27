@@ -40,10 +40,10 @@
 
 ## 3. 标准日常运维命令 (Cheat Sheet)
 
-### 步骤一：安全增量爬取（20 分钟慢读模式）
+### 步骤一：安全增量爬取（30 分钟标准人类沉浸慢读模式）
 ```bash
-# 启动 20 分钟拟人会话 (单篇停留 20~30s，双段滚轮，满 20 分钟自动退出)
-/usr/bin/python3 /Users/yong/crawler/crawler.py --max-minutes 20 --max-pages 15
+# 启动 30 分钟拟人会话 (单篇停留 20~30s，双段滚轮，满 30 分钟自动退出，单次吞下 35~45 篇)
+/usr/bin/python3 /Users/yong/crawler/crawler.py --max-minutes 30 --max-pages 20
 ```
 
 ### 步骤二：题目智能提取与多端同步
