@@ -16,7 +16,8 @@ export function createMcpServer(): McpServer {
     {
       company: z.string().optional().describe('目标公司名，如 google, meta, openai, anthropic, nvidia'),
       role: z.string().optional().describe('通用岗位类型，如 Software Engineer, SWE, 码农, Machine Learning Engineer, Mobile Engineer'),
-      category: z.string().optional().describe('题目类别过滤：Coding, System Design, ML Architecture, Mobile System Design'),
+      category: z.string().optional().describe('题目类别过滤：Coding, System Design, ML Architecture, Mobile System Design, Behavioral'),
+      source: z.string().optional().describe('数据源过滤：1point3acres (一手变体), leetcode (高频母题), glassdoor (真实BQ与架构)'),
       since: z.string().optional().describe('查询起始时间 (YYYY-MM-DD)，内部用于时间切片计算，如过去3个月'),
       until: z.string().optional().describe('查询截止时间 (YYYY-MM-DD)'),
       topic: z.string().optional().describe('考点关键词，如 line sweep, greedy, bfs, system design, tdd, tree, dp, idempotency'),
@@ -162,6 +163,59 @@ ${reqText}`;
       const list = stats.map((s) => `- **${s.company.toUpperCase()}**: ${s.count} 道题目`).join('\n');
       return {
         content: [{ type: 'text', text: `题库收录公司概览（共 ${stats.length} 家公司）：\n\n${list}` }],
+      };
+    }
+  );
+
+  // 6. get_mock_interview: 生成大厂全真 1:1 模拟面试套卷 (Coding + System Design + Behavioral)
+  server.tool(
+    'get_mock_interview',
+    '为指定目标大厂（如 google, meta, amazon, apple, nvidia, openai）一键生成全真 1:1 模拟面试套题（包含真实 Coding 真题 + System Design 架构题 + Behavioral/LP 行为面试题）。',
+    {
+      company: z.string().describe('目标大厂名称，如 google, meta, amazon, apple, nvidia, openai'),
+      role: z.string().optional().describe('岗位类型，默认为 Software Engineer'),
+    },
+    async ({ company, role }) => {
+      const res = await searchExperiences({ company, role, limit: 100 });
+      if (res.items.length === 0) {
+        return {
+          content: [{ type: 'text', text: `暂无 ${company.toUpperCase()} 的模拟面试题目。` }],
+        };
+      }
+
+      const codings = res.items.filter((q) => q.category === 'Coding');
+      const systemDesigns = res.items.filter((q) => q.category === 'System Design' || q.category === 'ML Architecture');
+      const behaviorals = res.items.filter((q) => q.category === 'Behavioral');
+
+      const pickedCoding = codings[Math.floor(Math.random() * codings.length)] || codings[0];
+      const pickedDesign = systemDesigns[Math.floor(Math.random() * systemDesigns.length)] || systemDesigns[0];
+      const pickedBQ = behaviorals[Math.floor(Math.random() * behaviorals.length)] || behaviorals[0];
+
+      let output = `# 🎯 [${company.toUpperCase()}] 全真 1:1 模拟面试全套套题\n\n`;
+
+      if (pickedCoding) {
+        const lcRef = pickedCoding.leetcode_ref ? ` (${pickedCoding.leetcode_ref})` : '';
+        output += `## 💻 第 1 轮：Algorithm & Coding (45分钟)\n`;
+        output += `**考题**: ${pickedCoding.title}${lcRef}\n`;
+        output += `**题设与边界要求**:\n` + pickedCoding.requirements.map((r, i) => `  ${i + 1}. ${r}`).join('\n') + `\n\n---\n\n`;
+      }
+
+      if (pickedDesign) {
+        output += `## 🏗️ 第 2 轮：System Design & Architecture (45分钟)\n`;
+        output += `**系统设计考题**: ${pickedDesign.title}\n`;
+        output += `**系统目标与规模要求**:\n` + pickedDesign.requirements.map((r, i) => `  ${i + 1}. ${r}`).join('\n') + `\n\n---\n\n`;
+      }
+
+      if (pickedBQ) {
+        output += `## 🤝 第 3 轮：Culture Fit & Behavioral (30分钟)\n`;
+        output += `**行为核心考点**: ${pickedBQ.title}\n`;
+        output += `**面试官考察提问**:\n` + pickedBQ.requirements.map((r, i) => `  ${i + 1}. ${r}`).join('\n') + `\n\n---\n\n`;
+      }
+
+      output += `> 💡 **AI 模拟面试官指令**：请切换为 ${company.toUpperCase()} 资深面试官角色，引导候选人逐轮作答、评估复杂度、并在每轮结束后进行深度追问。`;
+
+      return {
+        content: [{ type: 'text', text: output }],
       };
     }
   );

@@ -1091,5 +1091,505 @@
     "interview_date": "2026-11-10",
     "content_hash": "8b532e0ec3fb2652abb6ad62ababcbae6cffc886f12f24d20ce380d5ba07950f",
     "status": "approved"
+  },
+  {
+    "id": "gd-e31bfdff",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Behavioral",
+    "title": "Amazon LP: Customer Obsession & Architectural Trade-offs",
+    "requirements": [
+      "Tell me about a time when you had to advocate for the customer against strong internal resistance or short-term deadlines.",
+      "Follow-up: What metrics did you use to measure customer impact versus operational overhead?",
+      "Follow-up: What was the trade-off you had to accept, and how did you communicate that to non-technical stakeholders?"
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "amazon-lp",
+      "customer-obsession",
+      "leadership-principles"
+    ],
+    "content_hash": "e31bfdff87e1d78b",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-15",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-6864cbba",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Behavioral",
+    "title": "Amazon LP: Bias for Action with Incomplete Data",
+    "requirements": [
+      "Describe a high-stakes technical situation where you had to make a critical architecture or deployment decision with only 50-60% of the information available.",
+      "Follow-up: How did you evaluate the reversibility (one-way door vs two-way door) of this decision?",
+      "Follow-up: If the decision turned out to have negative side effects, how did you course-correct?"
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "amazon-lp",
+      "bias-for-action",
+      "two-way-door"
+    ],
+    "content_hash": "6864cbba6c796361",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-12",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-962ddf25",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "Senior SDE",
+    "category": "Behavioral",
+    "title": "Amazon LP: Have Backbone; Disagree and Commit",
+    "requirements": [
+      "Tell me about a time you strongly disagreed with a Principal Engineer or Manager on an architectural direction.",
+      "Follow-up: How did you present your counter-proposal with data rather than intuition?",
+      "Follow-up: Once leadership made the final call against your recommendation, how did you ensure your team fully committed without lingering resentment?"
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "amazon-lp",
+      "have-backbone",
+      "leadership"
+    ],
+    "content_hash": "962ddf250a71b8c9",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-08",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-0a96e431",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "System Design",
+    "title": "Design Amazon Locker Delivery & Pin Allocation Service",
+    "requirements": [
+      "Design the backend service managing physical Amazon Lockers distributed across a metropolitan area.",
+      "Requirements: Handling parcel drop-off by delivery drivers, package expiration, and secure PIN/Bluetooth authentication for customer pickup.",
+      "Scale: Support 100,000 physical locker banks with intermittent cellular connectivity; ensure zero double-booking of locker slots during peak holiday rush."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "system-design",
+      "distributed-systems",
+      "offline-first",
+      "lockers"
+    ],
+    "content_hash": "0a96e4319381b2c6",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-14",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-70e491b2",
+    "company": "google",
+    "role": "Software Engineer",
+    "level": "L5 (Senior)",
+    "category": "Behavioral",
+    "title": "Googleyness & Leadership: Navigating Ambiguity and Team Conflict",
+    "requirements": [
+      "Tell me about a project where the technical requirements from product were completely ambiguous or changed fundamentally halfway through development.",
+      "Follow-up: How did you establish engineering milestones and prevent team burnout?",
+      "Follow-up: Give an example of how you promoted diverse perspectives in a high-tension technical design review."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "googleyness",
+      "leadership",
+      "ambiguity"
+    ],
+    "content_hash": "70e491b285c3fbf0",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-16",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-f43f8e0f",
+    "company": "google",
+    "role": "Software Engineer",
+    "level": "L4",
+    "category": "System Design",
+    "title": "Design Google Drive Real-time Delta Sync Engine",
+    "requirements": [
+      "Design the desktop-to-cloud synchronization protocol for millions of active files.",
+      "Requirements: Support chunk-level delta synchronization (rsync style) so small edits in 1GB files only upload modified blocks.",
+      "Concurrency: Resolve conflicting concurrent offline edits without data loss."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "system-design",
+      "storage",
+      "delta-sync",
+      "concurrency"
+    ],
+    "content_hash": "f43f8e0f3a666a46",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-18",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-7c2f143c",
+    "company": "meta",
+    "role": "Software Engineer",
+    "level": "E5",
+    "category": "Behavioral",
+    "title": "Meta Jedi Interview: Move Fast & Cross-Functional Impact",
+    "requirements": [
+      "Tell me about a time you identified a critical production reliability or latency issue that was outside your direct team's scope.",
+      "Follow-up: How did you drive cross-team consensus across 3+ engineering organizations to ship the fix within 2 weeks?",
+      "Follow-up: When did moving fast result in a breaking regression, and what structural changes did you introduce to prevent it recurring?"
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "meta-jedi",
+      "move-fast",
+      "cross-functional"
+    ],
+    "content_hash": "7c2f143c1b87ca9a",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-10",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-81a67ab7",
+    "company": "meta",
+    "role": "Software Engineer",
+    "level": "E5",
+    "category": "System Design",
+    "title": "Design Instagram Stories 24-Hour Ephemeral Pipeline",
+    "requirements": [
+      "Design the backend feed generation and automated 24-hour expiration system for Stories.",
+      "Requirements: Instant media processing (video transcoding/thumbnails), low-latency viewer ring queries (who viewed my story), and strict zero-trace deletion after 24h.",
+      "Scale: 500M daily active story uploaders, 99.99% availability."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "system-design",
+      "multimedia",
+      "ttl-caching",
+      "feed-generation"
+    ],
+    "content_hash": "81a67ab7ba9b5655",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-05",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-7fa8f760",
+    "company": "apple",
+    "role": "Software Engineer",
+    "level": "ICT4",
+    "category": "Behavioral",
+    "title": "Apple Engineering: Extreme Attention to Detail & Privacy by Design",
+    "requirements": [
+      "Tell me about a time you refused to ship a feature because an edge-case performance degradation or privacy risk was discovered right before launch.",
+      "Follow-up: How did you navigate pressure from project managers demanding an on-time release?",
+      "Follow-up: How do you balance rigorous unit/integration testing with rapid prototyping in your daily workflow?"
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "apple-culture",
+      "privacy",
+      "engineering-excellence"
+    ],
+    "content_hash": "7fa8f760d9bc970d",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-19",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-885eda1b",
+    "company": "apple",
+    "role": "Software Engineer",
+    "level": "ICT4",
+    "category": "System Design",
+    "title": "Design Apple Pay Tokenization & Fraud Pre-Auth Gateway",
+    "requirements": [
+      "Design the ultra-secure tokenization gateway connecting iOS Secure Enclave, merchant terminals, and card payment networks (Visa/Mastercard).",
+      "Requirements: Zero plaintext Primary Account Number (PAN) storage, single-use Device Account Number (DAN) validation within 100ms.",
+      "High Availability: 99.999% uptime across global data centers with active-active latency routing."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "system-design",
+      "fintech",
+      "tokenization",
+      "security",
+      "low-latency"
+    ],
+    "content_hash": "885eda1bee37639f",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-02",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-deaa50a1",
+    "company": "nvidia",
+    "role": "Software Engineer",
+    "level": "Senior",
+    "category": "Behavioral",
+    "title": "Nvidia Culture: Intellectual Honesty and First-Principles Problem Solving",
+    "requirements": [
+      "Describe a scenario where existing industry standard software/libraries proved too slow or flawed, and you had to build a custom solution from first principles.",
+      "Follow-up: When did a technical hypothesis you championed fail completely under profiling? How did you pivot openly without defensive bias?"
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "behavioral",
+      "nvidia-culture",
+      "intellectual-honesty",
+      "first-principles"
+    ],
+    "content_hash": "deaa50a1ad5fb4bc",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-17",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "gd-37d6e8c6",
+    "company": "nvidia",
+    "role": "Software Engineer",
+    "level": "Senior",
+    "category": "System Design",
+    "title": "Design Large-Scale GPU Cluster Telemetry & Thermal Throttling Controller",
+    "requirements": [
+      "Design real-time telemetry collection for a cluster of 64,000 H100 GPUs running distributed LLM training.",
+      "Requirements: Ingest metric streams (power draw, tensor core utilization, NVLink bandwidth, VRAM temperature) with <500ms latency.",
+      "Action: Automatically detect single-node degradation or stragglers and migrate MPI job checkpoints before catastrophic job failure."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "system-design",
+      "gpu-infra",
+      "real-time-telemetry",
+      "ai-cluster"
+    ],
+    "content_hash": "37d6e8c6629a3908",
+    "status": "approved",
+    "source": "glassdoor",
+    "interview_date": "2026-11-21",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-3f908bd3",
+    "company": "google",
+    "role": "Software Engineer",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Evaluate Division (Variable Equations)",
+    "requirements": [
+      "Given an array of variable pairs equations and an array of real values, evaluate queries requesting division between arbitrary variables.",
+      "Graph Modeling: Construct a directed weighted graph where edge (A -> B) has weight val, and (B -> A) has weight 1.0/val.",
+      "Follow-up: How to handle 10^5 dynamic updates with Union-Find (Disjoint Set with edge weights) rather than BFS/DFS query traversals?"
+    ],
+    "leetcode_ref": "LeetCode 399. Evaluate Division",
+    "tags": [
+      "graph",
+      "bfs",
+      "dfs",
+      "union-find",
+      "google-top"
+    ],
+    "content_hash": "3f908bd3043cc9c8",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-20",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-2ea35f90",
+    "company": "google",
+    "role": "Software Engineer",
+    "level": "L4",
+    "category": "Coding",
+    "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+    "requirements": [
+      "Given an m x n grid with arrow direction cells (right, left, down, up), find the minimum cost to modify arrows to travel from top-left (0,0) to bottom-right (m-1, n-1).",
+      "Algorithm: Solve in O(m * n) time using 0-1 BFS with a double-ended queue (deque) instead of standard O(E log V) Dijkstra.",
+      "Follow-up: What if cell modification cost varies depending on the angle turned (90-degree turn vs 180-degree reversal)?"
+    ],
+    "leetcode_ref": "LeetCode 1368. Minimum Cost to Make at Least One Valid Path in a Grid",
+    "tags": [
+      "0-1-bfs",
+      "shortest-path",
+      "matrix",
+      "google-top"
+    ],
+    "content_hash": "2ea35f90ad9148b5",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-24",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-63e422eb",
+    "company": "meta",
+    "role": "Software Engineer",
+    "level": "E4 / E5",
+    "category": "Coding",
+    "title": "Valid Word Abbreviation & Generalized Regex Matcher",
+    "requirements": [
+      "A string can be abbreviated by replacing any number of non-adjacent substrings with their lengths. Determine if string matches abbr.",
+      "Edge Cases: Reject leading zeros (e.g. '01' is invalid) and out-of-bound jumps.",
+      "Follow-up (Meta E5): Extend the problem to match against an abbreviation pattern containing wildcard '*' representing arbitrary alphanumeric runs."
+    ],
+    "leetcode_ref": "LeetCode 408. Valid Word Abbreviation (Meta Core)",
+    "tags": [
+      "two-pointers",
+      "string-parsing",
+      "meta-core",
+      "high-frequency"
+    ],
+    "content_hash": "63e422ebfee52fed",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-22",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-0e65a5b3",
+    "company": "meta",
+    "role": "Software Engineer",
+    "level": "E5",
+    "category": "Coding",
+    "title": "Lowest Common Ancestor of a Binary Tree with Parent Pointers",
+    "requirements": [
+      "Given two nodes p and q in a binary tree where each node has a pointer to its parent (Node.parent). Find their lowest common ancestor.",
+      "Memory Optimization: Solve in O(1) auxiliary space without storing visited nodes in a hash set (reduce to Linked List Cycle Intersection).",
+      "Follow-up: What if parent pointers form an arbitrary directed acyclic graph (DAG) rather than a strict binary tree?"
+    ],
+    "leetcode_ref": "LeetCode 1650. Lowest Common Ancestor of a Binary Tree III",
+    "tags": [
+      "binary-tree",
+      "two-pointers",
+      "lca",
+      "meta-core"
+    ],
+    "content_hash": "0e65a5b3c32781a4",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-19",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-16461389",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Coding",
+    "title": "Analyze User Website Visit Pattern (3-Sequence)",
+    "requirements": [
+      "Given arrays of username, timestamp, and website, find the most visited 3-sequence pattern of websites (visited by the greatest number of distinct users).",
+      "Sort timestamps first, group visits per user, and compute combination subsets of size 3.",
+      "Tie-breaker: If there is more than one 3-sequence with the maximum score, return the lexicographically smallest."
+    ],
+    "leetcode_ref": "LeetCode 1152. Analyze User Website Visit Pattern",
+    "tags": [
+      "hash-table",
+      "sorting",
+      "combinations",
+      "amazon-top"
+    ],
+    "content_hash": "1646138926149206",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-21",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-fce3bc51",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Coding",
+    "title": "Sliding Window Maximum & Rate Counter",
+    "requirements": [
+      "Given an array of integers nums and sliding window of size k, return the max value in each window position.",
+      "Algorithm: Implement in O(n) linear time using a Monotonic Decreasing Deque.",
+      "Follow-up: How to adapt this data structure for real-time streaming data where elements have variable expiration timestamps (TTL)?"
+    ],
+    "leetcode_ref": "LeetCode 239. Sliding Window Maximum",
+    "tags": [
+      "monotonic-queue",
+      "sliding-window",
+      "amazon-top"
+    ],
+    "content_hash": "fce3bc51dc44be14",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-17",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-3f0f439f",
+    "company": "nvidia",
+    "role": "Software Engineer",
+    "level": "Senior",
+    "category": "Coding",
+    "title": "Course Schedule & Layer Parallel Execution (Kahn's Algorithm)",
+    "requirements": [
+      "Given total courses and prerequisite dependencies, return a valid order of courses you should take to finish all courses.",
+      "Implementation: Kahn's topological sort with in-degree array.",
+      "Follow-up (Nvidia Architecture): Group tasks into parallel execution stages (breadth-first levels) so independent layers run concurrently across CUDA streams."
+    ],
+    "leetcode_ref": "LeetCode 210. Course Schedule II",
+    "tags": [
+      "topological-sort",
+      "graph",
+      "parallel-execution",
+      "nvidia-top"
+    ],
+    "content_hash": "3f0f439f2027407e",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-23",
+    "created_at": "2026-11-26T22:32:24"
+  },
+  {
+    "id": "lc-5b7ed6d5",
+    "company": "openai",
+    "role": "Software Engineer",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Trie Prefix Tree with Token Logprob Scoring",
+    "requirements": [
+      "Implement a prefix tree storing token sequences and their associated log-probabilities.",
+      "Methods: insert(tokens, logprob), search(tokens), and top_k_completions(prefix, k) returning the highest scoring paths.",
+      "Optimization: Cache the top-k highest scoring descendant leaves at each intermediate node for O(prefix_len + k) retrieval."
+    ],
+    "leetcode_ref": "LeetCode 208. Implement Trie (Prefix Tree) 变体",
+    "tags": [
+      "trie",
+      "token-generation",
+      "prefix-search",
+      "openai-top"
+    ],
+    "content_hash": "5b7ed6d51bcd8167",
+    "status": "approved",
+    "source": "leetcode",
+    "interview_date": "2026-11-25",
+    "created_at": "2026-11-26T22:32:24"
   }
 ]

@@ -7,10 +7,12 @@
 ## 1. 当前生产状态 (Current Snapshot)
 
 - **线上地址**：`https://interview-bbs.vercel.app/` (Vercel 持续部署，与 main 分支联动)
-- **当前真题规模**：**46 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon 等）
-- **MCP 接入**：已打包为零依赖单文件 `dist/mcp-stdio.mjs`，与本地 Meta Muse CLI 原生打通。
-- **爬虫覆盖区间**：已完全覆盖 `2026-11-10` 至 `2026-11-26`。
-- **回填目标**：`2026-05-26`（最近半年），当前水位线推进至 `2026-11-10`。
+- **当前真题规模**：**66 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon 等）
+- **三大数据源全覆盖**：
+  1. `1point3acres`：一手鲜活 Coding 变体与组内内幕
+  2. `leetcode`：经典高频大厂母题与官方标准题号
+  3. `glassdoor`：核心 Behavioral (BQ/LP 领导力原则) 与真实大厂系统设计
+- **MCP 接入**：已打包为零依赖单文件 `dist/mcp-stdio.mjs`，与本地 Meta Muse CLI / Cursor 原生打通。支持 `get_mock_interview` 一键生成大厂全真 1:1 模拟面试套卷。
 
 ---
 
