@@ -1,0 +1,69 @@
+# Interview-BBS 项目持久状态与运行指南 (Project State & Operations)
+
+> **核心原则：无论换任何对话或 AI 助手接手，绝对不从 0 开始！直接读取本文档即获知全部上下文与运行指令。**
+
+---
+
+## 1. 当前生产状态 (Current Snapshot)
+
+- **线上地址**：`https://interview-bbs.vercel.app/` (Vercel 持续部署，与 main 分支联动)
+- **当前真题规模**：**46 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon 等）
+- **MCP 接入**：已打包为零依赖单文件 `dist/mcp-stdio.mjs`，与本地 Meta Muse CLI 原生打通。
+- **爬虫覆盖区间**：已完全覆盖 `2026-11-10` 至 `2026-11-26`。
+- **回填目标**：`2026-05-26`（最近半年），当前水位线推进至 `2026-11-10`。
+
+---
+
+## 2. 核心架构与文件地图 (File & State Map)
+
+```
+/Users/yong/Workplace/interview-bbs/
+├── docs/architecture.md             # 系统全景架构图与防封设计文档
+├── PROJECT_STATE.md                 # 【当前文件】项目永久上下文与运维速查
+├── scripts/pipeline.py              # ETL 智能提取与三维索引引擎 (Gemini 2.5 Flash)
+├── src/data/seed-experiences.json   # 46 道题目的标准化主库 (Web与离线回退源)
+├── src/data/indexed-sources.json    # 增量去重索引表 (已提取的帖子 URL 清单)
+└── dist/mcp-stdio.mjs               # 零依赖 Muse MCP 引擎
+
+/Users/yong/crawler/
+├── crawler.py                       # 拟人化安全爬虫 (带 20 分钟时限与 Cookie 物理脱敏)
+├── seen.json                        # 爬虫已抓/已见帖子 URL 去重表
+├── state.json                       # 爬虫时间水位线 (watermark_since)
+└── profile-run/                     # 仅含 1point3acres 的临时沙箱目录 (绝无 Google 凭证)
+
+/Users/yong/Documents/Muse/
+├── interview-experiences/*.json     # 爬虫输出的原始帖子 JSON 数据
+└── crawler-record.md                # 爬虫运行台账 (水位线、各公司题量统计)
+```
+
+---
+
+## 3. 标准日常运维命令 (Cheat Sheet)
+
+### 步骤一：安全增量爬取（20 分钟慢读模式）
+```bash
+# 启动 20 分钟拟人会话 (单篇停留 20~30s，双段滚轮，满 20 分钟自动退出)
+/usr/bin/python3 /Users/yong/crawler/crawler.py --max-minutes 20 --max-pages 15
+```
+
+### 步骤二：题目智能提取与多端同步
+```bash
+cd /Users/yong/Workplace/interview-bbs
+
+# 执行 ETL 提炼，自动拆解 Coding / System Design，构建索引并打包 MCP
+npm run pipeline
+
+# 提交并发布上线
+git add src/data/ dist/ && git commit -m "feat(data): update interview questions" && git push origin main
+```
+
+---
+
+## 4. 铁律与禁忌 (Hard Rules)
+
+1. **绝对禁止拷贝整个 Chrome Profile**：
+   - 绝不能把包含 Google/Gmail 主凭据的 `Cookies` 和 `Preferences` 暴露给任何 `--remote-debugging-port`。必须保持 `copy_profile()` 中的 SQLite 物理过滤（只留 1point3acres/Cloudflare，其余一律清除），否则会导致用户的 Google/Gmail 全局强制登出。
+2. **绝对不要创建无人看守的 LaunchAgent 定时任务**：
+   - 定时任务已在 2026-11-26 彻底清除，所有抓取只通过受控的人工触发或明确命令执行。
+3. **前端 UI 绝对禁止暴露内部技术术语**：
+   - 网页端是纯净的用户界面，禁止出现诸如 “Supabase”、“Postgres”、“环境变量未配置” 等技术弹窗或术语。
