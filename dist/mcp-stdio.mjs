@@ -50970,6 +50970,366 @@ var seed_experiences_default = [
     interview_date: "2026-11-25",
     content_hash: "12217e4482cd57f61f210f6c1b79c6636a39c6cad1b88d010b4f639a1429d78c",
     status: "approved"
+  },
+  {
+    id: "q-google-9db580fb",
+    company: "google",
+    role: "Security Engineer",
+    level: "L5",
+    category: "System Design",
+    title: "Attacker's Perspective: Code Exfiltration from a Laptop",
+    requirements: [
+      "From an attacker's perspective, describe various methods and techniques to exfiltrate code from another person's laptop."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "security",
+      "attack-vectors",
+      "data-exfiltration",
+      "threat-modeling",
+      "social-engineering",
+      "physical-access",
+      "network-attack"
+    ],
+    interview_date: "2026-11-21",
+    content_hash: "9db580fb7d0e42eb4c54b99c2ff6810c9498541ecbf2e438754d282a564973e8",
+    status: "approved"
+  },
+  {
+    id: "q-google-a1e93789",
+    company: "google",
+    role: "Software Engineer",
+    level: "Intern",
+    category: "Coding",
+    title: "Evaluate Nested Function Call String",
+    requirements: [
+      "Given a string representing nested function calls.",
+      "Calculate and return its final numerical integer result.",
+      'Example: "add(5,mul(2,pow(5,2)))"',
+      "Assume all intermediate and final results are integers; decimal numbers are not considered."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "string",
+      "parsing",
+      "recursion",
+      "expression-evaluation",
+      "stack"
+    ],
+    interview_date: "2026-11-21",
+    content_hash: "a1e937890722e9922266b0dc8c30094c8771a16a2db74611a773cc8a5f3136c9",
+    status: "approved"
+  },
+  {
+    id: "q-meta-9b84a186",
+    company: "meta",
+    role: "Machine Learning Engineer",
+    level: null,
+    category: "Coding",
+    title: "Time-based Key-Value Store",
+    requirements: [
+      "Design a key-value store that supports storing multiple values for the same key, each associated with a different timestamp.",
+      "Implement the following functions:",
+      "1. `set(key, value, timestamp)`: Stores the `key` with the given `value` and `timestamp`.",
+      "2. `get(key, timestamp)`: Retrieves the value of the `key` at the largest `timestamp` less than or equal to the given `timestamp`. If no such timestamp exists, return an empty string."
+    ],
+    leetcode_ref: "981 Time Based Key-Value Store",
+    tags: [
+      "hash-map",
+      "binary-search",
+      "design",
+      "data-structure"
+    ],
+    interview_date: "2026-11-19",
+    content_hash: "9b84a1865f278c449fbdd26a54e6647ec5c5aa73a5bb6340dce15e956b7c596f",
+    status: "approved"
+  },
+  {
+    id: "q-meta-18f14035",
+    company: "meta",
+    role: "Machine Learning Engineer",
+    level: null,
+    category: "System Design",
+    title: "Design an Agentic Ticket Triage System",
+    requirements: [
+      "Design a scalable and reliable system to automatically triage incoming support tickets.",
+      "The system should be 'agentic,' meaning it can perform autonomous or semi-autonomous actions and decisions.",
+      "Key functionalities include:",
+      "1. Ingesting tickets from various channels (e.g., email, chat, web forms).",
+      "2. Classifying tickets into predefined categories (e.g., billing, technical support, feature request).",
+      "3. Prioritizing tickets based on urgency, impact, and customer sentiment.",
+      "4. Assigning tickets to the most appropriate support agent or team.",
+      "5. Potentially generating automated responses, suggesting solutions, or escalating issues.",
+      "Discuss the architecture, data pipelines, machine learning models involved (e.g., for classification, sentiment analysis, response generation), and how the 'agentic' behavior is implemented (e.g., using Large Language Models, rule-based systems, or a combination).",
+      "Consider aspects like scalability, reliability, latency, fault tolerance, and extensibility for new ticket types or agentic capabilities."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "machine-learning",
+      "nlp",
+      "distributed-systems",
+      "microservices",
+      "agentic-ai",
+      "llm"
+    ],
+    interview_date: "2026-11-19",
+    content_hash: "18f140353cbfdf2979f0dc4b735398c1e9ffb1069448fb0e5a556c83a4861900",
+    status: "approved"
+  },
+  {
+    id: "q-google-861f8cb8",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Confusing Marathon Bib Numbers",
+    requirements: [
+      "Given a range of integers (e.g., from 1 to N), representing marathon bib numbers.",
+      "Identify and return all numbers within this range that are considered 'confusing'.",
+      "A number is 'confusing' if, when rotated 180 degrees, it results in a different, valid number.",
+      "The valid digits for rotation are 0, 1, 6, 8, 9. Their rotations are: 0 -> 0, 1 -> 1, 6 -> 9, 8 -> 8, 9 -> 6. Any number containing other digits (2, 3, 4, 5, 7) is not considered a valid rotatable number.",
+      "The rotated number must not have leading zeros unless it is the number 0 itself (which is not applicable for bib numbers starting from 1). For example, if the original number is 10, its rotation is '01', which is not a valid bib number, so 10 is not confusing.",
+      "Example: 666 rotates to 999, which is different from 666 and is a valid number, so 666 is a confusing number."
+    ],
+    leetcode_ref: "246 Strobogrammatic Number (\u53D8\u4F53)",
+    tags: [
+      "string",
+      "math",
+      "number-theory",
+      "strobogrammatic-number",
+      "rotation"
+    ],
+    interview_date: "2026-11-19",
+    content_hash: "861f8cb8bca6602814e31e24440133aa8978074a55b9d8f71e2b6de6030604b5",
+    status: "approved"
+  },
+  {
+    id: "q-google-9bad0039",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Shortest Distance from All Buildings in a Grid",
+    requirements: [
+      "You are given an m x n 2D grid where:",
+      "  - '0' represents an empty land cell.",
+      "  - '1' represents a building.",
+      "  - '2' represents an obstacle.",
+      "You can only move up, down, left, and right.",
+      "Find an empty land cell ('0') such that the sum of the shortest distances from it to all buildings ('1') is minimized.",
+      "If it's impossible to reach all buildings from any empty land cell, return -1.",
+      "Discuss the basic approach of performing BFS from each building and accumulating distances.",
+      "Propose optimizations, such as using a decreasing counter or modifying grid values to efficiently prune search space for empty lands that cannot reach all buildings.",
+      "Consider edge cases including: no buildings, no empty land, buildings that cannot be reached from any empty land, and constraints on modifying the input grid."
+    ],
+    leetcode_ref: "317 Shortest Distance from All Buildings",
+    tags: [
+      "bfs",
+      "graph",
+      "shortest-path",
+      "matrix",
+      "grid"
+    ],
+    interview_date: "2026-11-17",
+    content_hash: "9bad0039d4c89a94db80d9232d16e68f56f13e0304a50c95241583bede637b7d",
+    status: "approved"
+  },
+  {
+    id: "q-google-3d65a0a3",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Apartment and Roommate Assignment",
+    requirements: [
+      "Given a list of Apartment objects and a list of Person objects.",
+      "The Apartment class is defined as: class Apartment: def __init__(self, apt_number: int, num_rooms: int): self.apt_number = apt_number; self.num_rooms = num_rooms",
+      "The Person class is defined as: class Person: def __init__(self, name: str, wants_housemates: bool): self.name = name; self.wants_housemates = wants_housemates",
+      "Assign people to apartments according to the following rules:",
+      "  a. Each room can accommodate exactly one person.",
+      "  b. If a person's 'wants_housemates' is False, they must be assigned to an apartment by themselves. This means they occupy an entire apartment, regardless of its 'num_rooms'.",
+      "  c. If a person's 'wants_housemates' is True, they can share an apartment with other people who also 'wants_housemates = True', up to the 'num_rooms' capacity of the apartment.",
+      "  d. Prioritize assigning all people if possible.",
+      "Return a dictionary where keys are apartment numbers (int) and values are lists of assigned person names (list[str]).",
+      'Example output format: {101: ["Mary", "Tim"], 102: ["John"]}'
+    ],
+    leetcode_ref: null,
+    tags: [
+      "greedy",
+      "assignment",
+      "data-structures",
+      "object-oriented-design"
+    ],
+    interview_date: "2026-11-14",
+    content_hash: "3d65a0a3a81934ff171a44b254894a982d2390ed0e801c78dd5d28c66da8f44b",
+    status: "approved"
+  },
+  {
+    id: "q-google-f70a07e2",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Historical Price Lookup for Timestamps",
+    requirements: [
+      "You are given a list of `queries`, where each element is a timestamp.",
+      "You are also given a `source_of_truth`, which is a list of `(timestamp, price)` tuples. These tuples represent historical price data, where `timestamp` is when the price was valid, and `price` is the value. Assume `source_of_truth` is sorted by timestamp in ascending order.",
+      "For each query timestamp `q_ts` in `queries`, you need to find the corresponding price. The corresponding price is defined as the price from the `source_of_truth` tuple `(s_ts, s_price)` such that `s_ts <= q_ts` and `s_ts` is the largest possible timestamp satisfying this condition. If no such `s_ts` exists (i.e., `q_ts` is earlier than all timestamps in `source_of_truth`), a default value (e.g., `null` or `0`) should be returned.",
+      "Initially, assume the `queries` list is sorted in ascending order.",
+      "Follow-up: Discuss how your solution would change or what considerations would arise if the `queries` list is not sorted."
+    ],
+    leetcode_ref: "981 Time Based Key-Value Store (\u53D8\u4F53)",
+    tags: [
+      "binary-search",
+      "data-structures",
+      "timestamps",
+      "queries",
+      "sorted-array"
+    ],
+    interview_date: "2026-11-14",
+    content_hash: "f70a07e2c6641dea5bdc1ad5d3a8ea7b3e38177a381c68a14aa243048b57218f",
+    status: "approved"
+  },
+  {
+    id: "q-google-89e2273d",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Course Schedule Variant",
+    requirements: [
+      "Given a set of courses and their prerequisites, determine if it's possible to finish all courses. This is a variant of the classic Course Schedule problem, which typically involves detecting cycles in a directed graph or finding a topological sort."
+    ],
+    leetcode_ref: "207 Course Schedule (\u53D8\u4F53)",
+    tags: [
+      "graph",
+      "topological-sort",
+      "dfs",
+      "bfs",
+      "cycle-detection"
+    ],
+    interview_date: "2026-11-13",
+    content_hash: "89e2273d89b5408cc007f6bfaf77726c16caa518a00cffd79f474ec3f166b1f2",
+    status: "approved"
+  },
+  {
+    id: "q-google-bbb8e925",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Longest Continuous Subarray with Absolute Difference Constraint (Variant)",
+    requirements: [
+      "Find the longest continuous subarray such that the absolute difference between any two elements within that subarray (or specifically, the maximum and minimum elements) is less than or equal to a given limit.",
+      "Discuss and implement a solution using a sliding window approach.",
+      "Consider optimizations using data structures like a deque to efficiently track the minimum and maximum elements within the current window."
+    ],
+    leetcode_ref: "1438 Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit (\u53D8\u4F53)",
+    tags: [
+      "sliding-window",
+      "two-pointers",
+      "deque",
+      "monotonic-queue",
+      "array"
+    ],
+    interview_date: "2026-11-13",
+    content_hash: "bbb8e9255006aa3ad3e0249c925209a8e021a47d6f839bd7871c38733ca2ad68",
+    status: "approved"
+  },
+  {
+    id: "q-agentic-2f6e7771",
+    company: "agentic",
+    role: "Agent Engineer",
+    level: null,
+    category: "Coding",
+    title: "Paginated API Message Retrieval and Deduplication",
+    requirements: [
+      "Implement a function that retrieves all messages from a paginated client API.",
+      "The function should request messages from the client using a pagination cursor.",
+      "It must iterate through each page until no additional cursor is returned.",
+      "Aggregate all retrieved messages into a single list.",
+      "Handle and deduplicate messages according to an appropriate uniqueness constraint.",
+      "Maintain an efficient message collection for processing."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "api",
+      "pagination",
+      "iteration",
+      "deduplication",
+      "hash-set",
+      "state-management"
+    ],
+    interview_date: "2026-11-26",
+    content_hash: "2f6e777146df15939a33289f4a567fa2e6af66533813ce6e70a9ae2eb210a607",
+    status: "approved"
+  },
+  {
+    id: "q-nvidia-665739d0",
+    company: "nvidia",
+    role: "Machine Learning Engineer",
+    level: "Senior",
+    category: "ML Architecture",
+    title: "ML Modeling Design with Data ETL Considerations",
+    requirements: [
+      "Design a simple Machine Learning model.",
+      "Discuss relevant ML modeling design in the context of a case study related to the team's domain.",
+      "Address data ETL (Extract, Transform, Load) experience and considerations within the design."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "machine-learning",
+      "ml-system-design",
+      "data-engineering",
+      "etl"
+    ],
+    interview_date: "2026-11-25",
+    content_hash: "665739d0ba812be24866ba8e4cf56a0aa44c9e0ae61ee6684685f6f548cea6a5",
+    status: "approved"
+  },
+  {
+    id: "q-apple-db98c2ec",
+    company: "apple",
+    role: "Machine Learning Engineer",
+    level: null,
+    category: "ML Architecture",
+    title: "Design an Agentic AI system for data stream processing",
+    requirements: [
+      "Design an agentic AI system capable of processing data streams."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "agentic-ai",
+      "data-stream",
+      "ml-architecture",
+      "system-design"
+    ],
+    interview_date: "2026-11-23",
+    content_hash: "db98c2ecdf986c5f733f5f16ce27e6967ad55b62adfdd9b050ed5f216e0e775f",
+    status: "approved"
+  },
+  {
+    id: "q-apple-017109ca",
+    company: "apple",
+    role: "Machine Learning Engineer",
+    level: null,
+    category: "ML Architecture",
+    title: "Design ChatGPT",
+    requirements: [
+      "Design the architecture and components of ChatGPT."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "llm",
+      "generative-ai",
+      "chatgpt",
+      "ml-architecture",
+      "system-design"
+    ],
+    interview_date: "2026-11-23",
+    content_hash: "017109ca8c5835ef4a3373cf6703be4e4462288d0a7f5e260003b7aafee42ab3",
+    status: "approved"
   }
 ];
 
