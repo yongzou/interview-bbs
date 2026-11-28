@@ -52094,6 +52094,421 @@ var seed_experiences_default = [
     source: "leetcode",
     interview_date: "2026-11-25",
     created_at: "2026-11-26T22:32:24"
+  },
+  {
+    id: "q-amazon-6c05e468",
+    company: "amazon",
+    role: "Software Engineer",
+    level: "L5",
+    category: "Coding",
+    title: "Consistent Packet Routing to Backend Servers",
+    requirements: [
+      "Design and implement a function that takes a list of active server IDs and a packet identifier (e.g., a string representing source IP address and port), and returns the server ID that should handle that packet.",
+      "The mapping must be consistent: for a given set of active servers, the same packet identifier should always map to the same server ID.",
+      "Discuss how to optimize the server lookup process within your design.",
+      "Explain how your solution would handle the addition or removal of servers from the active list, specifically focusing on minimizing the number of packet re-assignments to different servers."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "hashing",
+      "consistent-hashing",
+      "load-balancing",
+      "network",
+      "system-design-lite"
+    ],
+    interview_date: "2026-11-19",
+    content_hash: "6c05e4683070c24cc5fc7b54921e3b538d6c545be251393d2907aea193548334",
+    status: "approved"
+  },
+  {
+    id: "q-google-cdaca72d",
+    company: "google",
+    role: "Software Engineer",
+    level: "Intern",
+    category: "Coding",
+    title: "Binary Tree Node Count with Cross-Subtree Value Comparison",
+    requirements: [
+      "Given the root of a binary tree.",
+      "Count the number of nodes `N` that satisfy a specific condition.",
+      "The condition for a node `N` involves comparing its value `N.val` with values chosen from its left and right subtrees. Specifically, it requires checking if there exist a value `L_val` from `N`'s left subtree and a value `R_val` from `N`'s right subtree such that `N.val` satisfies a given relationship with `L_val` and `R_val` (e.g., `N.val > L_val + R_val` or `N.val < L_val * R_val`). The exact relationship will be provided.",
+      "The comparison range for `L_val` and `R_val` includes all nodes in the respective subtrees, not just direct children.",
+      "Consider edge cases: leaf nodes, nodes with only a left child, and nodes with only a right child.",
+      "If negative numbers are allowed in node values, special attention should be paid to product comparisons."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "binary-tree",
+      "tree-traversal",
+      "recursion",
+      "post-order-traversal",
+      "data-structures"
+    ],
+    interview_date: "2026-11-10",
+    content_hash: "cdaca72dbc20be1ad1607cb4f92db39f6a10dace10ad0122a354b5e963c383a9",
+    status: "approved"
+  },
+  {
+    id: "q-google-58c5515d",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "System Design",
+    title: "Technical Project Deep Dive: Solution Design, Trade-offs, and Implementation Challenges",
+    requirements: [
+      "Describe a significant technical project you have worked on, for example, one focused on reducing system latency that was deployed to production.",
+      "Detail how the initial problem for this project arose.",
+      "Explain the process of identifying and selecting specific technical solutions, including the trade-offs considered and why certain choices were made.",
+      "Discuss how you approached writing the Design Document for this solution and how you successfully persuaded your Manager and Senior colleagues to adopt and implement your design.",
+      "Describe any pushbacks or challenges encountered during the implementation phase and how you addressed them.",
+      "Evaluate whether the final outcome of the project met the initial expectations and how success was measured."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "project-deep-dive",
+      "system-design",
+      "technical-leadership",
+      "trade-offs",
+      "design-document",
+      "problem-solving",
+      "latency-optimization"
+    ],
+    interview_date: null,
+    content_hash: "58c5515d41df1c5fade187f908e29f131600c905c5cb727230e7fb1df117a3db",
+    status: "approved"
+  },
+  {
+    id: "q-ode with anthropic-b9f852f5",
+    company: "ode with anthropic",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Implement a Set (without java.util)",
+    requirements: [
+      "Implement a `Set` data structure from scratch, without using any `java.util` collection classes.",
+      "The implementation must strictly follow Test-Driven Development (TDD) principles: for each new feature, first write a failing test (red), then write the minimal code to make it pass (green), and finally refactor.",
+      "Implement the `isEmpty()` method.",
+      "Implement the `add(Object element)` method. Ensure that adding the same element multiple times does not increase the set's size (i.e., handle duplicates correctly).",
+      "Implement the `size()` method, which returns the number of unique elements in the set.",
+      "Implement the `contains(Object element)` method.",
+      "Implement the `remove(Object element)` method. Discuss and optimize the `remove` operation to avoid O(N) shifts or leaving 'holes' in the underlying storage, aiming for an O(1) solution (e.g., by swapping the element to be removed with the last element).",
+      "Elements stored in the set should be of type `Object`, and their equality should be determined using the `equals()` method."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "data-structure",
+      "set",
+      "tdd",
+      "java",
+      "object-oriented-design",
+      "array"
+    ],
+    interview_date: "2026-11-07",
+    content_hash: "b9f852f58f46b4deaf905de77fdd6c7cb25321d95bd05320e352795d5b2a3d1c",
+    status: "approved"
+  },
+  {
+    id: "q-google-ba241e90",
+    company: "google",
+    role: "Software Engineer",
+    level: "Senior",
+    category: "ML Architecture",
+    title: "Agentic Flow Design for E-commerce Operations",
+    requirements: [
+      "Design an agentic flow capable of automating various e-commerce operations.",
+      "The agent should be able to handle tasks such as processing product returns, checking inventory levels, issuing refunds, and providing updates on refund statuses.",
+      "The design must incorporate Human-In-The-Loop (HITL) capabilities to ensure oversight and intervention when necessary.",
+      "Consider potential integrations or options for content generation within the agentic system."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "agentic-ai",
+      "ml-system-design",
+      "human-in-the-loop",
+      "e-commerce",
+      "automation",
+      "system-design"
+    ],
+    interview_date: "2026-11-05",
+    content_hash: "ba241e906c213ad5a0652446d7c91c7a3ac3a72b9d97e5ce65784f44b6c44931",
+    status: "approved"
+  },
+  {
+    id: "q-google-4405bf8b",
+    company: "google",
+    role: "Software Engineer",
+    level: "Senior",
+    category: "Coding",
+    title: "Corporate Flight Bookings",
+    requirements: [
+      "You are given an array of flight bookings. Each booking `bookings[i] = [first_flight, last_flight, seats]` indicates that `seats` seats are booked for all flights from `first_flight` to `last_flight` (inclusive).",
+      "Return an array `answer` of length `n` where `n` is the total number of flights, and `answer[i]` is the total number of seats booked for flight `i+1`.",
+      "Constraints: `1 <= n <= 2 * 10^4`, `1 <= first_flight <= last_flight <= n`, `1 <= seats <= 10^4`.",
+      "Solve the problem efficiently using prefix sums and differential arrays."
+    ],
+    leetcode_ref: "1109 Corporate Flight Bookings",
+    tags: [
+      "prefix-sum",
+      "differential-array",
+      "array",
+      "data-structure",
+      "algorithms"
+    ],
+    interview_date: "2026-11-05",
+    content_hash: "4405bf8b36269ec7bae4663804aaf17642f199e3ddbc52cb8ad57f638f44efee",
+    status: "approved"
+  },
+  {
+    id: "q-google-48253dfd",
+    company: "google",
+    role: "Software Engineer",
+    level: "L3",
+    category: "Coding",
+    title: "Merge Employee Schedules and List Active Personnel",
+    requirements: [
+      "Given a list of employee schedules, where each schedule is represented as a list `[name, start_time, end_time]`.",
+      "The `start_time` and `end_time` are integers representing time points.",
+      "Return a merged schedule that displays each distinct time interval and the list of all personnel on duty during that interval.",
+      "The output should be a list of `[interval_start, interval_end, [list_of_names_on_duty]]`.",
+      "The output intervals must be non-overlapping and cover all periods where at least one person is on duty, as well as any gaps between active periods if they fall within the overall time range of the input schedules.",
+      "Example Input:",
+      'roster = [["Mary", 10, 40], ["John", 30, 50], ["Peter", 50, 80], ["Crystal", 100, 150], ["Jane", 120, 180]]',
+      "Example Output:",
+      'res = [[10, 30, ["Mary"]], [30, 40, ["Mary", "John"]], [40, 50, ["John"]], [50, 80, ["Peter"]], [80, 100, []], [100, 120, ["Crystal"]], [120, 150, ["Crystal", "Jane"]], [150, 180, ["Jane"]]]'
+    ],
+    leetcode_ref: null,
+    tags: [
+      "intervals",
+      "scheduling",
+      "sweep-line",
+      "data-structures",
+      "array"
+    ],
+    interview_date: null,
+    content_hash: "48253dfdd58e3d0371e324b4bf18f0227483694327fe79ce757946cff786f341",
+    status: "approved"
+  },
+  {
+    id: "q-google-e32b8c20",
+    company: "google",
+    role: "Software Engineer",
+    level: "L3",
+    category: "Coding",
+    title: "Design an Ad Service with Priority and Non-Consecutive Retrieval",
+    requirements: [
+      "Implement an `AdService` class that manages advertisements.",
+      "The class should provide the following two API methods:",
+      "1. `InsertAd(content: str, score: int)`: Adds a new advertisement to the service. `content` is a string representing the ad's content, and `score` is an integer representing its initial priority score.",
+      "2. `GetAd() -> str`: Retrieves an advertisement based on specific rules.",
+      "The `GetAd` method must satisfy the following three conditions:",
+      "a. It must always return the advertisement with the highest current score.",
+      "b. The same advertisement (identified by its content) cannot be retrieved consecutively. If the highest-scoring ad was just retrieved, the next highest-scoring ad must be returned instead.",
+      "c. After an advertisement is retrieved, its score must be decremented by 1."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "design",
+      "data-structures",
+      "priority-queue",
+      "heap",
+      "hash-map",
+      "ad-serving"
+    ],
+    interview_date: null,
+    content_hash: "e32b8c207e591ea9722ad675fd762a9f8be549240a2489a1d640b91951b521f4",
+    status: "approved"
+  },
+  {
+    id: "q-google-5d36c7ea",
+    company: "google",
+    role: "Software Engineer",
+    level: "L3",
+    category: "Coding",
+    title: "Count Magical String Pairs Triplets",
+    requirements: [
+      "Given a string `s` consisting entirely of lowercase English letters.",
+      "Define two non-empty strings `s1` and `s2` as a 'magical string pair' if they contain the exact same set of distinct characters.",
+      'For example, "abc" and "bca" are a magical string pair. "aab" and "aba" are also a magical string pair. "abc" and "ab" are not.',
+      "Find the total number of triplets `(i, j, k)` that satisfy the following conditions:",
+      "1. The indices must adhere to `0 <= i <= j < k < len(s)`.",
+      "2. The substring `s[i...j]` (inclusive) and the substring `s[j+1...k]` (inclusive) form a magical string pair."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "string",
+      "substring",
+      "hash-set",
+      "bitmask",
+      "two-pointers",
+      "counting"
+    ],
+    interview_date: null,
+    content_hash: "5d36c7ead75b9cac31d124d1ece84045da9dfb5bd0d00cb60ad2a01d462c9ba5",
+    status: "approved"
+  },
+  {
+    id: "q-google-6e4905e4",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5",
+    category: "Coding",
+    title: "String Substitution with Delimiters",
+    requirements: [
+      'Given a dictionary mapping keys to values (e.g., `{"A": "abc", "B":"def"}`).',
+      'Given an input string (e.g., `"%A%_%B%"`).',
+      "Substitute all occurrences of keys in the input string with their corresponding values from the dictionary.",
+      "Keys in the input string are always marked with `%%` delimiters (e.g., `%KEY%`)."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "string",
+      "hash-map",
+      "parsing"
+    ],
+    interview_date: null,
+    content_hash: "6e4905e4ce915f0dbac1bd3f002c544cd3db0a4d1b2bef318c24c4da4a2928be",
+    status: "approved"
+  },
+  {
+    id: "q-google-fe0b946a",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5",
+    category: "System Design",
+    title: "BigQuery Slowest Query Detection",
+    requirements: [
+      "Design a system to identify the slowest query executed each day from BigQuery.",
+      "The 'day' should be considered a fixed window, not a sliding window."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "data-processing",
+      "monitoring",
+      "bigquery",
+      "distributed-systems"
+    ],
+    interview_date: null,
+    content_hash: "fe0b946ae02f86550d93b5a8aa280bf213b4e69e8a7be5c56daa92b5483c066d",
+    status: "approved"
+  },
+  {
+    id: "q-google-56409ff3",
+    company: "google",
+    role: "Software Engineer",
+    level: null,
+    category: "Coding",
+    title: "Musical Note Grouping and Fingering",
+    requirements: [
+      "Given a sequence of integer musical notes.",
+      "Group consecutive notes such that for each group, the difference between its maximum and minimum note value does not exceed 4.",
+      "Minimize the number of 'hand moves'. A hand move occurs when a new group starts (the very first group does not count as a move).",
+      "For each note, assign a finger number from 0 (thumb) to 4 (pinky). This number is calculated as `note_value - minimum_note_value_in_its_group`.",
+      "Return the total number of hand moves and a list of finger assignments for all notes.",
+      "Example Input: `[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]`",
+      "Example Output: `moves = 1`, `fingering = [4, 3, 2, 1, 0, 4, 3, 2, 1, 0]`"
+    ],
+    leetcode_ref: null,
+    tags: [
+      "greedy",
+      "array",
+      "sliding-window",
+      "simulation"
+    ],
+    interview_date: null,
+    content_hash: "56409ff3743f7434f2e13582f8a8343f32a74d4c3f72195dc250afca3b08328a",
+    status: "approved"
+  },
+  {
+    id: "q-google-91acd4ff",
+    company: "google",
+    role: "Machine Learning Data Engineer",
+    level: null,
+    category: "System Design",
+    title: "Data System Design and Scalability Challenges",
+    requirements: [
+      "Describe a data system you are proud of, detailing its architecture, components, and your contributions.",
+      "Discuss strategies and techniques for addressing data scalability issues in large-scale data systems.",
+      "Explain your decision-making process when choosing between different technology stacks for a project.",
+      "Share your experience collaborating with various stakeholders (e.g., product managers, data scientists, engineers) throughout the data lifecycle.",
+      "Describe your approach to working with messy or incomplete data, including techniques for data cleaning and validation."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "data-engineering",
+      "scalability",
+      "tech-stack",
+      "stakeholder-management",
+      "data-quality"
+    ],
+    interview_date: null,
+    content_hash: "91acd4ffedd0e26aac4aa6d52e4ef4bfbd0b3d16acf99dd888e1635a340260d6",
+    status: "approved"
+  },
+  {
+    id: "q-google-b18a9654",
+    company: "google",
+    role: "Software Engineer",
+    level: "Intern",
+    category: "Coding",
+    title: "\u5B66\u751F\u6210\u7EE9\u5206\u7C7B\u7EDF\u8BA1",
+    requirements: [
+      "\u6709 N \u540D\u5B66\u751F\u53C2\u52A0\u4E86\u4E00\u573A\u8003\u8BD5\uFF0C\u7B2C K \u540D\u5B66\u751F\u7684\u8003\u8BD5\u6210\u7EE9\u4E3A results[K]\u3002",
+      "\u8003\u8BD5\u6210\u7EE9\u6309\u7167\u4EE5\u4E0B\u89C4\u5219\u5206\u7C7B\uFF1A",
+      "\u4E0D\u53CA\u683C\uFF08Failed\uFF09\uFF1A\u6210\u7EE9\u4F4E\u4E8E 50%\u3002",
+      "\u4F18\u79C0\u901A\u8FC7\uFF08Passed with Honors\uFF09\uFF1A\u6210\u7EE9\u9AD8\u4E8E 80%\u3002",
+      "\u666E\u901A\u901A\u8FC7\uFF08Passed without Honors\uFF09\uFF1A\u5176\u4F59\u6210\u7EE9\uFF0C\u5373 50% \u81F3 80%\uFF08\u5305\u542B 50% \u548C 80%\uFF09\u3002",
+      "\u8BF7\u7EDF\u8BA1\uFF1A\u6709\u591A\u5C11\u540D\u5B66\u751F\u8003\u8BD5\u4E0D\u53CA\u683C\uFF1F\u6709\u591A\u5C11\u540D\u5B66\u751F\u666E\u901A\u901A\u8FC7\u8003\u8BD5\uFF1F\u6709\u591A\u5C11\u540D\u5B66\u751F\u4EE5\u4F18\u79C0\u6210\u7EE9\u901A\u8FC7\u8003\u8BD5\uFF1F",
+      "\u7ED9\u5B9A\u4E00\u4E2A\u5305\u542B\u6240\u6709 N \u540D\u5B66\u751F\u8003\u8BD5\u6210\u7EE9\u7684\u6570\u7EC4 `results`\uFF0C\u8FD4\u56DE\u4E00\u4E2A\u957F\u5EA6\u4E3A 3 \u7684\u6570\u7EC4\u3002",
+      "\u8FD4\u56DE\u6570\u7EC4\u5FC5\u987B\u6309\u7167\u4EE5\u4E0B\u987A\u5E8F\u5B58\u653E\u7ED3\u679C\uFF1A[\u4E0D\u53CA\u683C\u4EBA\u6570, \u666E\u901A\u901A\u8FC7\u4EBA\u6570, \u4F18\u79C0\u901A\u8FC7\u4EBA\u6570]",
+      "Constraints: N is an integer within the range [1..100].",
+      "Example 1: results = [50, 80, 81, 99, 30, 77, 67], return [1, 4, 2]",
+      "Example 2: results = [30, 30, 49], return [3, 0, 0]",
+      "Example 3: results = [0, 100], return [1, 0, 1]"
+    ],
+    leetcode_ref: null,
+    tags: [
+      "array",
+      "counting",
+      "conditional-logic"
+    ],
+    interview_date: null,
+    content_hash: "b18a965488e4e6881f4dc3edec2f3bfa78883729311ce40fc6b368a5e3bf01bf",
+    status: "approved"
+  },
+  {
+    id: "q-google-3df104d0",
+    company: "google",
+    role: "Software Engineer",
+    level: "Intern",
+    category: "Coding",
+    title: "\u9605\u8BFB\u4E66\u7C4D\u6240\u9700\u6700\u5C11\u591C\u665A\u6570",
+    requirements: [
+      "\u5047\u8BBE\u4F60\u5FC5\u987B\u6309\u7167\u6307\u5B9A\u987A\u5E8F\u9605\u8BFB\u4E00\u672C\u4E66\u7684\u6240\u6709\u7AE0\u8282\uFF0C\u800C\u4E14\u6BCF\u4E00\u7AE0\u5FC5\u987B\u5728\u540C\u4E00\u4E2A\u665A\u4E0A\u5B8C\u6574\u8BFB\u5B8C\uFF0C\u4E0D\u80FD\u8DE8\u5929\u9605\u8BFB\u3002",
+      "\u8BF7\u8BA1\u7B97\u5B8C\u6210\u6574\u672C\u4E66\u9700\u8981\u591A\u5C11\u4E2A\u665A\u4E0A\u3002",
+      "\u6709\u4E00\u672C\u4E66\uFF0C\u603B\u5171\u5305\u542B M \u4E2A\u7AE0\u8282\u3002\u9605\u8BFB\u7B2C K \u7AE0\u9700\u8981 chapter[K] \u5206\u949F\u3002",
+      "Alex \u8BA1\u5212\u5728\u63A5\u4E0B\u6765\u7684 N \u4E2A\u665A\u4E0A\u9605\u8BFB\u8FD9\u672C\u4E66\u3002\u5728\u7B2C J \u4E2A\u665A\u4E0A\uFF0CAlex \u5B89\u6392\u4E86 evening[J] \u5206\u949F\u7528\u4E8E\u9605\u8BFB\u3002",
+      "\u9605\u8BFB\u5FC5\u987B\u9075\u5B88\u4EE5\u4E0B\u89C4\u5219\uFF1A",
+      "1. \u6309\u7167\u7AE0\u8282\u987A\u5E8F\u9605\u8BFB\uFF1A\u5FC5\u987B\u4ECE\u7B2C\u4E00\u7AE0\u5F00\u59CB\uFF0C\u4F9D\u6B21\u9605\u8BFB\u5230\u6700\u540E\u4E00\u7AE0\uFF0C\u4E0D\u80FD\u8DF3\u8FC7\u7AE0\u8282\u3002",
+      "2. \u6BCF\u5929\u5C3D\u53EF\u80FD\u591A\u8BFB\uFF1A\u5728\u6BCF\u4E2A\u665A\u4E0A\uFF0CAlex \u90FD\u5E0C\u671B\u5728\u53EF\u7528\u65F6\u95F4\u5185\u9605\u8BFB\u5C3D\u53EF\u80FD\u591A\u7684\u5B8C\u6574\u7AE0\u8282\u3002",
+      "3. \u4E0D\u80FD\u53EA\u8BFB\u4E00\u90E8\u5206\u7AE0\u8282\uFF1A\u53EA\u6709\u5F53\u5269\u4F59\u65F6\u95F4\u8DB3\u591F\u5B8C\u6574\u8BFB\u5B8C\u4E0B\u4E00\u7AE0\u65F6\uFF0CAlex \u624D\u80FD\u5F00\u59CB\u9605\u8BFB\u8FD9\u4E00\u7AE0\u3002",
+      "4. \u65F6\u95F4\u4E0D\u8DB3\u5C31\u7B49\u5F85\u4E0B\u4E00\u665A\uFF1A\u5982\u679C\u5F53\u665A\u5269\u4F59\u65F6\u95F4\u4E0D\u8DB3\u4EE5\u5B8C\u6210\u4E0B\u4E00\u7AE0\uFF0CAlex \u5FC5\u987B\u7B49\u5230\u4E0B\u4E00\u4E2A\u665A\u4E0A\u624D\u80FD\u5F00\u59CB\u9605\u8BFB\u8BE5\u7AE0\u8282\u3002",
+      "\u95EE\u9898\uFF1AAlex \u9700\u8981\u591A\u5C11\u4E2A\u665A\u4E0A\u624D\u80FD\u8BFB\u5B8C\u6574\u672C\u4E66\uFF1F",
+      "Given two arrays: `chapter` (of M integers) and `evening` (of N integers), return the minimum number of evenings needed to finish reading the book.",
+      "If the book cannot be finished during the planned N evenings, the function should return -1.",
+      "Example 1: chapter = [3, 2, 1], evening = [2, 5, 3, 3], return 3",
+      "Example 2: chapter = [5, 8, 5], evening = [9, 4, 5, 3, 8], return -1"
+    ],
+    leetcode_ref: null,
+    tags: [
+      "array",
+      "greedy",
+      "simulation",
+      "two-pointers"
+    ],
+    interview_date: null,
+    content_hash: "3df104d0d15fb916c4337f32e2e855e45e571914a358255297d702389301a389",
+    status: "approved"
   }
 ];
 
