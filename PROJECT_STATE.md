@@ -7,7 +7,7 @@
 ## 1. 当前生产状态 (Current Snapshot)
 
 - **线上地址**：`https://interview-bbs.vercel.app/` (Vercel 持续部署，与 main 分支联动)
-- **当前真题规模**：**66 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon 等）
+- **当前真题规模**：**81 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon, Anthropic 等）
 - **三大数据源全覆盖**：
   1. `1point3acres`：一手鲜活 Coding 变体与组内内幕
   2. `leetcode`：经典高频大厂母题与官方标准题号
