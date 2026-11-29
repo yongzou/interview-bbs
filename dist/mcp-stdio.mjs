@@ -50521,7 +50521,7 @@ var seed_experiences_default = [
       "intervals",
       "array"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "656ad686426754987c80700076b989c321103fca7f23f51b4f9292bfc4787bf7",
     status: "approved"
   },
@@ -50544,7 +50544,7 @@ var seed_experiences_default = [
       "design",
       "priority-queue"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "4bd0be18c1500deaee65c2a1eeed0fe36db9019aa71c591899c8c4290c4c335e",
     status: "approved"
   },
@@ -50566,7 +50566,7 @@ var seed_experiences_default = [
       "string",
       "hashmap"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "1ea9103e5e1226591fdd207e143e642e4328d6b4cd337a70ca36eb3b8029b6c9",
     status: "approved"
   },
@@ -50588,7 +50588,7 @@ var seed_experiences_default = [
       "graph",
       "cycle-detection"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "1d0f379f336b822bb5825560460ab0c6158098dca7b8d14b7146f95c22d9004a",
     status: "approved"
   },
@@ -50611,7 +50611,7 @@ var seed_experiences_default = [
       "top-k",
       "stream-processing"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "e1c3fb3d7559433583035dcebcd873d8a5ba5a8ca3b5fb8be2de706b1a7eabf1",
     status: "approved"
   },
@@ -50634,7 +50634,7 @@ var seed_experiences_default = [
       "sliding-window",
       "array"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "aa13891bd8588b5c9f538d676b1607b36939d9e29ac4d724d1f4582a902a6696",
     status: "approved"
   },
@@ -50655,7 +50655,7 @@ var seed_experiences_default = [
       "graph",
       "shortest-path"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "e5fcb9a1a110c619f94fb21a2b5129403ac0dd7acd7d1657c94ae73c439e0ff1",
     status: "approved"
   },
@@ -50677,7 +50677,7 @@ var seed_experiences_default = [
       "cv",
       "system-design"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "09aa2767d255a2c0f6010fe7b3bbb83f3bd0cd6c1aab0363672a54564dee8dec",
     status: "approved"
   },
@@ -50698,7 +50698,7 @@ var seed_experiences_default = [
       "array",
       "basic"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "28b4ceb5ca6cf40657561d3e4cef7c16bbd8932564649ff8c239762bea847c90",
     status: "approved"
   },
@@ -50855,7 +50855,7 @@ var seed_experiences_default = [
       "system-design",
       "architecture"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "12217e4482cd57f61f210f6c1b79c6636a39c6cad1b88d010b4f639a1429d78c",
     status: "approved"
   },
@@ -51374,7 +51374,7 @@ var seed_experiences_default = [
       "topological-sort",
       "scheduling"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "d2483c10533851206deff85d7e57d3be8fda607b6a534d55817b6e84e17a15f2",
     status: "approved"
   },
@@ -52172,7 +52172,7 @@ var seed_experiences_default = [
       "problem-solving",
       "latency-optimization"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "58c5515d41df1c5fade187f908e29f131600c905c5cb727230e7fb1df117a3db",
     status: "approved"
   },
@@ -52283,7 +52283,7 @@ var seed_experiences_default = [
       "data-structures",
       "array"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "48253dfdd58e3d0371e324b4bf18f0227483694327fe79ce757946cff786f341",
     status: "approved"
   },
@@ -52313,7 +52313,7 @@ var seed_experiences_default = [
       "hash-map",
       "ad-serving"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "e32b8c207e591ea9722ad675fd762a9f8be549240a2489a1d640b91951b521f4",
     status: "approved"
   },
@@ -52341,7 +52341,7 @@ var seed_experiences_default = [
       "two-pointers",
       "counting"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "5d36c7ead75b9cac31d124d1ece84045da9dfb5bd0d00cb60ad2a01d462c9ba5",
     status: "approved"
   },
@@ -52364,7 +52364,7 @@ var seed_experiences_default = [
       "hash-map",
       "parsing"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "6e4905e4ce915f0dbac1bd3f002c544cd3db0a4d1b2bef318c24c4da4a2928be",
     status: "approved"
   },
@@ -52387,7 +52387,7 @@ var seed_experiences_default = [
       "bigquery",
       "distributed-systems"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "fe0b946ae02f86550d93b5a8aa280bf213b4e69e8a7be5c56daa92b5483c066d",
     status: "approved"
   },
@@ -52414,7 +52414,7 @@ var seed_experiences_default = [
       "sliding-window",
       "simulation"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "56409ff3743f7434f2e13582f8a8343f32a74d4c3f72195dc250afca3b08328a",
     status: "approved"
   },
@@ -52441,7 +52441,7 @@ var seed_experiences_default = [
       "stakeholder-management",
       "data-quality"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "91acd4ffedd0e26aac4aa6d52e4ef4bfbd0b3d16acf99dd888e1635a340260d6",
     status: "approved"
   },
@@ -52472,7 +52472,7 @@ var seed_experiences_default = [
       "counting",
       "conditional-logic"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "b18a965488e4e6881f4dc3edec2f3bfa78883729311ce40fc6b368a5e3bf01bf",
     status: "approved"
   },
@@ -52506,9 +52506,437 @@ var seed_experiences_default = [
       "simulation",
       "two-pointers"
     ],
-    interview_date: null,
+    interview_date: "2026-11-20",
     content_hash: "3df104d0d15fb916c4337f32e2e855e45e571914a358255297d702389301a389",
     status: "approved"
+  },
+  {
+    id: "gg-78c2e5d2",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "Coding",
+    title: "Step-By-Step Directions From a Binary Tree Node to Another",
+    requirements: [
+      "Given root of binary tree and two node values startValue and destValue, find the shortest path string from start to dest using 'U', 'L', and 'R'.",
+      "Path Reduction: Find the Lowest Common Ancestor (LCA) or compute paths from root to start and root to dest, removing common prefix.",
+      "Follow-up: What if the tree is an n-ary tree with up to 10^5 nodes, and queries are streamed dynamically?"
+    ],
+    leetcode_ref: "LeetCode 2096. Step-By-Step Directions From a Binary Tree Node to Another",
+    tags: [
+      "tree",
+      "lca",
+      "dfs",
+      "google-top"
+    ],
+    content_hash: "78c2e5d25f0711b6",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-05-18",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-cb2efa79",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5 (Senior)",
+    category: "System Design",
+    title: "Design a Globally Distributed Rate Limiter with Token Bucket",
+    requirements: [
+      "Design a multi-region rate limiter protecting Google Cloud APIs from burst abuse (e.g. 100,000 req/sec per tenant).",
+      "Latency & Consistency: Must evaluate allow/deny decision in <5ms. Balance local memory caching vs centralized Redis/Spanner consistency.",
+      "Handling Partition: How to gracefully degrade and avoid cascade failures when inter-region network partitions occur."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "rate-limiting",
+      "distributed-systems",
+      "token-bucket"
+    ],
+    content_hash: "cb2efa79344369c2",
+    status: "approved",
+    source: "glassdoor",
+    interview_date: "2026-05-22",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-a7f71652",
+    company: "google",
+    role: "Software Engineer",
+    level: "L3 / L4",
+    category: "Coding",
+    title: "Range Addition & Dynamic Line Sweep Aggregation",
+    requirements: [
+      "Given an integer length and an array of update operations [startIdx, endIdx, inc], return the modified array after applying all operations.",
+      "Optimal Complexity: Achieve O(k + n) linear time complexity using a difference array (prefix-sum sweep) rather than O(k * n) nested updates.",
+      "Follow-up (Google L4): Extend to 2D matrix range updates [row1, col1, row2, col2, val] in O(k + m*n) time."
+    ],
+    leetcode_ref: "LeetCode 370. Range Addition Variant",
+    tags: [
+      "line-sweep",
+      "prefix-sum",
+      "difference-array",
+      "google-core"
+    ],
+    content_hash: "a7f71652224ee644",
+    status: "approved",
+    source: "1point3acres",
+    interview_date: "2026-05-29",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-c8b913fd",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4 / L5",
+    category: "Coding",
+    title: "Amount of New Area Painted Each Day (Segment Tree / Interval Set)",
+    requirements: [
+      "There is a 1D painting line. Given a 2D array paint where paint[i] = [start, end], determine how much new unpainted length is painted on day i.",
+      "Performance: Naive O(N * M) will TLE. Implement using a Balanced Binary Search Tree (C++ std::set / TreeMap) of merged disjoint intervals or Disjoint Set Union (DSU) jump pointers in O(N log M) time.",
+      "Follow-up: How to handle 2D rectangular canvas painting without full rasterization?"
+    ],
+    leetcode_ref: "LeetCode 2158. Amount of New Area Painted Each Day",
+    tags: [
+      "interval-merge",
+      "segment-tree",
+      "union-find",
+      "google-hard"
+    ],
+    content_hash: "c8b913fd3fbba352",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-06-12",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-c3e734b3",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5 (Senior)",
+    category: "System Design",
+    title: "Design Google Docs Collaborative Real-Time Text Editor (OT / CRDT)",
+    requirements: [
+      "Design the concurrency backend enabling 50 users to edit the same document in real time with sub-100ms synchronization.",
+      "Consistency: Implement Operational Transformation (OT) or Conflict-free Replicated Data Types (CRDTs, e.g. Logoot/LSEQ) to guarantee eventual consistency across network drops.",
+      "Offline Sync: Handle offline changes made on a mobile device and reconcile upon reconnection."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "ot",
+      "crdt",
+      "concurrency",
+      "collaborative-editor"
+    ],
+    content_hash: "c3e734b3cca7dffb",
+    status: "approved",
+    source: "glassdoor",
+    interview_date: "2026-06-26",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-731fe9d4",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "Coding",
+    title: "Guess the Word with Minimax Elimination Strategy",
+    requirements: [
+      "You are given an array of unique 6-letter words and an API Master.guess(word) which returns the exact number of matching characters at matching positions.",
+      "Minimax Strategy: In each step, pick a candidate word that minimizes the worst-case maximum size of the remaining word list.",
+      "Constraints: Must guess the secret word within at most 10 guesses with >99% probability."
+    ],
+    leetcode_ref: "LeetCode 843. Guess the Word",
+    tags: [
+      "minimax",
+      "game-theory",
+      "heuristics",
+      "google-top"
+    ],
+    content_hash: "731fe9d4ed5fb228",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-07-08",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-529c79e9",
+    company: "google",
+    role: "Software Engineer",
+    level: "L3 / Intern",
+    category: "Coding",
+    title: "Logger Rate Limiter with Sliding Window & Eviction",
+    requirements: [
+      "Design a logger system that receives a stream of messages along with their timestamps. Each unique message should only be printed at most once every 10 seconds.",
+      "Memory Optimization: If millions of unique messages arrive over months, a simple HashMap will run Out of Memory (OOM). Design an eviction strategy using a Circular Buffer or LinkedHashMap.",
+      "Concurrency: Make the logger thread-safe under high concurrent worker threads."
+    ],
+    leetcode_ref: "LeetCode 359. Logger Rate Limiter",
+    tags: [
+      "hash-table",
+      "sliding-window",
+      "memory-optimization",
+      "thread-safe"
+    ],
+    content_hash: "529c79e9873fed3f",
+    status: "approved",
+    source: "1point3acres",
+    interview_date: "2026-07-15",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-b6ab6026",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5 / L6",
+    category: "System Design",
+    title: "Design YouTube Video Ingestion & Adaptive Transcoding Pipeline",
+    requirements: [
+      "Design the video upload, processing, and multi-resolution transcoding infrastructure for YouTube (100 hours of video uploaded every minute).",
+      "Pipeline Architecture: Chunk video files into 5-second segments, distribute encoding tasks across worker pools, and generate HLS / MPEG-DASH manifests.",
+      "Fault Tolerance: How to resume failed transcode jobs without re-encoding the entire 4K video file from scratch."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "video-transcoding",
+      "distributed-queues",
+      "hls-streaming"
+    ],
+    content_hash: "b6ab6026e66900ae",
+    status: "approved",
+    source: "glassdoor",
+    interview_date: "2026-07-28",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-76144069",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "Coding",
+    title: "Delete Nodes And Return Forest",
+    requirements: [
+      "Given the root of a binary tree and an integer array to_delete, delete all nodes with values in to_delete and return the roots of the trees in the resulting forest.",
+      "Traversal: Post-order traversal (bottom-up DFS) ensuring child trees are preserved before their parents are severed.",
+      "Follow-up: What if node values are not unique, or the graph is a directed acyclic graph (DAG)?"
+    ],
+    leetcode_ref: "LeetCode 1110. Delete Nodes And Return Forest",
+    tags: [
+      "binary-tree",
+      "dfs",
+      "post-order",
+      "google-top"
+    ],
+    content_hash: "76144069c0397a66",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-08-11",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-bb6164d7",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "Coding",
+    title: "Remove All Ones With Row and Column Flips",
+    requirements: [
+      "You are given an m x n binary matrix grid. In one operation, you can choose any row or column and flip all its values (0 to 1, or 1 to 0).",
+      "Mathematical Property: Determine if it is possible to remove all 1's from the grid. Recognize that every row must be either identical to the first row or the exact bitwise inversion of the first row.",
+      "Complexity: Solve in O(m * n) time with O(1) extra space."
+    ],
+    leetcode_ref: "LeetCode 2128. Remove All Ones With Row and Column Flips",
+    tags: [
+      "matrix",
+      "bit-manipulation",
+      "math",
+      "google-interview"
+    ],
+    content_hash: "bb6164d7cbebaef0",
+    status: "approved",
+    source: "1point3acres",
+    interview_date: "2026-08-20",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-bdfa021c",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5",
+    category: "System Design",
+    title: "Design Google Maps Proximity Search & Geo-Hash Spatial Indexing",
+    requirements: [
+      "Design the search backend for Google Maps to find 'top 10 coffee shops within 2 miles' with <50ms latency.",
+      "Spatial Indexing: Contrast Geo-Hash, Quad-Trees, and Google S2 Geometry cells for spatial partitioning.",
+      "Dynamic Updates: Handle business hour status changes, reviews, and driver position updates efficiently without re-indexing the entire world map."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "geo-hash",
+      "s2-geometry",
+      "spatial-index",
+      "low-latency"
+    ],
+    content_hash: "bdfa021c8b61db87",
+    status: "approved",
+    source: "glassdoor",
+    interview_date: "2026-08-27",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-a2357051",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4 / L5",
+    category: "Coding",
+    title: "Detect Squares in 2D Plane with Dynamic Updates",
+    requirements: [
+      "Implement a data structure supporting add(point) and count(point) which counts the number of ways to form an axis-aligned square with point and 3 existing points.",
+      "Optimization: Iterate over points sharing the same diagonal or same x-coordinate rather than checking all triplets O(N^3).",
+      "Complexity: Achieve O(1) for add and O(distinct y coordinates for given x) for count."
+    ],
+    leetcode_ref: "LeetCode 2013. Detect Squares",
+    tags: [
+      "hash-table",
+      "geometry",
+      "counting",
+      "google-top"
+    ],
+    content_hash: "a235705125e4a37b",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-09-08",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-9bf3f531",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5 (Senior)",
+    category: "Coding",
+    title: "Race Car Shortest Sequence of Instructions (BFS / DP)",
+    requirements: [
+      "Your car starts at position 0 with speed 1. You can issue instructions 'A' (accelerate) or 'R' (reverse). Return the length of the shortest sequence to reach target position.",
+      "Dynamic Programming: Model states dp[target] with forward and backward overshoots.",
+      "Follow-up: How to reconstruct the exact optimal instruction string rather than just its length?"
+    ],
+    leetcode_ref: "LeetCode 818. Race Car",
+    tags: [
+      "dynamic-programming",
+      "bfs",
+      "memoization",
+      "google-hard"
+    ],
+    content_hash: "9bf3f5319223eb5d",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-09-18",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-c19312f9",
+    company: "google",
+    role: "Software Engineer",
+    level: "L5 (Senior)",
+    category: "Behavioral",
+    title: "Googleyness: Pushing Back Against Unreasonable Engineering Deadlines",
+    requirements: [
+      "Tell me about a time leadership demanded a major product release on an unrealistic timeline that would compromise security or code quality.",
+      "Follow-up: How did you use quantitative data (benchmarks, test coverage, technical debt projections) to negotiate a phased rollout?",
+      "Follow-up: What was the final business outcome, and how did your relationship with product management evolve?"
+    ],
+    leetcode_ref: null,
+    tags: [
+      "behavioral",
+      "googleyness",
+      "pushing-back",
+      "engineering-integrity"
+    ],
+    content_hash: "c19312f98c0d4223",
+    status: "approved",
+    source: "glassdoor",
+    interview_date: "2026-09-25",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-494a62fa",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "Coding",
+    title: "Time Based Key-Value Store with Binary Search",
+    requirements: [
+      "Design a time-based key-value data structure that can store multiple values for the same key at different timestamps and retrieve key's value at a given timestamp.",
+      "Binary Search: Implement get(key, timestamp) in O(log N) time using upper_bound / bisect_right.",
+      "Follow-up: How to make this distributed and partitioned across multiple cluster nodes with replication?"
+    ],
+    leetcode_ref: "LeetCode 981. Time Based Key-Value Store",
+    tags: [
+      "binary-search",
+      "hash-table",
+      "time-series",
+      "google-top"
+    ],
+    content_hash: "494a62fa68f5afd3",
+    status: "approved",
+    source: "leetcode",
+    interview_date: "2026-10-09",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-ca4d77d6",
+    company: "google",
+    role: "Software Engineer",
+    level: "L4",
+    category: "Coding",
+    title: "Find Original Array From Doubled Array",
+    requirements: [
+      "An integer array changed is formed by taking an original array, doubling each element, and shuffling. Return original if valid, otherwise empty array.",
+      "Frequency Counting & Greedy Sort: Sort array in ascending order, use a frequency hash map/counter to greedily pair each x with 2*x.",
+      "Edge Cases: Special handling of zero counts (must be even number of zeros)."
+    ],
+    leetcode_ref: "LeetCode 2007. Find Original Array From Doubled Array",
+    tags: [
+      "greedy",
+      "sorting",
+      "hash-table",
+      "google-interview"
+    ],
+    content_hash: "ca4d77d699f5879a",
+    status: "approved",
+    source: "1point3acres",
+    interview_date: "2026-10-18",
+    created_at: "2026-11-28T21:33:40"
+  },
+  {
+    id: "gg-eee38fe0",
+    company: "google",
+    role: "Software Engineer",
+    level: "L6 (Staff)",
+    category: "System Design",
+    title: "Design Google Cloud Spanner Distributed Transactions & TrueTime",
+    requirements: [
+      "Design a globally distributed relational database supporting external consistency (serializability) across multi-continent replicas.",
+      "Consensus & Clocks: Explain how TrueTime API (atomic clocks + GPS) bounds uncertainty interval epsilon to assign monotonic commit timestamps.",
+      "Two-Phase Commit (2PC) over Paxos: How Spanner coordinates distributed transactions without global lock bottlenecks."
+    ],
+    leetcode_ref: null,
+    tags: [
+      "system-design",
+      "spanner",
+      "truetime",
+      "distributed-consensus",
+      "paxos"
+    ],
+    content_hash: "eee38fe0e719d145",
+    status: "approved",
+    source: "glassdoor",
+    interview_date: "2026-10-27",
+    created_at: "2026-11-28T21:33:40"
   }
 ];
 

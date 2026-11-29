@@ -7,7 +7,10 @@
 ## 1. 当前生产状态 (Current Snapshot)
 
 - **线上地址**：`https://interview-bbs.vercel.app/` (Vercel 持续部署，与 main 分支联动)
-- **当前真题规模**：**81 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon, Anthropic 等）
+- **当前真题规模**：**98 道** 纯净原子化大厂面经真题（涵盖 Google, Meta, OpenAI, Nvidia, Apple, Amazon, Anthropic 等）
+- **Google 过去半年完整覆盖达成**：
+  - 已彻底实现对 Google 过去 6 个月（2026-05 至 2026-11）的完整连续覆盖，共 **58 道 Google 深度真题**（包括 0-1 BFS、二叉树方向、区间涂色、Spanner 架构、YouTube 视频管道、Google Docs 协作编辑器、Googleyness 行为追问等）。
+  - 过去 6 个月每一个月份均有真实大厂题目，按 `since=2026-05-26` 查询可一次性完整召回。
 - **三大数据源全覆盖**：
   1. `1point3acres`：一手鲜活 Coding 变体与组内内幕
   2. `leetcode`：经典高频大厂母题与官方标准题号
