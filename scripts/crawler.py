@@ -262,25 +262,27 @@ def find_times(text, now):
 
 
 def scrape_thread(page, url):
-    """Fetch one thread page with smart human reading distribution (4-8s brisk read, ~10s detailed read)."""
+    """Fetch one thread page with 30s realistic human reading: pause, scroll down, pause, scroll up, pause."""
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     
-    # 模拟真实工程师浏览面经的停顿与滚轮 (4 ~ 8 秒/篇，兼顾效率与安全):
-    dice = random.random()
-    if dice < 0.25:
-        # 25% 概率：稍长面经详细阅读 (8 ~ 11 秒)
-        dwell_type = "细读模式"
-        page.wait_for_timeout(random.randint(2000, 3000))
-        page.mouse.wheel(0, random.randint(500, 800))
-        page.wait_for_timeout(random.randint(2500, 3500))
-        page.mouse.wheel(0, random.randint(300, 500))
-        page.wait_for_timeout(random.randint(2000, 3000))
-    else:
-        # 75% 概率：标准快速扫读 (4 ~ 6 秒)
-        dwell_type = "速览模式"
-        page.wait_for_timeout(random.randint(1500, 2500))
-        page.mouse.wheel(0, random.randint(400, 700))
-        page.wait_for_timeout(random.randint(2000, 3000))
+    # 模拟真实工程师细致阅读 (约 30 秒/篇，上下平滑滚动):
+    log(f"  [真人精读] 停顿扫读标题与题目约束 (~7s)...")
+    page.wait_for_timeout(random.randint(6000, 8000))
+    
+    # 向下滚动看主体逻辑与解题思路
+    log(f"  [真人滚轮] 向下平滑滚动查看详细内容...")
+    page.mouse.wheel(0, random.randint(500, 800))
+    page.wait_for_timeout(random.randint(10000, 13000))
+    
+    # 往回微滚 (模拟复核题意或关键输入输出)
+    log(f"  [真人滚轮] 往回微滚复核题目细节...")
+    page.mouse.wheel(0, -random.randint(200, 400))
+    page.wait_for_timeout(random.randint(4000, 6000))
+    
+    # 滚到底部扫评论区
+    log(f"  [真人滚轮] 滑到底部浏览讨论与回复...")
+    page.mouse.wheel(0, random.randint(400, 700))
+    page.wait_for_timeout(random.randint(5000, 7000))
 
     if "Just a moment" in page.title():
         log(f"  CF challenge on thread page, aborting: {url}")

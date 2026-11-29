@@ -53,6 +53,15 @@ def notify_mac(title, message, sound="Glass"):
         pass
 
 
+def check_curfew():
+    """Ensure crawler NEVER runs during night/sleep hours (21:30 - 08:30)."""
+    now = datetime.now()
+    if now.hour < 9 or (now.hour == 21 and now.minute >= 30) or now.hour >= 22:
+        log(f"【夜间防扰与防封】当前时间 {now.strftime('%H:%M')} 处于夜间宵禁休眠期 (21:30 ~ 08:30)，正常人类休息不逛论坛，严格静默休眠。")
+        return False
+    return True
+
+
 def check_cooldown(min_hours=4):
     """Check if the crawler ran recently (e.g. within 4 hours)."""
     if not STATE_FILE.exists():
@@ -75,25 +84,34 @@ def check_cooldown(min_hours=4):
 def main():
     log("=== 定时任务触发 (Morning/Evening Window) ===")
 
-    # 1. Cooldown check
+    # 1. Strict Night Curfew Check (No runs during sleeping hours)
+    if not check_curfew():
+        return
+
+    # 2. Cooldown check
     if not check_cooldown(min_hours=3.5):
         return
 
-    # 2. Random jitter between 0 and 50 minutes (0 to 3000 seconds)
-    jitter_sec = random.randint(60, 2700) # 1 to 45 minutes
+    # 3. Random jitter between 0 and 45 minutes
+    jitter_sec = random.randint(60, 2400) # 1 to 40 minutes
     jitter_min = round(jitter_sec / 60, 1)
     log(f"[拟人防封保护] 启动随机时间抖动，本次休眠 {jitter_min} 分钟后开始浏览...")
     time.sleep(jitter_sec)
 
-    log("开始执行轻量抓取任务 (限额 12 篇, 拟人浏览节奏)...")
+    # Re-verify curfew after jitter
+    if not check_curfew():
+        return
+
+    log("开始执行深度会话抓取任务 (限时 30 分钟, 单篇约 30 秒带上下平滑滚动)...")
     
     crawler_script = CRAWLER_DIR / "crawler.py"
     cmd = [
         "/usr/bin/python3",
         str(crawler_script),
         "--company", "all",
-        "--pages", "10",
-        "--max-threads", "12",
+        "--pages", "20",
+        "--max-threads", "45",
+        "--max-minutes", "30",
         "--jitter-minutes", "0",
     ]
 

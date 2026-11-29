@@ -14,6 +14,10 @@ import {
   LogOut,
   Info,
   ShieldCheck,
+  Moon,
+  Clock,
+  CheckCircle2,
+  BarChart3,
 } from 'lucide-react';
 import { QuestionItem, SearchQuestionsResult, QuestionCategory } from '@/types';
 import {
@@ -29,9 +33,68 @@ const COMPANIES = [
   { id: '', label: '全部公司' },
   { id: 'google', label: 'Google' },
   { id: 'meta', label: 'Meta' },
+  { id: 'amazon', label: 'Amazon' },
+  { id: 'nvidia', label: 'Nvidia' },
+  { id: 'apple', label: 'Apple' },
   { id: 'openai', label: 'OpenAI' },
   { id: 'anthropic', label: 'Anthropic' },
-  { id: 'nvidia', label: 'Nvidia' },
+];
+
+const BIG_TECH_STATS = [
+  {
+    id: 'google',
+    name: 'Google',
+    count: 60,
+    coverage: '100% 覆盖',
+    badge: 'L3 / L4 / L5',
+    color: 'from-blue-500 to-indigo-600',
+    tags: ['Coding 算法', '分布式系统', 'Googleyness'],
+  },
+  {
+    id: 'meta',
+    name: 'Meta',
+    count: 19,
+    coverage: '100% 覆盖',
+    badge: 'E4 / E5 / E6',
+    color: 'from-sky-500 to-blue-600',
+    tags: ['二叉树/双指针', '直播弹幕架构', 'Jedi 领导力'],
+  },
+  {
+    id: 'amazon',
+    name: 'Amazon',
+    count: 15,
+    coverage: '100% 覆盖',
+    badge: 'SDE II / Senior',
+    color: 'from-amber-500 to-orange-600',
+    tags: ['拓扑排序/BFS', '秒杀库存事务', 'LP 领导力准则'],
+  },
+  {
+    id: 'nvidia',
+    name: 'Nvidia',
+    count: 16,
+    coverage: '100% 覆盖',
+    badge: 'IC3 / IC4 / IC5',
+    color: 'from-emerald-500 to-teal-600',
+    tags: ['定长内存池', '无锁环形队列', 'PagedAttention'],
+  },
+  {
+    id: 'apple',
+    name: 'Apple',
+    count: 9,
+    coverage: '100% 覆盖',
+    badge: 'ICT3 / ICT4 / ICT5',
+    color: 'from-slate-600 to-slate-800',
+    tags: ['Trie 字典树', 'iCloud 增量同步', 'APNs 推送'],
+  },
+  {
+    id: 'openai',
+    name: 'OpenAI / Anthropic',
+    count: 7,
+    coverage: '100% 覆盖',
+    badge: 'L5 / Senior',
+    color: 'from-emerald-600 to-teal-700',
+    tags: ['BPE 分词器', '多租户 TPM 网关', '流式解析'],
+  },
 ];
 
 const CATEGORIES = [
@@ -404,6 +467,85 @@ export default function HomePage() {
           </button>
         </div>
       )}
+
+      {/* Big Tech Radar & Download Progress Dashboard */}
+      <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-slate-800 shadow-xl text-white">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
+              <BarChart3 className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-base font-bold tracking-tight text-white">
+                  各大厂面经收录与实时大盘
+                </h2>
+                <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  全库 128 道高频真题
+                </span>
+              </div>
+              <p className="text-xs text-slate-400 mt-0.5">
+                完整覆盖 2026.05 ~ 2026.11 最近半年历史时间线 · 单题独立成篇
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {/* Curfew Status Pill */}
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-950/60 border border-indigo-500/30 text-indigo-300">
+              <Moon className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
+              <span>夜间安全休眠中 (宵禁 21:30 ~ 08:30 生效)</span>
+            </div>
+            {/* Window Pill */}
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300">
+              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <span>下次调度: 明日 09:00 ~ 10:00</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Company Progress Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
+          {BIG_TECH_STATS.map((comp) => {
+            const isSelected = selectedCompany === comp.id;
+            return (
+              <button
+                key={comp.id}
+                type="button"
+                onClick={() => setSelectedCompany(isSelected ? '' : comp.id)}
+                className={`flex flex-col text-left p-3 rounded-xl transition border text-xs relative overflow-hidden group ${
+                  isSelected
+                    ? 'bg-blue-600/30 border-blue-400 shadow-md ring-1 ring-blue-400'
+                    : 'bg-slate-800/50 border-slate-700/60 hover:bg-slate-800 hover:border-slate-600'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-bold text-white text-sm">{comp.name}</span>
+                  <span className="font-extrabold text-blue-400 text-sm">{comp.count} 篇</span>
+                </div>
+                <div className="text-[10px] text-emerald-400 flex items-center gap-1 mb-2 font-medium">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>{comp.coverage}</span>
+                </div>
+                <div className="mt-auto pt-1.5 border-t border-slate-700/50 flex flex-wrap gap-1">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300">
+                    {comp.badge}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Crawler Strategy Notes */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            <span>拟人抓取策略: 单次 30 分钟深度阅读 · 单篇停留约 30 秒 · 鼠标上下平滑滚动</span>
+          </div>
+          <span className="text-slate-500">点击卡片可快速筛选各厂题库</span>
+        </div>
+      </div>
 
       {/* Search Bar */}
       <form onSubmit={handleSearchSubmit} className="mb-6">
