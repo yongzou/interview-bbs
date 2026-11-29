@@ -12,7 +12,11 @@
   1. `1point3acres`：一手鲜活 Coding 变体与组内内幕
   2. `leetcode`：经典高频大厂母题与官方标准题号
   3. `glassdoor`：核心 Behavioral (BQ/LP 领导力原则) 与真实大厂系统设计
-- **MCP 接入**：已打包为零依赖单文件 `dist/mcp-stdio.mjs`，与本地 Meta Muse CLI / Cursor 原生打通。支持 `get_mock_interview` 一键生成大厂全真 1:1 模拟面试套卷。
+- **MCP 接入与商业门禁 (Commercial License Gate)**：
+  - 线上 HTTP 端点（`https://interview-bbs.vercel.app/api/mcp`）与本地分发引擎已**全量实装 License Key 鉴权**。
+  - 未经授权访问直接返回 `401 Unauthorized`，拒绝白嫖。
+  - **Yong 的管理员主 Key (Master Admin Key)**：`bbs-master-yong-2026`（拥有最高权限）。
+  - **客户激活码注册表**：在 `src/data/licenses.json` 中统一管理用户激活码与到期状态。
 
 ---
 

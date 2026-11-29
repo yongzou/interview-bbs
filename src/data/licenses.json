@@ -1,0 +1,18 @@
+[
+  {
+    "key": "bbs-master-yong-2026",
+    "name": "Yong (Master Admin)",
+    "active": true,
+    "role": "admin",
+    "notes": "Full unlimited access to all interview intelligence tools",
+    "created_at": "2026-11-28"
+  },
+  {
+    "key": "bbs-license-beta-2026",
+    "name": "Beta Tester License",
+    "active": true,
+    "role": "user",
+    "notes": "Early access license for Cursor/Muse users",
+    "created_at": "2026-11-28"
+  }
+]

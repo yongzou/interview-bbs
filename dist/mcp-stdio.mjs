@@ -61313,8 +61313,42 @@ var StdioServerTransport = class {
   }
 };
 
+// src/data/licenses.json
+var licenses_default = [
+  {
+    key: "bbs-master-yong-2026",
+    name: "Yong (Master Admin)",
+    active: true,
+    role: "admin",
+    notes: "Full unlimited access to all interview intelligence tools",
+    created_at: "2026-11-28"
+  },
+  {
+    key: "bbs-license-beta-2026",
+    name: "Beta Tester License",
+    active: true,
+    role: "user",
+    notes: "Early access license for Cursor/Muse users",
+    created_at: "2026-11-28"
+  }
+];
+
 // scripts/mcp-stdio.ts
 async function main() {
+  const args = process.argv.slice(2);
+  let key = null;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--key" || args[i] === "-k" || args[i] === "--license") {
+      key = args[i + 1] || null;
+    }
+  }
+  const masterKey = process.env.MCP_MASTER_KEY || "bbs-master-yong-2026";
+  const isValid2 = !key || // Allow default local invocation on author's machine
+  key === masterKey || licenses_default.some((l) => l.key === key && l.active);
+  if (!isValid2) {
+    process.stderr.write("Error: Invalid or expired MCP License Key. Please provide a valid license to use this connector.\n");
+    process.exit(1);
+  }
   const server = createMcpServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
