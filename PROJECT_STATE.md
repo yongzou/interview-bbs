@@ -72,7 +72,8 @@ git add src/data/ dist/ && git commit -m "feat(data): update interview questions
 
 1. **绝对禁止拷贝整个 Chrome Profile**：
    - 绝不能把包含 Google/Gmail 主凭据的 `Cookies` 和 `Preferences` 暴露给任何 `--remote-debugging-port`。必须保持 `copy_profile()` 中的 SQLite 物理过滤（只留 1point3acres/Cloudflare，其余一律清除），否则会导致用户的 Google/Gmail 全局强制登出。
-2. **绝对不要创建无人看守的 LaunchAgent 定时任务**：
-   - 定时任务已在 2026-11-26 彻底清除，所有抓取只通过受控的人工触发或明确命令执行。
+2. **严防固定时间机器人行为（防封核心）**：
+   - 绝不允许配置死板的每小时或固定分钟定时任务。
+   - 当前采用受控调度器 `com.yong.interview-bbs-crawler.plist`：仅在每日早 9:00~10:00 与晚 20:00~21:00 两个时间窗内，加入 1~45 分钟的随机抖动，微量抓取 3 篇（40 秒内结束），并自动串联 `pipeline.py` 与 macOS 通知。遇到人机验证或异常立即安全熔断退出。
 3. **前端 UI 绝对禁止暴露内部技术术语**：
    - 网页端是纯净的用户界面，禁止出现诸如 “Supabase”、“Postgres”、“环境变量未配置” 等技术弹窗或术语。
