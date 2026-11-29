@@ -1,53 +1,66 @@
 # 面经 Agent 知识库 (Interview BBS & MCP Backend)
 
-> 纯净结构化大厂面试真题库，提供原生 MCP Server 与极简 REST API，专为 AI Agent（如 Muse、Claude、Cursor）设计，自然语言一句话直出题目与考察点，零中间步骤，零第三方社区痕迹。
+> 纯净结构化大厂面试真题库，三网合一（一亩三分地一手真题 + LeetCode 高频母题 + Glassdoor 核心 BQ），专为 AI Agent（Meta Muse、Claude、Cursor）设计，一句话直出题目与考察点，零中间步骤，零第三方痕迹。
 
 ---
 
-## 核心特性
+## 一、 如何让 Meta Muse 帮你全自动跑？
 
-- **纯粹事实索引**：只保留大厂真题、轮次、追问细节、LeetCode 题号对应、时间戳、公司、岗位与职级。没有任何第三方发帖人信息、无外链、无无关叙述。
-- **全套 MCP Server 原生集成**：
-  - `search_experiences`: 按公司、岗位、日期区间、算法考点检索
-  - `get_experience`: 调取指定面试的完整轮次与追问细节
-  - `list_companies`: 统计当前收录的各大厂面经数量
-- **双模连接**：
-  1. **stdio 模式**：本地终端 Agent（如 `muse`）直接通过进程启动连接，无需常驻后台服务。
-  2. **Streamable HTTP 模式**：通过 `/api/mcp` 提供 Stateless MCP 端点，适配 Vercel Serverless 及远程 Agent。
-- **双模存储**：
-  - 生产：Supabase Postgres（见 `supabase/schema.sql`）
-  - 本地/离线：自动回退至内置纯净真题数据源，即启即用。
+Meta Muse 已经与本项目**深度原生打通**！你甚至不需要记任何复杂的终端命令，直接在终端对 Muse 说人话即可：
 
----
-
-## 接入 Muse
-
-在 `~/.config/muse/settings.json` 的 `mcp_servers` 节点已配置完毕：
-
-```json
-{
-  "mcp_servers": {
-    "interview-bbs": {
-      "command": "/opt/homebrew/bin/node",
-      "args": [
-        "/Users/yong/Workplace/interview-bbs/node_modules/tsx/dist/cli.mjs",
-        "/Users/yong/Workplace/interview-bbs/scripts/mcp-stdio.ts"
-      ]
-    }
-  }
-}
-```
-
-之后在终端运行 `muse`，直接提问即可体验：
-> *“我想看一下 Google 最近 3 个月码农的面经”*
-> *“查看 ID 为 c1f10001-0000-4000-8000-000000000006 的完整轮次和追问”*
-
----
-
-## 本地开发与 Web 界面
-
+### 1. 让 Muse 帮你采集与更新题库
+在终端里敲：
 ```bash
-# 启动本地服务
-npm run dev
-# 访问 http://localhost:3000 查看极简搜索界面
+muse "帮我跑一下面试题增量爬虫和 pipeline 提取，有新题就 commit 提交推送到 GitHub"
 ```
+Muse 会自动按照防封规范启动本地拟人爬虫、清洗题目并完成线上部署！
+
+### 2. 让 Muse 给你当 1:1 大厂主面试官
+在终端里敲：
+```bash
+muse "调用 interview-bbs 的 get_mock_interview 工具，给我生成一套 Amazon SDE II 的全套真实面试题并带我 Mock"
+```
+Muse 会自动按大厂规范调出：
+- **第 1 轮**：Coding 真题（带边界与复杂度要求）
+- **第 2 轮**：System Design 工业架构题
+- **第 3 轮**：Amazon 领导力原则（LP）行为面试追问
+
+### 3. 让 Muse 检索指定考点或公司
+```bash
+muse "查一下 Google 最近考了哪些 0-1 BFS 或图论的真题"
+```
+
+---
+
+## 二、 手动运行极简两步法 (Cheat Sheet)
+
+如果你想自己手动跑，整个系统只有极其简单的两步：
+
+### 第 1 步：运行安全拟人爬虫（带 30 分钟时限与长尾停顿）
+```bash
+# 自动慢读 30 分钟，抓取 25~35 篇大厂真题后安全退出
+/usr/bin/python3 /Users/yong/crawler/crawler.py
+```
+
+### 第 2 步：智能提炼、三维索引与多端同步
+```bash
+cd /Users/yong/Workplace/interview-bbs
+
+# 执行 AI 提取，自动拆解 Coding / System Design，打包 MCP
+npm run pipeline
+
+# 提交并发布上线
+git add src/data/ dist/ && git commit -m "feat(data): update interview questions" && git push origin main
+```
+
+---
+
+## 三、 核心架构与核心文件地图
+
+- **题库主库（81题）**：`src/data/seed-experiences.json`
+- **永久状态档案**：`PROJECT_STATE.md`
+- **防封安全爬虫**：`scripts/crawler.py` (镜像备份) 与 `/Users/yong/crawler/crawler.py`
+- **ETL 提取管道**：`scripts/pipeline.py` (基于 Gemini 2.5 Flash)
+- **零依赖 Muse MCP 引擎**：`dist/mcp-stdio.mjs`
+- **线上生产地址**：`https://interview-bbs.vercel.app/`
+- **Muse 配置文件**：`~/.config/muse/settings.json`（已绑定你的管理员 Key：`bbs-master-yong-2026`）
