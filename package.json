@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "tsx scripts/seed.ts",
-    "pipeline": "python3 scripts/pipeline.py"
+    "pipeline": "python3 scripts/pipeline.py",
+    "build:mcp": "npx esbuild scripts/mcp-stdio.ts --bundle --platform=node --format=esm --outfile=dist/mcp-stdio.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.6.1",

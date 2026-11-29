@@ -85,15 +85,15 @@ def main():
     log(f"[拟人防封保护] 启动随机时间抖动，本次休眠 {jitter_min} 分钟后开始浏览...")
     time.sleep(jitter_sec)
 
-    log("开始执行轻量抓取任务 (限额 3 篇, 拟人浏览节奏)...")
+    log("开始执行轻量抓取任务 (限额 12 篇, 拟人浏览节奏)...")
     
     crawler_script = CRAWLER_DIR / "crawler.py"
     cmd = [
         "/usr/bin/python3",
         str(crawler_script),
         "--company", "all",
-        "--pages", "5",
-        "--max-threads", "3",
+        "--pages", "10",
+        "--max-threads", "12",
         "--jitter-minutes", "0",
     ]
 
@@ -135,9 +135,12 @@ def main():
             log(f"Pipeline 执行结束，返回码: {pipe_proc.returncode}")
             
             # Re-bundle stdio MCP
+            build_env = dict(os.environ)
+            build_env["PATH"] = build_env.get("PATH", "") + ":/opt/homebrew/bin:/usr/local/bin"
             subprocess.run(
-                ["pnpm", "build:mcp"],
+                ["npx", "esbuild", "scripts/mcp-stdio.ts", "--bundle", "--platform=node", "--format=esm", "--outfile=dist/mcp-stdio.mjs"],
                 cwd=str(WORKPLACE_DIR),
+                env=build_env,
                 capture_output=True,
                 text=True
             )
