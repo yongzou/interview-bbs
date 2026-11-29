@@ -262,42 +262,25 @@ def find_times(text, now):
 
 
 def scrape_thread(page, url):
-    """Fetch one thread page with smart human reading distribution (20-30s common, ~1min deep read occasionally)."""
+    """Fetch one thread page with smart human reading distribution (4-8s brisk read, ~10s detailed read)."""
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     
-    # 模拟真实人类的阅读长尾分布 (Poisson/Log-normal):
+    # 模拟真实工程师浏览面经的停顿与滚轮 (4 ~ 8 秒/篇，兼顾效率与安全):
     dice = random.random()
-    if dice < 0.15:
-        # 15% 概率：碰到好题/硬题，深度细读模式 (50 ~ 75 秒，偶尔来个 1 分钟)
-        dwell_type = "深度精读模式"
-        # 阶段 1: 读题面与约束 (15~20s)
-        page.wait_for_timeout(random.randint(15000, 20000))
-        # 阶段 2: 滚到中段看考点与解题思路 (15~20s)
-        page.mouse.wheel(0, random.randint(500, 900))
-        page.wait_for_timeout(random.randint(15000, 20000))
-        # 阶段 3: 往回微滚 (模拟复核题意输入输出) (8~12s)
-        page.mouse.wheel(0, -random.randint(200, 400))
-        page.wait_for_timeout(random.randint(8000, 12000))
-        # 阶段 4: 滑到底部看评论讨论 (12~18s)
-        page.mouse.wheel(0, random.randint(400, 700))
-        page.wait_for_timeout(random.randint(12000, 18000))
-    elif dice < 0.80:
-        # 65% 概率：标准阅读模式 (22 ~ 32 秒)
-        dwell_type = "标准阅读模式"
-        # 阶段 1: 首屏停留扫标题与要求 (8~12s)
-        page.wait_for_timeout(random.randint(8000, 12000))
-        # 阶段 2: 滚轮滑到正文核心 (8~12s)
-        page.mouse.wheel(0, random.randint(400, 800))
-        page.wait_for_timeout(random.randint(8000, 12000))
-        # 阶段 3: 扫过评论 (6~8s)
+    if dice < 0.25:
+        # 25% 概率：稍长面经详细阅读 (8 ~ 11 秒)
+        dwell_type = "细读模式"
+        page.wait_for_timeout(random.randint(2000, 3000))
+        page.mouse.wheel(0, random.randint(500, 800))
+        page.wait_for_timeout(random.randint(2500, 3500))
         page.mouse.wheel(0, random.randint(300, 500))
-        page.wait_for_timeout(random.randint(6000, 8000))
+        page.wait_for_timeout(random.randint(2000, 3000))
     else:
-        # 20% 概率：快速浏览模式 (15 ~ 20 秒)
-        dwell_type = "快速浏览模式"
-        page.wait_for_timeout(random.randint(7000, 10000))
+        # 75% 概率：标准快速扫读 (4 ~ 6 秒)
+        dwell_type = "速览模式"
+        page.wait_for_timeout(random.randint(1500, 2500))
         page.mouse.wheel(0, random.randint(400, 700))
-        page.wait_for_timeout(random.randint(8000, 10000))
+        page.wait_for_timeout(random.randint(2000, 3000))
 
     if "Just a moment" in page.title():
         log(f"  CF challenge on thread page, aborting: {url}")
@@ -494,9 +477,9 @@ def main():
             for pn in range(1, args.max_pages + 1):
                 page.goto(FORUM_URL.format(page=pn),
                           wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(random.randint(3000, 5000))
+                page.wait_for_timeout(random.randint(1000, 2000))
                 page.mouse.wheel(0, random.randint(300, 700))
-                page.wait_for_timeout(random.randint(1500, 2500))
+                page.wait_for_timeout(random.randint(800, 1500))
                 rows = page.locator("tbody[id^='normalthread_']").evaluate_all(
                     "els => els.map(tb => { const a = tb.querySelector('a.xst'); "
                     "return {t: a ? a.textContent.trim() : '', "
@@ -588,7 +571,7 @@ def main():
                     max_pages_hit = True
                     log(f"  WARNING: hit max-pages cap ({args.max_pages}) "
                         f"before reaching cutoff; watermark will NOT advance")
-                human_delay(7, 12, f"第 {pn} 页列表浏览完毕")
+                human_delay(1.5, 3.0, f"第 {pn} 页列表浏览完毕")
             log(f"matched {len(candidates)} new threads for {companies}")
 
             # --- record EVERYTHING in the durable queue (never drop) ---
@@ -668,7 +651,7 @@ def main():
                         run_records[url]["status"] = "failed"
                     else:
                         run_records[url]["status"] = "failed-retry"
-                human_delay(4, 8, "切换至下一篇面经")
+                human_delay(1.5, 3.0, "切换至下一篇面经")
     finally:
         if browser is not None:
             try:
