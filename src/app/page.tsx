@@ -154,6 +154,31 @@ function GoogleIcon({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
+function UserAvatar({ user }: { user: User }) {
+  const [hasError, setHasError] = useState(false);
+  const avatarUrl = getUserAvatar(user);
+  const displayName = getUserDisplayName(user) || 'User';
+  const initial = displayName.charAt(0).toUpperCase();
+
+  if (avatarUrl && !hasError) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={displayName}
+        referrerPolicy="no-referrer"
+        onError={() => setHasError(true)}
+        className="w-5 h-5 rounded-full object-cover border border-slate-200"
+      />
+    );
+  }
+
+  return (
+    <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">
+      {initial}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState('');
@@ -433,17 +458,7 @@ export default function HomePage() {
             currentUser ? (
               <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
                 <div className="flex items-center gap-2 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg">
-                  {getUserAvatar(currentUser) ? (
-                    <img
-                      src={getUserAvatar(currentUser)!}
-                      alt={getUserDisplayName(currentUser)}
-                      className="w-5 h-5 rounded-full"
-                    />
-                  ) : (
-                    <div className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">
-                      {getUserDisplayName(currentUser).charAt(0).toUpperCase()}
-                    </div>
-                  )}
+                  <UserAvatar user={currentUser} />
                   <span className="text-xs font-medium text-slate-700 max-w-[110px] truncate">
                     {getUserDisplayName(currentUser)}
                   </span>
