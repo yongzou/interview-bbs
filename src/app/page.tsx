@@ -296,6 +296,192 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
   },
 ];
 
+function getSparklinePaths(values: number[], width = 110, height = 36) {
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values, minVal + 1);
+  const padX = 5;
+  const padY = 5;
+  const chartW = width - 2 * padX;
+  const chartH = height - 2 * padY;
+
+  const pts = values.map((v, i) => {
+    const x = padX + (i / Math.max(values.length - 1, 1)) * chartW;
+    const y = height - padY - ((v - minVal) / (maxVal - minVal)) * chartH;
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+  });
+
+  if (pts.length === 0) return { pathD: '', areaD: '', lastPt: { x: 0, y: 0 } };
+
+  let pathD = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = i > 0 ? pts[i - 1] : pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = i < pts.length - 2 ? pts[i + 2] : p2;
+
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+    pathD += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x} ${p2.y}`;
+  }
+
+  const areaD = `${pathD} L ${pts[pts.length - 1].x} ${height} L ${pts[0].x} ${height} Z`;
+  return { pathD, areaD, lastPt: pts[pts.length - 1] };
+}
+
+function BigTechCardWithCurve({
+  comp,
+  isSelected,
+  isCurveMode,
+  onClick,
+}: {
+  comp: (typeof BIG_TECH_STATS)[0];
+  isSelected: boolean;
+  isCurveMode: boolean;
+  onClick: () => void;
+}) {
+  const compKey = comp.id.toLowerCase();
+  const history = DAILY_TREND_HISTORY.map((pt) => {
+    const cData = pt.companies[compKey];
+    return {
+      date: pt.date,
+      label: pt.label,
+      delta: cData ? cData.delta : 0,
+      total: cData ? cData.total : 0,
+    };
+  });
+
+  const totals = history.map((h) => h.total);
+  const firstTotal = totals[0] || 0;
+  const currentTotal = comp.count;
+  const todayDelta = history[history.length - 1]?.delta || 0;
+  const { pathD, areaD, lastPt } = getSparklinePaths(totals, 110, 36);
+
+  if (isCurveMode) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={`flex flex-col text-left p-2.5 rounded-xl transition-all duration-200 border text-xs relative overflow-hidden group select-none ${
+          isSelected
+            ? 'bg-blue-950/70 border-blue-400 shadow-lg ring-1 ring-blue-400'
+            : 'bg-slate-900/90 border-blue-500/40 hover:border-blue-400 hover:bg-slate-850'
+        }`}
+        title="点击切回基本概览"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between w-full mb-0.5">
+          <span className="font-bold text-white text-xs truncate max-w-[62px]" title={comp.name}>
+            {comp.name}
+          </span>
+          <div className="flex items-center gap-1">
+            <span className="font-extrabold text-blue-300 text-xs">{currentTotal}篇</span>
+            {todayDelta > 0 ? (
+              <span className="px-1 py-0.2 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-[9px] font-mono font-bold animate-pulse">
+                +{todayDelta}
+              </span>
+            ) : (
+              <span className="px-1 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700/60 text-[9px] font-mono">
+                +0
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Mini Sparkline SVG */}
+        <div className="w-full h-[36px] my-1">
+          <svg viewBox="0 0 110 36" className="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id={`sparkGrad-${comp.id}`} x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="0%"
+                  stopColor={todayDelta > 0 ? '#10B981' : '#38BDF8'}
+                  stopOpacity="0.45"
+                />
+                <stop
+                  offset="100%"
+                  stopColor={todayDelta > 0 ? '#10B981' : '#38BDF8'}
+                  stopOpacity="0.0"
+                />
+              </linearGradient>
+            </defs>
+            <path d={areaD} fill={`url(#sparkGrad-${comp.id})`} />
+            <path
+              d={pathD}
+              fill="none"
+              stroke={todayDelta > 0 ? '#34D399' : '#60A5FA'}
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Last Node Glowing Dot */}
+            <circle
+              cx={lastPt.x}
+              cy={lastPt.y}
+              r="4.5"
+              fill={todayDelta > 0 ? '#34D399' : '#38BDF8'}
+              fillOpacity="0.35"
+            />
+            <circle
+              cx={lastPt.x}
+              cy={lastPt.y}
+              r="2.5"
+              fill="#FFFFFF"
+              stroke={todayDelta > 0 ? '#059669' : '#2563EB'}
+              strokeWidth="1.5"
+            />
+          </svg>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-auto pt-1 border-t border-slate-800/80 flex items-center justify-between w-full text-[9px] text-slate-400">
+          <span className="font-mono text-slate-300">
+            {firstTotal} ↗ {currentTotal}
+          </span>
+          <span className="text-blue-400 group-hover:text-blue-300 flex items-center gap-0.5 font-medium">
+            ↩ 概览
+          </span>
+        </div>
+      </button>
+    );
+  }
+
+  // Normal / Default view (exactly matches the user's uploaded screenshot)
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex flex-col text-left p-3 rounded-xl transition border text-xs relative overflow-hidden group select-none ${
+        isSelected
+          ? 'bg-blue-600/30 border-blue-400 shadow-md ring-1 ring-blue-400'
+          : 'bg-slate-800/50 border-slate-700/60 hover:bg-slate-800 hover:border-slate-600'
+      }`}
+      title="点击切换为每日变化曲线"
+    >
+      <div className="flex items-center justify-between mb-1.5 w-full">
+        <span className="font-bold text-white text-sm truncate max-w-[64px]" title={comp.name}>
+          {comp.name}
+        </span>
+        <span className="font-extrabold text-blue-400 text-sm">{comp.count} 篇</span>
+      </div>
+      <div className="text-[10px] text-emerald-400 flex items-center gap-1 mb-2 font-medium">
+        <CheckCircle2 className="w-3 h-3" />
+        <span>{comp.coverage}</span>
+      </div>
+      <div className="mt-auto pt-1.5 border-t border-slate-700/50 flex items-center justify-between w-full">
+        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300">
+          {comp.badge}
+        </span>
+        <span className="text-[9px] text-blue-400/80 group-hover:text-blue-300 transition flex items-center gap-0.5 font-medium">
+          <TrendingUp className="w-2.5 h-2.5" /> 曲线
+        </span>
+      </div>
+    </button>
+  );
+}
+
 function DailyTrendChart({ selectedCompany }: { selectedCompany: string }) {
   const [hoverIndex, setHoverIndex] = useState<number>(DAILY_TREND_HISTORY.length - 1);
 
@@ -517,6 +703,21 @@ export default function HomePage() {
 
   // Trend Chart State (Daily Growth Curve)
   const [showTrendChart, setShowTrendChart] = useState<boolean>(true);
+  const [cardCurveModes, setCardCurveModes] = useState<Record<string, boolean>>({});
+
+  const allCardsCurve = BIG_TECH_STATS.every((c) => Boolean(cardCurveModes[c.id]));
+
+  const toggleAllCardCurves = () => {
+    if (allCardsCurve) {
+      setCardCurveModes({});
+    } else {
+      const all: Record<string, boolean> = {};
+      BIG_TECH_STATS.forEach((c) => {
+        all[c.id] = true;
+      });
+      setCardCurveModes(all);
+    }
+  };
 
   // Form states for submission
   const [newCompany, setNewCompany] = useState('Google');
@@ -882,6 +1083,20 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            {/* Toggle All Cards Mode */}
+            <button
+              type="button"
+              onClick={toggleAllCardCurves}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-sm transition ${
+                allCardsCurve
+                  ? 'bg-blue-600/30 border-blue-400 text-blue-200'
+                  : 'bg-slate-800/80 border-slate-700 hover:bg-slate-800 text-slate-300'
+              }`}
+              title="切换全部卡片为每日变化曲线"
+            >
+              <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
+              <span>{allCardsCurve ? '恢复卡片概览' : '📈 全部卡片转每日曲线'}</span>
+            </button>
             {/* Daily Trend Curve Toggle Button */}
             <button
               type="button"
@@ -892,8 +1107,8 @@ export default function HomePage() {
                   : 'bg-slate-800/80 border-slate-700 hover:bg-slate-800 text-slate-300'
               }`}
             >
-              <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
-              <span>{showTrendChart ? '收起变更曲线' : '📈 每日变更曲线'}</span>
+              <Calendar className="w-3.5 h-3.5 text-blue-400" />
+              <span>{showTrendChart ? '收起大盘明细' : '📊 展开大盘明细'}</span>
             </button>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -906,35 +1121,25 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Company Progress Cards */}
+        {/* Company Progress Cards (Click to transform into daily change curve) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-4">
           {BIG_TECH_STATS.map((comp) => {
             const isSelected = selectedCompany === comp.id;
+            const isCurve = Boolean(cardCurveModes[comp.id]);
             return (
-              <button
+              <BigTechCardWithCurve
                 key={comp.id}
-                type="button"
-                onClick={() => setSelectedCompany(isSelected ? '' : comp.id)}
-                className={`flex flex-col text-left p-3 rounded-xl transition border text-xs relative overflow-hidden group ${
-                  isSelected
-                    ? 'bg-blue-600/30 border-blue-400 shadow-md ring-1 ring-blue-400'
-                    : 'bg-slate-800/50 border-slate-700/60 hover:bg-slate-800 hover:border-slate-600'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-bold text-white text-sm">{comp.name}</span>
-                  <span className="font-extrabold text-blue-400 text-sm">{comp.count} 篇</span>
-                </div>
-                <div className="text-[10px] text-emerald-400 flex items-center gap-1 mb-2 font-medium">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>{comp.coverage}</span>
-                </div>
-                <div className="mt-auto pt-1.5 border-t border-slate-700/50 flex flex-wrap gap-1">
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300">
-                    {comp.badge}
-                  </span>
-                </div>
-              </button>
+                comp={comp}
+                isSelected={isSelected}
+                isCurveMode={isCurve}
+                onClick={() => {
+                  setCardCurveModes((prev) => ({
+                    ...prev,
+                    [comp.id]: !prev[comp.id],
+                  }));
+                  setSelectedCompany((prev) => (prev === comp.id && isCurve ? '' : comp.id));
+                }}
+              />
             );
           })}
         </div>
@@ -951,7 +1156,7 @@ export default function HomePage() {
             <span>已剔除论坛杂音、灌水与求大米，仅保留原子化题目规格、核心约束与变体推演</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-slate-500">点击卡片可快速筛选各厂题库</span>
+            <span className="text-blue-400/90 font-medium">✨ 点击卡片可直接切换为每日变化曲线 · 再次点击切回概览</span>
             {/* Discreet Admin Toggle */}
             <button
               type="button"
