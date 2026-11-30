@@ -3103,5 +3103,31 @@
     ],
     "interview_date": "2026-11-15",
     "source": "glassdoor"
+  },
+  {
+    "id": "q-microsoft-c930c5a7",
+    "company": "microsoft",
+    "role": "Software Engineer",
+    "level": null,
+    "category": "System Design",
+    "title": "A/B Testing User Assignment Consistency and Stability",
+    "requirements": [
+      "An A/B testing traffic splitting service initially uses a single replica. When scaled to three replicas, some users are simultaneously exposed to both Control and Treatment groups. Furthermore, offline re-computation results for user assignments do not match online assignments.",
+      "Subsequently, when the experiment traffic percentage is increased from 10% to 20%, a batch of users who were previously in the Treatment group are now assigned to the Control group.",
+      "Design a solution to ensure that the same user is consistently assigned to the same A/B group, regardless of which replica serves the request.",
+      "Design a solution to ensure user assignments remain stable (i.e., users do not switch groups) when the overall experiment traffic percentage changes."
+    ],
+    "leetcode_ref": null,
+    "tags": [
+      "a/b-testing",
+      "consistency",
+      "distributed-systems",
+      "hashing",
+      "backend",
+      "experimentation"
+    ],
+    "interview_date": null,
+    "content_hash": "c930c5a738c62b6ad67705aaa8e2531740d002da34ec935dd6ae7dd45444b76d",
+    "status": "approved"
   }
 ]
