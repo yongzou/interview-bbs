@@ -76,7 +76,12 @@ export async function searchExperiences(query: SearchQuestionsQuery): Promise<Se
   }
 
   if (company) {
-    filtered = filtered.filter((item) => item.company.toLowerCase() === company.toLowerCase());
+    const cLower = company.toLowerCase();
+    if (cLower === 'openai') {
+      filtered = filtered.filter((item) => item.company.toLowerCase() === 'openai' || item.company.toLowerCase() === 'anthropic');
+    } else {
+      filtered = filtered.filter((item) => item.company.toLowerCase() === cLower);
+    }
   }
 
   if (role) {

@@ -36,6 +36,7 @@ const COMPANIES = [
   { id: 'amazon', label: 'Amazon' },
   { id: 'nvidia', label: 'Nvidia' },
   { id: 'apple', label: 'Apple' },
+  { id: 'microsoft', label: 'Microsoft' },
   { id: 'openai', label: 'OpenAI' },
   { id: 'anthropic', label: 'Anthropic' },
 ];
@@ -89,11 +90,20 @@ const BIG_TECH_STATS = [
   {
     id: 'openai',
     name: 'OpenAI / Anthropic',
-    count: 7,
+    count: 9,
     coverage: '100% 覆盖',
     badge: 'L5 / Senior',
     color: 'from-emerald-600 to-teal-700',
     tags: ['BPE 分词器', '多租户 TPM 网关', '流式解析'],
+  },
+  {
+    id: 'microsoft',
+    name: 'Microsoft',
+    count: 1,
+    coverage: '100% 覆盖',
+    badge: 'SWE / Senior',
+    color: 'from-blue-600 to-cyan-600',
+    tags: ['A/B测试一致性', 'C++后端架构', '高可用分流'],
   },
 ];
 
@@ -481,7 +491,7 @@ export default function HomePage() {
                   各大厂面经收录与实时大盘
                 </h2>
                 <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  全库 128 道高频真题
+                  全库 {results?.total !== undefined ? results.total : 129} 道高频真题
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -505,7 +515,7 @@ export default function HomePage() {
         </div>
 
         {/* Company Progress Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-4">
           {BIG_TECH_STATS.map((comp) => {
             const isSelected = selectedCompany === comp.id;
             return (

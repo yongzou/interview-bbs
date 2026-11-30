@@ -736,7 +736,7 @@
   },
   {
     "id": "q-agentic-2f6e7771",
-    "company": "agentic",
+    "company": "anthropic",
     "role": "Agent Engineer",
     "level": null,
     "category": "Coding",
@@ -1675,7 +1675,7 @@
   },
   {
     "id": "q-ode with anthropic-b9f852f5",
-    "company": "ode with anthropic",
+    "company": "anthropic",
     "role": "Software Engineer",
     "level": null,
     "category": "Coding",
