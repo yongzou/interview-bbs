@@ -171,6 +171,15 @@ export default function HomePage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
+  // Check if current logged-in user is admin (only Gmail users / Yong can view radar & dashboard)
+  const isAdmin = Boolean(
+    currentUser &&
+    currentUser.email &&
+    (currentUser.email.toLowerCase().endsWith('@gmail.com') ||
+     currentUser.email.toLowerCase().includes('vinous') ||
+     currentUser.email.toLowerCase().includes('yong'))
+  );
+
   // Form states for submission
   const [newCompany, setNewCompany] = useState('Google');
   const [newRole, setNewRole] = useState('Software Engineer');
@@ -438,6 +447,11 @@ export default function HomePage() {
                   <span className="text-xs font-medium text-slate-700 max-w-[110px] truncate">
                     {getUserDisplayName(currentUser)}
                   </span>
+                  {isAdmin && (
+                    <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-100 text-blue-700 border border-blue-200">
+                      Admin
+                    </span>
+                  )}
                 </div>
                 <button
                   onClick={handleSignOut}
@@ -516,8 +530,9 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Big Tech Radar & Download Progress Dashboard */}
-      <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-slate-800 shadow-xl text-white">
+      {/* Big Tech Radar & Admin Dashboard - Exclusively shown to Gmail/Admin users */}
+      {isAdmin && (
+        <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-slate-800 shadow-xl text-white">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
@@ -667,6 +682,7 @@ export default function HomePage() {
           </div>
         )}
       </div>
+      )}
 
       {/* Search Bar */}
       <form onSubmit={handleSearchSubmit} className="mb-6">
