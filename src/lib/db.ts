@@ -69,7 +69,7 @@ export async function searchExperiences(query: SearchQuestionsQuery): Promise<Se
   }
 
   // Local fallback filtering
-  let filtered = localQuestions.filter((item) => item.status === 'approved');
+  let filtered = localQuestions.filter((item) => !item.status || item.status === 'approved');
 
   if (submitter_id) {
     filtered = filtered.filter((item) => item.submitter_id === submitter_id.trim());
