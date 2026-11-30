@@ -26,12 +26,10 @@ def get_gemini_api_key():
     if os.environ.get("GEMINI_API_KEY"):
         return os.environ["GEMINI_API_KEY"].strip()
     
-    # Check common local config paths
+    # Check only this project's local config paths
     search_paths = [
         ROOT_DIR / ".env.local",
         ROOT_DIR / ".env",
-        Path.home() / "Workplace" / "rememfit" / ".env.local",
-        Path.home() / "Workplace" / "freelingo" / "web-client" / ".env",
     ]
     for p in search_paths:
         if p.exists():

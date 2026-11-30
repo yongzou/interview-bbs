@@ -3159,5 +3159,205 @@
     "interview_date": null,
     "content_hash": "c930c5a738c62b6ad67705aaa8e2531740d002da34ec935dd6ae7dd45444b76d",
     "status": "approved"
+  },
+  {
+    "id": "0a061908-2a94-46ef-9c7b-c7c43dab3ba6",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Coding",
+    "title": "Warehouse Delivery Routing with Multi-Source BFS",
+    "requirements": [
+      "Given an M x N city grid with warehouses (\"W\"), delivery drop-off points (\"D\"), and impassable obstacles (\"#\"), return the minimum total distance to reach all delivery points from their nearest warehouse.",
+      "If any delivery point is unreachable from all warehouses, return -1.",
+      "Algorithm: Multi-source BFS starting concurrently from all warehouse coordinates in O(M * N) time.",
+      "Follow-up: What if each warehouse has a maximum capacity constraint K of deliveries it can fulfill? Model as Min-Cost Max-Flow or Dijkstra with capacity states."
+    ],
+    "tags": [
+      "bfs",
+      "multi-source-bfs",
+      "matrix",
+      "shortest-path",
+      "graph",
+      "amazon-logistics"
+    ],
+    "leetcode_ref": "LeetCode 286. Walls and Gates (Logistics Variant)",
+    "status": "approved",
+    "interview_date": "2026-11-28",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "d75713c9-9e34-4d1b-976b-20eb68a48c11",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "System Design",
+    "title": "Low-Level Object Oriented Design: Amazon Locker System",
+    "requirements": [
+      "Design an extensible in-memory Amazon Locker assignment system accommodating Small, Medium, and Large packages.",
+      "Assign the smallest available locker compartment that fits the package; support spillover (Small package taking Medium locker if Small is exhausted).",
+      "Generate an encrypted 6-digit pickup code, support reservation expirations (48 hours), and locker release.",
+      "Architecture: Apply Strategy Pattern (SmallestFitStrategy vs ConsolidationStrategy) so business rules are decoupled from LockerManager; O(1) compartment allocation using dedicated queues per size and hash map indexing."
+    ],
+    "tags": [
+      "low-level-design",
+      "ood",
+      "strategy-pattern",
+      "state-machine",
+      "amazon-locker"
+    ],
+    "leetcode_ref": "Low-Level Design (LLD): Amazon Locker Management",
+    "status": "approved",
+    "interview_date": "2026-11-28",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "825876bc-394a-43d9-807e-bc420eabbc35",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "System Design",
+    "title": "Scalable Multi-Tenant Notification Service (AWS SNS/SES Architecture)",
+    "requirements": [
+      "Design a multi-tenant event notification platform delivering 50,000 notifications/second across Email, SMS, and Push notification channels.",
+      "Guarantee strict at-least-once delivery with end-to-end deduplication using idempotency keys stored in DynamoDB.",
+      "Implement per-tenant token-bucket rate limiting and priority tiering (Critical vs Promotional).",
+      "Failure handling: Dead Letter Queues (DLQ) with exponential backoff and circuit breaking against external telecom/email gateway downtime."
+    ],
+    "tags": [
+      "system-design",
+      "aws-sns",
+      "kafka",
+      "dynamodb",
+      "rate-limiting",
+      "distributed-systems"
+    ],
+    "leetcode_ref": "High-Level System Design: Event Notification & PubSub Service",
+    "status": "approved",
+    "interview_date": "2026-11-28",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "a15a5912-4888-4ede-abae-c6d696e293ef",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Coding",
+    "title": "Top-K Trending Products Over a Sliding Window Stream",
+    "requirements": [
+      "Implement a streaming analytics class with two methods: recordPurchase(productId, timestamp) and getTopK(k, windowSeconds) returning the top K most purchased products in the last windowSeconds.",
+      "Standard approach: Sliding-window circular bucket buffer with HashMap (productId -> count) and Min-Heap of size K in O(U log K) query time.",
+      "Follow-up: How do you optimize getTopK if read queries are 100x more frequent than write events? Maintain a balanced BST / TreeSet updated incrementally on each write so getTopK executes in O(K) time."
+    ],
+    "tags": [
+      "sliding-window",
+      "min-heap",
+      "streaming",
+      "hash-map",
+      "treeset",
+      "top-k"
+    ],
+    "leetcode_ref": "LeetCode 347 / 692. Top K Frequent Elements (Streaming Variant)",
+    "status": "approved",
+    "interview_date": "2026-11-28",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "4456c7c8-32a2-4c93-bf76-d39efd5b2c09",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE I",
+    "category": "Coding",
+    "title": "Minimum Merge Conflicts of Two Version Branches",
+    "requirements": [
+      "Given two version commit strings primary and secondary where characters represent commit priority (smaller character = higher priority), merge them into a single string while strictly preserving the relative order within each branch.",
+      "A conflict occurs whenever a lower-priority commit is ordered before a higher-priority commit. Find the minimum total conflict count across all valid merges.",
+      "DP State: dp[i][j] represents min conflicts using the first i characters of primary and first j characters of secondary, with incremental inversion count calculation in O(N * M * 26) time."
+    ],
+    "tags": [
+      "dynamic-programming",
+      "string",
+      "inversions",
+      "greedy",
+      "amazon-oa"
+    ],
+    "leetcode_ref": "LeetCode 88 / Inversion Count DP Variant",
+    "status": "approved",
+    "interview_date": "2026-11-28",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "4e74b5b6-52aa-46ac-bf13-2ce0e1fe1c62",
+    "company": "amazon",
+    "role": "Software Engineer",
+    "level": "SDE II",
+    "category": "Coding",
+    "title": "Jump Game with Minimum Steps Path Reconstruction",
+    "requirements": [
+      "Given an array pads where pads[i] indicates the maximum jump forward from index i, determine whether the last index is reachable from index 0.",
+      "Follow-up 1: If reachable, return the minimum number of jumps required to reach the last index.",
+      "Follow-up 2: Reconstruct and return the exact intermediate index sequence of the optimal path. Algorithm: Maintain previous index pointers during BFS / Greedy boundary expansion in O(N) time and O(N) space."
+    ],
+    "tags": [
+      "greedy",
+      "bfs",
+      "path-reconstruction",
+      "jump-game",
+      "dynamic-programming"
+    ],
+    "leetcode_ref": "LeetCode 45 / 55. Jump Game II (With Path Reconstruction)",
+    "status": "approved",
+    "interview_date": "2026-11-28",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "332f76b9-9f85-4acf-bf27-65af528873aa",
+    "company": "microsoft",
+    "role": "Software Engineer",
+    "level": "Mid Level",
+    "category": "Coding",
+    "title": "Alphabetical Subsequence Generation with Parenthesis Validity",
+    "requirements": [
+      "Generate all unique subsequences of a given alphanumeric and bracket string, sorted in alphabetical ascending order.",
+      "Filter out all subsequences that violate balanced parenthesis matching.",
+      "Optimization: Prune branching early in DFS recursion when balance counter drops below 0 to avoid exploring invalid exponential subtrees."
+    ],
+    "tags": [
+      "dfs",
+      "backtracking",
+      "parenthesis",
+      "pruning",
+      "subsequences",
+      "microsoft-onsite"
+    ],
+    "leetcode_ref": "LeetCode 301 / 784. Remove Invalid Parentheses & Subsequences",
+    "status": "approved",
+    "interview_date": "2026-11-26",
+    "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "7cbd5b90-2ee7-4f8a-8fb8-60d1a48a4012",
+    "company": "spacex",
+    "role": "Software Engineer",
+    "level": "Systems / StarLink",
+    "category": "System Design",
+    "title": "StarLink Satellite Dynamic Frequency Beam Scheduling",
+    "requirements": [
+      "Model a real-time satellite-to-ground terminal beam scheduler: each low-earth orbit satellite can serve a maximum of 32 concurrent user terminals.",
+      "Each satellite has 4 distinct transmission frequency bands. If the angular separation between two active ground terminals connected to the same satellite is less than 10 degrees, they must be assigned different frequency bands to prevent radio interference.",
+      "Develop a greedy graph-coloring and min-frequency-reuse algorithm that assigns frequency bands while balancing load across available transponders in real-time."
+    ],
+    "tags": [
+      "graph-coloring",
+      "greedy",
+      "system-modeling",
+      "spacex",
+      "starlink",
+      "scheduling"
+    ],
+    "leetcode_ref": "Graph Coloring / Interval Scheduling (Satellite Telecom Variant)",
+    "status": "approved",
+    "interview_date": "2026-11-29",
+    "submitter_id": "forum_crawler_batch"
   }
 ]
