@@ -70,10 +70,12 @@ git add src/data/ dist/ && git commit -m "feat(data): update interview questions
 
 ## 4. 铁律与禁忌 (Hard Rules)
 
-1. **绝对禁止拷贝整个 Chrome Profile**：
-   - 绝不能把包含 Google/Gmail 主凭据的 `Cookies` 和 `Preferences` 暴露给任何 `--remote-debugging-port`。必须保持 `copy_profile()` 中的 SQLite 物理过滤（只留 1point3acres/Cloudflare，其余一律清除），否则会导致用户的 Google/Gmail 全局强制登出。
-2. **严防固定时间机器人行为（防封核心）**：
-   - 绝不允许配置死板的每小时或固定分钟定时任务。
-   - 当前采用受控调度器 `com.yong.interview-bbs-crawler.plist`：仅在每日早 9:00~10:00 与晚 20:00~21:00 两个时间窗内，加入 1~45 分钟的随机抖动，微量抓取 3 篇（40 秒内结束），并自动串联 `pipeline.py` 与 macOS 通知。遇到人机验证或异常立即安全熔断退出。
+1. **绝对严禁触碰任何本地 Chrome 配置与文件（最高安全红线）**：
+   - 彻底废除任何依赖本地 Chrome Profile / Cookies / Keychain 的爬虫机制。
+   - 所有相关脚本与 LaunchAgent 已于 2026-11-29 彻底物理删除。
+   - 严禁任何脚本或进程去读取 `~/Library/Application Support/Google/Chrome/` 下的任何文件，绝不允许再对用户的 Google 账号产生任何干扰！
+   - 数据扩充仅通过纯公开数据源（LeetCode、Glassdoor、公开归档）清洗入库。
+2. **绝对禁止运行任何后台自动爬虫守护进程**：
+   - 不得安装任何 LaunchAgent 或定时任务。
 3. **前端 UI 绝对禁止暴露内部技术术语**：
    - 网页端是纯净的用户界面，禁止出现诸如 “Supabase”、“Postgres”、“环境变量未配置” 等技术弹窗或术语。
