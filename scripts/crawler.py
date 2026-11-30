@@ -48,6 +48,7 @@ Output: one dated JSON file per run under
   ~/Documents/Muse/interview-experiences/<YYYY-MM-DD_HHMMSS>.json
 """
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -76,6 +77,7 @@ SEEN_FILE = CRAWL_DIR / "seen.json"
 STATE_FILE = CRAWL_DIR / "state.json"
 FAILED_FILE = CRAWL_DIR / "failed.json"
 PENDING_FILE = CRAWL_DIR / "pending.json"
+ERRORS_FILE = CRAWL_DIR / "errors.json"
 CDP_PORT = 9226
 
 CHROME_UA = (
@@ -104,6 +106,34 @@ def log(msg):
     print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
+def record_error(error_type, message, url=None, resolution=None):
+    """Persist structured error records for Dashboard real-time monitoring and diagnosis."""
+    try:
+        data = {"total_errors": 0, "errors": []}
+        if ERRORS_FILE.exists():
+            try:
+                data = json.loads(ERRORS_FILE.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        item = {
+            "id": hashlib.md5(f"{datetime.now().isoformat()}_{error_type}_{url or ''}".encode()).hexdigest()[:8],
+            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "type": error_type,
+            "message": message,
+            "url": url,
+            "resolution": resolution or "系统将自动在下一次调度时重试",
+        }
+        data["total_errors"] = data.get("total_errors", 0) + 1
+        data["last_error"] = item
+        errors_list = data.setdefault("errors", [])
+        errors_list.insert(0, item)
+        data["errors"] = errors_list[:50]
+        ERRORS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        log(f"  [Error Tracked] [{error_type}] {message}")
+    except Exception as e:
+        log(f"Failed to record structured error: {e}")
+
+
 def human_delay(min_sec=8.0, max_sec=15.0, desc=""):
     """Randomized delay with jitter to mimic realistic human reading/browsing."""
     sec = round(random.uniform(min_sec, max_sec), 2)
@@ -126,6 +156,9 @@ def copy_profile():
         
     dst_cookies = PROFILE_RUN / "Default" / "Cookies"
     shutil.copy2(src_cookies, dst_cookies)
+    src_wal = PROFILE_SRC / "Default" / "Cookies-wal"
+    if src_wal.exists():
+        shutil.copy2(src_wal, PROFILE_RUN / "Default" / "Cookies-wal")
     
     # Purge all non-target cookies (Google, Gmail, YouTube, etc.) from the sandbox DB
     con = sqlite3.connect(str(dst_cookies))
@@ -143,6 +176,7 @@ def copy_profile():
     log(f"profile sanitized: {acres} 1point3acres cookies preserved. Purged {before - after} non-target cookies (including all Google/Gmail sessions).")
     if acres == 0:
         log("ERROR: copied profile has no usable 1point3acres session")
+        record_error("COOKIE_EXPIRED", "1point3acres 会话已失效，未检测到有效登录 Cookie", resolution="请在主机 Chrome 中打开一亩三分地论坛并确认登录")
         return False
     return True
 
@@ -162,6 +196,10 @@ def launch_chrome_via_open():
         f"--user-agent={CHROME_UA}",
         "--no-first-run",
         "--disable-dev-shm-usage",
+        "--disable-sync",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
         "about:blank",
     ])
     for i in range(30):
@@ -176,6 +214,7 @@ def launch_chrome_via_open():
         except Exception:
             pass
     log("ERROR: chrome CDP port never came up")
+    record_error("CDP_TIMEOUT", "Chrome CDP 端口 9226 启动超时", resolution="检查是否有残留 Chrome 进程并清理")
     return False
 
 
@@ -286,6 +325,7 @@ def scrape_thread(page, url):
 
     if "Just a moment" in page.title():
         log(f"  CF challenge on thread page, aborting: {url}")
+        record_error("CF_CHALLENGE", f"帖子详情页触发 Cloudflare 验证拦截: {url}", url=url, resolution="触发反爬拦截，系统自动延迟下次抓取")
         return None
     title = ""
     try:
@@ -456,6 +496,7 @@ def main():
             log(f"homepage title: {page.title()!r}  logged_in={logged_in}")
             if "Just a moment" in page.title():
                 log("ERROR: still on Cloudflare challenge after 30s")
+                record_error("CF_CHALLENGE", "首页访问被 Cloudflare Challenge 拦截超时", resolution="等待一段时间或在主机浏览器中访问通过验证")
                 return
             if not logged_in:
                 # Guest mode hides bodies: fetching would be wasted traffic
@@ -463,6 +504,7 @@ def main():
                 # advance, so the next run retries the same window.
                 log("ERROR: not logged in, aborting (refresh login in Chrome "
                     "first; nothing was fetched, watermark unchanged)")
+                record_error("LOGIN_REQUIRED", "1point3acres 账号未登录，已自动安全休眠以防封号", resolution="请在主机 Chrome 中打开 1point3acres 并登录账号")
                 return
 
             # --- scan forum list pages until the cutoff date ---
@@ -651,8 +693,10 @@ def main():
                         failed.pop(url, None)
                         pending[:] = [p for p in pending if p["url"] != url]
                         run_records[url]["status"] = "failed"
+                        record_error("THREAD_PERMANENT_FAIL", f"帖子连续 2 次抓取失败，已自动跳过: {url}", url=url, resolution="该帖子可能已被作者删除或仅限 VIP 查看")
                     else:
                         run_records[url]["status"] = "failed-retry"
+                        record_error("THREAD_RETRY", f"帖子抓取暂未成功，已加入重试: {url}", url=url, resolution="系统将在下次调度时自动重试")
                 human_delay(1.5, 3.0, "切换至下一篇面经")
     finally:
         if browser is not None:

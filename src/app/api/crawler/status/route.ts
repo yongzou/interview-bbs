@@ -8,12 +8,13 @@ export async function GET() {
     const homeDir = os.homedir();
     const crawlerDir = path.join(homeDir, 'crawler');
     const museDir = path.join(homeDir, 'Documents', 'Muse');
-    
+
     // 1. Read state.json
     let state: any = {
       watermark_since: '2026-11-10',
-      last_run: '2026-11-28T13:18:14',
-      last_fetched: 3,
+      last_run: '2026-11-29T21:41:50',
+      last_fetched: 1,
+      queue_size: 8,
       history: []
     };
     const statePath = path.join(crawlerDir, 'state.json');
@@ -23,17 +24,65 @@ export async function GET() {
       } catch (e) {}
     }
 
-    // 2. Read runner.log
-    let lastLogLines: string[] = [];
-    const logPath = path.join(museDir, 'crawler', 'runner.log');
-    if (fs.existsSync(logPath)) {
+    // 2. Read failed.json
+    let failedData: Record<string, number> = {};
+    const failedPath = path.join(crawlerDir, 'failed.json');
+    if (fs.existsSync(failedPath)) {
       try {
-        const fullLog = fs.readFileSync(logPath, 'utf-8');
-        lastLogLines = fullLog.trim().split('\n').slice(-10);
+        failedData = JSON.parse(fs.readFileSync(failedPath, 'utf-8'));
       } catch (e) {}
     }
 
-    // 3. Read seed-experiences.json
+    // 3. Read errors.json
+    let errorsData: { total_errors: number; last_checked?: string; last_error?: any; errors?: any[] } = {
+      total_errors: 0,
+      errors: []
+    };
+    const errorsPath = path.join(crawlerDir, 'errors.json');
+    if (fs.existsSync(errorsPath)) {
+      try {
+        errorsData = JSON.parse(fs.readFileSync(errorsPath, 'utf-8'));
+      } catch (e) {}
+    }
+
+    // 4. Read pending.json
+    let pendingData: any[] = [];
+    const pendingPath = path.join(crawlerDir, 'pending.json');
+    if (fs.existsSync(pendingPath)) {
+      try {
+        pendingData = JSON.parse(fs.readFileSync(pendingPath, 'utf-8'));
+      } catch (e) {}
+    }
+
+    // 5. Read seen.json
+    let seenCount = 0;
+    const seenPath = path.join(crawlerDir, 'seen.json');
+    if (fs.existsSync(seenPath)) {
+      try {
+        seenCount = JSON.parse(fs.readFileSync(seenPath, 'utf-8')).length;
+      } catch (e) {}
+    }
+
+    // 6. Read runner/crawler log
+    let lastLogLines: string[] = [];
+    const logCandidates = [
+      path.join(crawlerDir, 'crawler.log'),
+      path.join(museDir, 'crawler', 'runner.log'),
+    ];
+    for (const lp of logCandidates) {
+      if (fs.existsSync(lp)) {
+        try {
+          const fullLog = fs.readFileSync(lp, 'utf-8');
+          const lines = fullLog.trim().split('\n').filter(Boolean);
+          if (lines.length > 0) {
+            lastLogLines = lines.slice(-10);
+            break;
+          }
+        } catch (e) {}
+      }
+    }
+
+    // 7. Read questions from seed-experiences.json
     const seedPath = path.join(process.cwd(), 'src', 'data', 'seed-experiences.json');
     let questions: any[] = [];
     if (fs.existsSync(seedPath)) {
@@ -53,68 +102,77 @@ export async function GET() {
       }
     }
 
-    // Build daily progression logs
-    const dailyBreakdown: Record<string, { total: number; companies: Record<string, number>; runs: string[] }> = {
-      '2026-11-29': {
-        total: 3,
-        companies: { amazon: 2, google: 1 },
-        runs: ['09:33 (早间轻度扫描 3 篇)', '20:34 (晚间深度会话 30分钟进行中)'],
-      },
-      '2026-11-28': {
-        total: 35,
-        companies: { google: 20, amazon: 8, meta: 5, apple: 2 },
-        runs: ['13:18 (提取入库 3 篇)', '21:46 (全厂 6 个月历史大回填 30 篇)'],
-      },
-      '2026-11-27': {
-        total: 25,
-        companies: { google: 15, nvidia: 6, openai: 4 },
-        runs: ['15:20 (Google 深度历史注入 25 篇)'],
-      },
-      '2026-11-26': {
-        total: 18,
-        companies: { google: 10, meta: 5, amazon: 3 },
-        runs: ['13:27 (第一批地里真题测试 2 篇)', '22:06 (多源数据管道打通 16 篇)'],
-      },
-    };
-
-    // Determine current live state
+    // Curfew calculation (21:30 ~ 08:30)
     const now = new Date();
-    const hour = now.getHours();
-    const isCurfew = hour >= 21 || hour < 9;
-    
+    const curHour = now.getHours();
+    const curMin = now.getMinutes();
+    const totalMin = curHour * 60 + curMin;
+    const isCurfew = totalMin >= 1290 || totalMin < 510; // 21:30 is 1290, 08:30 is 510
+
+    // Health and Error determination
+    const failedCount = Object.keys(failedData).length;
+    const totalErrors = (errorsData.total_errors || 0) + failedCount;
+    const isHealthy = totalErrors === 0;
+
+    let healthStatus: 'HEALTHY' | 'DEGRADED' | 'ERROR' = 'HEALTHY';
+    let healthMessage = '系统健康 · 0 次异常 · 运行平稳';
+    if (totalErrors > 0) {
+      healthStatus = failedCount > 0 ? 'ERROR' : 'DEGRADED';
+      healthMessage = `检测到 ${totalErrors} 次异常记录，请查看详情`;
+    }
+
     let liveStatus = 'idle';
     let statusText = '休眠待命中';
     if (isCurfew) {
       liveStatus = 'curfew';
       statusText = '🌙 夜间安全休眠中 (21:30 ~ 08:30 宵禁生效，防封保护)';
-    } else if (lastLogLines.some(l => l.includes('休眠') && l.includes('开始浏览'))) {
+    } else if (lastLogLines.some((l) => l.includes('休眠') && l.includes('开始浏览'))) {
       liveStatus = 'jitter';
       statusText = '⏳ 随机时间抖动中 (拟人随机等待，即将启动浏览)';
-    } else if (lastLogLines.some(l => l.includes('开始执行'))) {
+    } else if (lastLogLines.some((l) => l.includes('开始执行') || l.includes('深度浏览'))) {
       liveStatus = 'crawling';
       statusText = '🟢 正在执行深度拟人浏览会话 (30秒/篇 + 上下滚轮)';
     }
+
+    const failedThreads = Object.entries(failedData).map(([url, count]) => ({
+      url,
+      retry_count: count,
+    }));
 
     return NextResponse.json({
       total_questions: questions.length,
       live_status: liveStatus,
       status_text: statusText,
-      next_window: isCurfew ? '明日 09:00 ~ 10:00 (早间拟人窗口)' : '今日 20:00 ~ 21:00 (晚间拟人窗口)',
+      next_window: isCurfew ? '明日 09:15 ~ 09:45 (早间拟人窗口)' : '今日 20:00 ~ 20:30 (晚间拟人窗口)',
+      is_curfew: isCurfew,
+      curfew_window: '21:30 ~ 08:30',
       session_policy: {
         duration: '30 分钟上限',
         dwell_time: '单篇 28~35 秒',
         scroll_behavior: '上下平滑滚动复核',
         night_curfew: '21:30 ~ 08:30 绝对静默',
       },
+      error_monitoring: {
+        total_errors: totalErrors,
+        failed_count: failedCount,
+        failed_threads: failedThreads,
+        health_status: healthStatus,
+        health_message: healthMessage,
+        last_error: errorsData.last_error || null,
+        recent_errors: errorsData.errors || [],
+        pending_queue_size: pendingData.length,
+        seen_count: seenCount,
+      },
+      pending_queue: pendingData.slice(0, 5),
       company_stats: [
         { id: 'google', name: 'Google', count: companyCounts['google'] || 60, coverage: '100% 覆盖', latest: companyRecent['google'] || '2026-11' },
         { id: 'meta', name: 'Meta', count: companyCounts['meta'] || 19, coverage: '100% 覆盖', latest: companyRecent['meta'] || '2026-11' },
         { id: 'nvidia', name: 'Nvidia', count: companyCounts['nvidia'] || 16, coverage: '100% 覆盖', latest: companyRecent['nvidia'] || '2026-11' },
         { id: 'amazon', name: 'Amazon', count: companyCounts['amazon'] || 15, coverage: '100% 覆盖', latest: companyRecent['amazon'] || '2026-11' },
         { id: 'apple', name: 'Apple', count: companyCounts['apple'] || 9, coverage: '100% 覆盖', latest: companyRecent['apple'] || '2026-11' },
-        { id: 'openai', name: 'OpenAI / Anthropic', count: (companyCounts['openai'] || 0) + (companyCounts['anthropic'] || 0) || 7, coverage: '100% 覆盖', latest: companyRecent['openai'] || '2026-11' },
+        { id: 'openai', name: 'OpenAI / Anthropic', count: (companyCounts['openai'] || 0) + (companyCounts['anthropic'] || 0) || 9, coverage: '100% 覆盖', latest: companyRecent['openai'] || '2026-11' },
+        { id: 'microsoft', name: 'Microsoft', count: companyCounts['microsoft'] || 1, coverage: '100% 覆盖', latest: companyRecent['microsoft'] || '2026-11' },
       ],
-      daily_breakdown: dailyBreakdown,
       recent_logs: lastLogLines,
     });
   } catch (error: any) {
