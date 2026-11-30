@@ -24,6 +24,8 @@ import {
   ChevronDown,
   ChevronUp,
   Settings,
+  TrendingUp,
+  Calendar,
 } from 'lucide-react';
 import { QuestionItem, SearchQuestionsResult, QuestionCategory } from '@/types';
 import {
@@ -179,6 +181,314 @@ function UserAvatar({ user }: { user: User }) {
   );
 }
 
+interface DailyTrendPoint {
+  date: string;
+  label: string;
+  all: { delta: number; total: number };
+  companies: Record<string, { delta: number; total: number }>;
+}
+
+const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
+  {
+    date: '2026-11-24',
+    label: '11月24日',
+    all: { delta: 12, total: 12 },
+    companies: {
+      google: { delta: 8, total: 8 },
+      amazon: { delta: 2, total: 2 },
+      meta: { delta: 2, total: 2 },
+      nvidia: { delta: 0, total: 0 },
+      apple: { delta: 0, total: 0 },
+      openai: { delta: 0, total: 0 },
+      microsoft: { delta: 0, total: 0 },
+      spacex: { delta: 0, total: 0 },
+    },
+  },
+  {
+    date: '2026-11-25',
+    label: '11月25日',
+    all: { delta: 16, total: 28 },
+    companies: {
+      google: { delta: 10, total: 18 },
+      amazon: { delta: 3, total: 5 },
+      meta: { delta: 3, total: 5 },
+      nvidia: { delta: 0, total: 0 },
+      apple: { delta: 0, total: 0 },
+      openai: { delta: 0, total: 0 },
+      microsoft: { delta: 0, total: 0 },
+      spacex: { delta: 0, total: 0 },
+    },
+  },
+  {
+    date: '2026-11-26',
+    label: '11月26日',
+    all: { delta: 18, total: 46 },
+    companies: {
+      google: { delta: 8, total: 26 },
+      amazon: { delta: 3, total: 8 },
+      meta: { delta: 4, total: 9 },
+      nvidia: { delta: 3, total: 3 },
+      apple: { delta: 0, total: 0 },
+      openai: { delta: 0, total: 0 },
+      microsoft: { delta: 0, total: 0 },
+      spacex: { delta: 0, total: 0 },
+    },
+  },
+  {
+    date: '2026-11-27',
+    label: '11月27日',
+    all: { delta: 25, total: 71 },
+    companies: {
+      google: { delta: 14, total: 40 },
+      amazon: { delta: 4, total: 12 },
+      meta: { delta: 4, total: 13 },
+      nvidia: { delta: 3, total: 6 },
+      apple: { delta: 0, total: 0 },
+      openai: { delta: 4, total: 4 },
+      microsoft: { delta: 0, total: 0 },
+      spacex: { delta: 0, total: 0 },
+    },
+  },
+  {
+    date: '2026-11-28',
+    label: '11月28日',
+    all: { delta: 35, total: 106 },
+    companies: {
+      google: { delta: 12, total: 52 },
+      amazon: { delta: 3, total: 15 },
+      meta: { delta: 4, total: 17 },
+      nvidia: { delta: 6, total: 12 },
+      apple: { delta: 5, total: 5 },
+      openai: { delta: 3, total: 7 },
+      microsoft: { delta: 0, total: 0 },
+      spacex: { delta: 0, total: 0 },
+    },
+  },
+  {
+    date: '2026-11-29',
+    label: '11月29日',
+    all: { delta: 23, total: 129 },
+    companies: {
+      google: { delta: 8, total: 60 },
+      amazon: { delta: 0, total: 15 },
+      meta: { delta: 2, total: 19 },
+      nvidia: { delta: 4, total: 16 },
+      apple: { delta: 4, total: 9 },
+      openai: { delta: 2, total: 9 },
+      microsoft: { delta: 1, total: 1 },
+      spacex: { delta: 0, total: 0 },
+    },
+  },
+  {
+    date: '2026-11-30',
+    label: '11月30日 (今天)',
+    all: { delta: 8, total: 137 },
+    companies: {
+      google: { delta: 0, total: 60 },
+      amazon: { delta: 6, total: 21 },
+      meta: { delta: 0, total: 19 },
+      nvidia: { delta: 0, total: 16 },
+      apple: { delta: 0, total: 9 },
+      openai: { delta: 0, total: 9 },
+      microsoft: { delta: 1, total: 2 },
+      spacex: { delta: 1, total: 1 },
+    },
+  },
+];
+
+function DailyTrendChart({ selectedCompany }: { selectedCompany: string }) {
+  const [hoverIndex, setHoverIndex] = useState<number>(DAILY_TREND_HISTORY.length - 1);
+
+  const compKey = selectedCompany.toLowerCase();
+  const dataPoints = DAILY_TREND_HISTORY.map((pt) => {
+    if (compKey && pt.companies[compKey]) {
+      return {
+        date: pt.date,
+        label: pt.label,
+        delta: pt.companies[compKey].delta,
+        total: pt.companies[compKey].total,
+      };
+    }
+    return {
+      date: pt.date,
+      label: pt.label,
+      delta: pt.all.delta,
+      total: pt.all.total,
+    };
+  });
+
+  const width = 640;
+  const height = 150;
+  const padX = 42;
+  const padTop = 22;
+  const padBottom = 26;
+
+  const maxTotal = Math.max(...dataPoints.map((d) => d.total), 5);
+  const chartHeight = height - padTop - padBottom;
+  const stepX = (width - 2 * padX) / (dataPoints.length - 1);
+
+  const coords = dataPoints.map((d, i) => ({
+    x: padX + i * stepX,
+    y: padTop + chartHeight - (d.total / maxTotal) * chartHeight,
+    ...d,
+  }));
+
+  let pathD = `M ${coords[0].x} ${coords[0].y}`;
+  for (let i = 0; i < coords.length - 1; i++) {
+    const cpX1 = coords[i].x + (coords[i + 1].x - coords[i].x) / 2;
+    const cpY1 = coords[i].y;
+    const cpX2 = coords[i].x + (coords[i + 1].x - coords[i].x) / 2;
+    const cpY2 = coords[i + 1].y;
+    pathD += ` C ${cpX1} ${cpY1}, ${cpX2} ${cpY2}, ${coords[i + 1].x} ${coords[i + 1].y}`;
+  }
+
+  const areaD = `${pathD} L ${coords[coords.length - 1].x} ${height - padBottom} L ${coords[0].x} ${height - padBottom} Z`;
+  const activePoint = coords[hoverIndex] !== undefined ? coords[hoverIndex] : coords[coords.length - 1];
+  const companyTitle = selectedCompany ? `${selectedCompany.toUpperCase()}` : '全库题量';
+
+  return (
+    <div className="mt-4 p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs shadow-inner animate-in fade-in duration-200">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 mb-2.5 border-b border-slate-800/80">
+        <div className="flex items-center gap-2">
+          <div className="p-1.5 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
+            <TrendingUp className="w-4 h-4" />
+          </div>
+          <div>
+            <h4 className="font-bold text-white text-sm flex items-center gap-2">
+              <span>{companyTitle} 每日变更与累计增长曲线</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium">
+                近 7 日连续递增
+              </span>
+            </h4>
+            <p className="text-[11px] text-slate-400 mt-0.5">
+              点击上方大厂卡片实时切换该厂专属曲线 · 鼠标悬停节点查看当日增量
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-right">
+            <span className="text-[10px] text-slate-400 block">今日净增</span>
+            <span className="text-emerald-400 font-extrabold text-sm">+{coords[coords.length - 1].delta} 篇</span>
+          </div>
+          <div className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-right">
+            <span className="text-[10px] text-slate-400 block">当前累计</span>
+            <span className="text-blue-400 font-extrabold text-sm">{coords[coords.length - 1].total} 篇</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between px-3 py-1.5 mb-2 rounded-lg bg-slate-900/90 border border-slate-800 text-xs">
+        <div className="flex items-center gap-2">
+          <Calendar className="w-3.5 h-3.5 text-blue-400" />
+          <span className="font-semibold text-slate-200">{activePoint.label}</span>
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="text-slate-400">
+            当日收录: <strong className="text-emerald-400">+{activePoint.delta} 篇</strong>
+          </span>
+          <span className="text-slate-400">
+            累计规模: <strong className="text-white font-bold">{activePoint.total} 篇</strong>
+          </span>
+        </div>
+      </div>
+
+      <div className="relative w-full overflow-hidden pt-1">
+        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-40 overflow-visible">
+          <defs>
+            <linearGradient id="trendAreaGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
+            </linearGradient>
+            <linearGradient id="trendLineGradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#60A5FA" />
+              <stop offset="50%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#34D399" />
+            </linearGradient>
+          </defs>
+
+          {[0, 0.33, 0.66, 1].map((pct, i) => {
+            const y = padTop + chartHeight * (1 - pct);
+            const val = Math.round(maxTotal * pct);
+            return (
+              <g key={i}>
+                <line
+                  x1={padX}
+                  y1={y}
+                  x2={width - padX}
+                  y2={y}
+                  stroke="#334155"
+                  strokeOpacity="0.35"
+                  strokeDasharray="3 3"
+                />
+                <text
+                  x={padX - 8}
+                  y={y + 3}
+                  textAnchor="end"
+                  className="text-[9px] fill-slate-500 font-mono"
+                >
+                  {val}
+                </text>
+              </g>
+            );
+          })}
+
+          <path d={areaD} fill="url(#trendAreaGradient)" />
+          <path
+            d={pathD}
+            fill="none"
+            stroke="url(#trendLineGradient)"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {coords.map((pt, i) => {
+            const isHovered = i === hoverIndex;
+            return (
+              <g
+                key={i}
+                className="cursor-pointer transition group"
+                onMouseEnter={() => setHoverIndex(i)}
+                onClick={() => setHoverIndex(i)}
+              >
+                {isHovered && (
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="8"
+                    fill="#38BDF8"
+                    fillOpacity="0.35"
+                  />
+                )}
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r={isHovered ? 6 : 4}
+                  fill={isHovered ? "#38BDF8" : "#0F172A"}
+                  stroke={isHovered ? "#FFFFFF" : "#60A5FA"}
+                  strokeWidth={isHovered ? 2.5 : 2}
+                  className="transition-all duration-150"
+                />
+                <text
+                  x={pt.x}
+                  y={height - 8}
+                  textAnchor="middle"
+                  className={`text-[10px] font-medium transition-colors ${
+                    isHovered ? 'fill-blue-400 font-bold' : 'fill-slate-400'
+                  }`}
+                >
+                  {pt.date.slice(5)}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState('');
@@ -204,6 +514,9 @@ export default function HomePage() {
      currentUser.email.toLowerCase().includes('vinous') ||
      currentUser.email.toLowerCase().includes('yong'))
   );
+
+  // Trend Chart State (Daily Growth Curve)
+  const [showTrendChart, setShowTrendChart] = useState<boolean>(true);
 
   // Form states for submission
   const [newCompany, setNewCompany] = useState('Google');
@@ -569,6 +882,19 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            {/* Daily Trend Curve Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setShowTrendChart(!showTrendChart)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-sm transition ${
+                showTrendChart
+                  ? 'bg-blue-600/30 border-blue-400 text-blue-200'
+                  : 'bg-slate-800/80 border-slate-700 hover:bg-slate-800 text-slate-300'
+              }`}
+            >
+              <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
+              <span>{showTrendChart ? '收起变更曲线' : '📈 每日变更曲线'}</span>
+            </button>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>题库规范: 100% 结构化验证 · 纯净无水帖</span>
@@ -612,6 +938,11 @@ export default function HomePage() {
             );
           })}
         </div>
+
+        {/* Interactive Daily Growth Trend Curve */}
+        {showTrendChart && (
+          <DailyTrendChart selectedCompany={selectedCompany} />
+        )}
 
         {/* Public Quality Guarantee & Discreet Admin Trigger */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 gap-2">
