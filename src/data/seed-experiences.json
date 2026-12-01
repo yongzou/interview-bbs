@@ -3362,7 +3362,7 @@
   },
   {
     "id": "69eda3de-471e-4fa0-9f33-5ab5f35c3ba4",
-    "company": "OpenAI",
+    "company": "openai",
     "role": "Distributed Systems / Research Engineer",
     "level": "L5 / Senior",
     "category": "Coding",
@@ -3381,11 +3381,11 @@
     ],
     "interview_date": "2026-10-25",
     "content_hash": "3fe3e1392ccd40a3",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "df23c283-9722-4b57-ad85-ad0f333c652c",
-    "company": "OpenAI",
+    "company": "openai",
     "role": "Backend Software Engineer",
     "level": "L4 / L5",
     "category": "Coding",
@@ -3404,11 +3404,11 @@
     ],
     "interview_date": "2026-10-22",
     "content_hash": "d44654fe2f25d7d0",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "e37bf005-1f61-417e-a9c6-8d138391623f",
-    "company": "OpenAI",
+    "company": "openai",
     "role": "Full Stack / Backend Engineer",
     "level": "L4",
     "category": "Coding",
@@ -3427,11 +3427,11 @@
     ],
     "interview_date": "2026-10-19",
     "content_hash": "3f245efabc480b56",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "c08f2c74-ba7e-4262-891e-e567899d1dd2",
-    "company": "OpenAI",
+    "company": "openai",
     "role": "Infrastructure / System Engineer",
     "level": "Senior",
     "category": "System Design",
@@ -3451,11 +3451,11 @@
     ],
     "interview_date": "2026-10-19",
     "content_hash": "b5614399aee11fca",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "2ceb208a-50bf-4137-b98b-0130e6e9f790",
-    "company": "OpenAI",
+    "company": "openai",
     "role": "Foundation Model Infra Engineer",
     "level": "Senior",
     "category": "System Design",
@@ -3475,11 +3475,11 @@
     ],
     "interview_date": "2026-10-21",
     "content_hash": "66cbdd3c2b692de9",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "7030e91a-8fa6-496c-9b22-5a24c02eaee8",
-    "company": "Anthropic",
+    "company": "anthropic",
     "role": "Full Stack / Systems Engineer",
     "level": "L4 / L5",
     "category": "Coding",
@@ -3498,11 +3498,11 @@
     ],
     "interview_date": "2026-10-27",
     "content_hash": "d0b1d095a9db3638",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "251fb0ad-9904-4dd7-a39f-b31649420398",
-    "company": "Anthropic",
+    "company": "anthropic",
     "role": "Research / Algorithms Engineer",
     "level": "L5 / Senior",
     "category": "Coding",
@@ -3521,11 +3521,11 @@
     ],
     "interview_date": "2026-11-10",
     "content_hash": "b1aa2811c573032b",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "f88e1871-bdcb-437a-9aba-550255a1e3c3",
-    "company": "Anthropic",
+    "company": "anthropic",
     "role": "Systems / Multimodal Engineer",
     "level": "Senior SWE",
     "category": "Coding",
@@ -3544,11 +3544,11 @@
     ],
     "interview_date": "2026-10-13",
     "content_hash": "75bc9c6e6a4ac172",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "d5f3d737-fa74-4c5f-b9bf-bb9bd3bcbc06",
-    "company": "Anthropic",
+    "company": "anthropic",
     "role": "Backend / Core Infra Engineer",
     "level": "Senior",
     "category": "Coding",
@@ -3567,11 +3567,11 @@
     ],
     "interview_date": "2026-10-13",
     "content_hash": "18444b7d906bf4f9",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "d01e0f4f-5b3f-407d-950c-d8bf7eff6533",
-    "company": "Anthropic",
+    "company": "anthropic",
     "role": "Inference Infrastructure Engineer",
     "level": "Senior / Staff",
     "category": "System Design",
@@ -3591,11 +3591,11 @@
     ],
     "interview_date": "2026-10-15",
     "content_hash": "9ab8a179e6b514f9",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "66cdcd8d-01eb-4d10-9b90-5586f086a54c",
-    "company": "SpaceX",
+    "company": "spacex",
     "role": "AI / Systems Software Engineer",
     "level": "L4 / L5",
     "category": "Coding",
@@ -3614,11 +3614,11 @@
     ],
     "interview_date": "2026-10-22",
     "content_hash": "a6ccdd498446f315",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "c46959b9-0aeb-43eb-a25f-4ec1a164fd32",
-    "company": "SpaceX",
+    "company": "spacex",
     "role": "ML Systems Engineer",
     "level": "Senior",
     "category": "Coding",
@@ -3637,11 +3637,11 @@
     ],
     "interview_date": "2026-10-15",
     "content_hash": "2f2c7b33e243409e",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "b71bbcaf-1c99-48b8-8e8f-570e2aa95fbb",
-    "company": "Google",
+    "company": "google",
     "role": "Software Engineer (L5 / SDE III)",
     "level": "L5",
     "category": "Coding",
@@ -3660,11 +3660,11 @@
     ],
     "interview_date": "2026-10-29",
     "content_hash": "98b526ff1ecf3e1c",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "7862723e-c3e4-4a16-a8c7-741b13f511fd",
-    "company": "Google",
+    "company": "google",
     "role": "Software Engineer (L4)",
     "level": "L4",
     "category": "Coding",
@@ -3683,11 +3683,11 @@
     ],
     "interview_date": "2026-10-22",
     "content_hash": "cd383976a59cfaa0",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "449b1949-ee88-4003-a0ea-6421f58d47f6",
-    "company": "Google",
+    "company": "google",
     "role": "Software Engineer (L4)",
     "level": "L4",
     "category": "Coding",
@@ -3706,11 +3706,11 @@
     ],
     "interview_date": "2026-10-09",
     "content_hash": "c3871dac0f1063b8",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "504e6ec8-8849-44e0-bc2b-5e4f57f01be0",
-    "company": "Google",
+    "company": "google",
     "role": "Software Engineer (L4 / L5)",
     "level": "L4 / L5",
     "category": "Coding",
@@ -3729,11 +3729,11 @@
     ],
     "interview_date": "2026-10-08",
     "content_hash": "8e9722bc946b71eb",
-    "status": "verified"
+    "status": "approved"
   },
   {
     "id": "d554ff1c-a446-43ba-a392-0ba206c2285c",
-    "company": "Google",
+    "company": "google",
     "role": "Software Engineer (L4 / L5)",
     "level": "L4 / L5",
     "category": "System Design",
@@ -3753,6 +3753,123 @@
     ],
     "interview_date": "2026-10-07",
     "content_hash": "d43bce9a2893d6bd",
-    "status": "verified"
+    "status": "approved"
+  },
+  {
+    "id": "c0d7e2cf-a79c-4f1a-b280-3bf77bf98501",
+    "company": "netflix",
+    "role": "Software Engineer (Ads)",
+    "level": "L5",
+    "category": "Coding",
+    "title": "TTL Time-Expiring Key-Value Cache with Background Eviction & Cleanup",
+    "requirements": [
+      "Design a time-based in-memory cache supporting put(key, value, ttl_ms) and get(key) where each entry expires independently after its TTL.",
+      "Combine lazy expiration checks on read with active background cleanup (min-heap or hierarchical timing wheel) to bound memory overhead.",
+      "Follow-up: Ensure thread safety under high read/write concurrency and handle key overwrite TTL resets without stale heap entries."
+    ],
+    "leetcode_ref": "LeetCode 2622. Cache With Time Limit",
+    "tags": [
+      "#cache",
+      "#ttl",
+      "#heap",
+      "#concurrency",
+      "#netflix-top"
+    ],
+    "interview_date": "2026-11-23",
+    "content_hash": "7199815a5ac90d74",
+    "status": "approved"
+  },
+  {
+    "id": "3a1911f0-af30-4da0-b0a2-34536cf26b24",
+    "company": "netflix",
+    "role": "Software Engineer",
+    "level": "L5 / Senior",
+    "category": "Coding",
+    "title": "Weighted Capacity Cache with Maximum-Weight Eviction Policy",
+    "requirements": [
+      "Design a key-value cache constrained by a maximum total weight budget W; each entry has an associated positive weight.",
+      "When inserting or updating an entry causes total weight to exceed W, repeatedly evict the entry with the largest weight until within budget.",
+      "Follow-up: Support O(log N) put/evict and O(1) get using a hash map paired with a max-heap or balanced BST; discuss tie-breaking by LRU."
+    ],
+    "leetcode_ref": "LeetCode 460. LFU Cache (Weighted Eviction Variant)",
+    "tags": [
+      "#cache",
+      "#max-heap",
+      "#ordered-map",
+      "#netflix-top"
+    ],
+    "interview_date": "2026-11-28",
+    "content_hash": "9e6f0662a659ed25",
+    "status": "approved"
+  },
+  {
+    "id": "5f7f7f3b-9daa-4e3c-952a-8be941f321ed",
+    "company": "snowflake",
+    "role": "Software Engineer Intern",
+    "level": "Intern",
+    "category": "Coding",
+    "title": "In-Memory Hierarchical File System with Path Traversal & Content Append",
+    "requirements": [
+      "Implement an in-memory file system supporting ls(path), mkdir(path), addContentToFile(filePath, content), and readContentFromFile(filePath).",
+      "Use a Trie-based directory tree where each node stores child mappings sorted lexicographically for ls queries.",
+      "Follow-up: Support symbolic links, file deletion (rm -rf), and concurrent readers/writers with fine-grained path-level locking."
+    ],
+    "leetcode_ref": "LeetCode 588. Design In-Memory File System",
+    "tags": [
+      "#trie",
+      "#file-system",
+      "#ood",
+      "#snowflake-top"
+    ],
+    "interview_date": "2026-11-23",
+    "content_hash": "2fc90b8693898edf",
+    "status": "approved"
+  },
+  {
+    "id": "4e7f1e7b-006d-4f73-9a8c-33917f27b44a",
+    "company": "snowflake",
+    "role": "Backend Software Engineer",
+    "level": "IC1",
+    "category": "Coding",
+    "title": "Constant-Time Min Stack Supporting O(1) Push, Pop, and Minimum Query",
+    "requirements": [
+      "Design a stack data structure supporting push(val), pop(), top(), and getMin() all in strict O(1) worst-case time complexity.",
+      "Optimize auxiliary space by maintaining a compressed monotonic minimum stack or storing encoded deltas relative to the current minimum.",
+      "Follow-up: Extend to support O(1) amortized popMin() or thread-safe lock-free stack operations."
+    ],
+    "leetcode_ref": "LeetCode 155. Min Stack",
+    "tags": [
+      "#stack",
+      "#data-structure",
+      "#o1-query",
+      "#snowflake-top"
+    ],
+    "interview_date": "2026-11-30",
+    "content_hash": "616507a5ce6a8b0d",
+    "status": "approved"
+  },
+  {
+    "id": "421fbd02-bfdd-4ab3-ac49-625767ea195d",
+    "company": "pinterest",
+    "role": "Machine Learning Engineer",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Pin-to-Board Bipartite Graph Connectivity & Relation Score Thresholding",
+    "requirements": [
+      "Model Pinterest Pins and Boards as a graph where edges represent co-occurrence or pairwise relation scores between Pins across Boards.",
+      "Given two target Pins and a minimum relation score threshold, determine if they are connected and compute the minimum hops or strongest path.",
+      "Follow-up: Precompute connected components via Union-Find / Disjoint Set Union to answer high-QPS offline connectivity queries."
+    ],
+    "leetcode_ref": "LeetCode 1631. Path With Minimum Effort (Graph Connectivity Variant)",
+    "tags": [
+      "#graph",
+      "#bfs",
+      "#union-find",
+      "#bipartite",
+      "#pinterest-top"
+    ],
+    "interview_date": "2026-11-21",
+    "content_hash": "1d93fcd051a74d4b",
+    "status": "approved"
   }
 ]

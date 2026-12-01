@@ -95,6 +95,13 @@ COMPANY_KEYWORDS = {
     "microsoft": ["microsoft", "微软", "msai"],
     "spacex": ["spacex", "space x", "星舰", "星链"],
     "amazon": ["amazon", "亚麻", "亚马逊", "亚麻家", "aws"],
+    "airbnb": ["airbnb", "爱彼迎", "爱比迎", "abnb"],
+    "uber": ["uber", "优步", "乌伯"],
+    "pinterest": ["pinterest", "品趣", "pin家", "拼趣"],
+    "snowflake": ["snowflake", "snowflakes", "雪花"],
+    "databricks": ["databricks", "砖厂", "数据砖", "数据🧱", "🧱厂", "dbx"],
+    "netflix": ["netflix", "网飞", "奈飞", "nflx"],
+    "waymo": ["waymo", "微莫"],
     "agentic": ["agent", "agentic", "multi-agent", "multiagent", "智能体", "mcp", "tool use", "tool-use", "tool calling", "function calling", "function call", "langchain", "langgraph", "autogen", "crewai", "agent infra", "agentic ai", "agentic coding", "agent framework"],
 }
 
@@ -440,7 +447,9 @@ def main():
 
     if args.company == "all":
         companies = ["google", "openai", "anthropic", "nvidia", "meta",
-                     "apple", "amazon", "microsoft", "spacex", "agentic"]
+                     "apple", "amazon", "microsoft", "spacex",
+                     "airbnb", "uber", "pinterest", "snowflake", "databricks", "netflix",
+                     "waymo", "agentic"]
     else:
         companies = [c.strip().lower() for c in args.company.split(",") if c.strip()]
 

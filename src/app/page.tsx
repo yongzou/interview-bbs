@@ -48,6 +48,13 @@ const COMPANIES = [
   { id: 'openai', label: 'OpenAI' },
   { id: 'anthropic', label: 'Anthropic' },
   { id: 'spacex', label: 'SpaceX' },
+  { id: 'airbnb', label: 'Airbnb' },
+  { id: 'uber', label: 'Uber' },
+  { id: 'pinterest', label: 'Pinterest' },
+  { id: 'snowflake', label: 'Snowflake' },
+  { id: 'databricks', label: 'Databricks' },
+  { id: 'netflix', label: 'Netflix' },
+  { id: 'waymo', label: 'Waymo' },
 ];
 
 const BIG_TECH_STATS = [
@@ -122,6 +129,69 @@ const BIG_TECH_STATS = [
     badge: 'StarLink / AI Systems',
     color: 'from-zinc-600 to-stone-800',
     tags: ['星链波束分配', '推测编辑验证', 'FSDP 分片调度'],
+  },
+  {
+    id: 'airbnb',
+    name: 'Airbnb',
+    count: 0,
+    coverage: '已接入监控',
+    badge: 'L4 / L5 / Staff',
+    color: 'from-rose-500 to-pink-600',
+    tags: ['日历区间合并', '分页排序', '房源搜索架构'],
+  },
+  {
+    id: 'uber',
+    name: 'Uber',
+    count: 0,
+    coverage: '已接入监控',
+    badge: 'L4 / L5A / L5B',
+    color: 'from-slate-700 to-zinc-900',
+    tags: ['图最短路径', '派单地理索引', '高并发计价'],
+  },
+  {
+    id: 'pinterest',
+    name: 'Pinterest',
+    count: 1,
+    coverage: '100% 覆盖',
+    badge: 'L4 / L5 / Senior',
+    color: 'from-red-600 to-rose-700',
+    tags: ['Board/Pin 图连通', '推荐流去重', '视觉搜索架构'],
+  },
+  {
+    id: 'snowflake',
+    name: 'Snowflake',
+    count: 2,
+    coverage: '100% 覆盖',
+    badge: 'IC1 / IC4 / Intern',
+    color: 'from-cyan-500 to-sky-600',
+    tags: ['内存文件系统', 'O(1) MinStack', '分布式查询引擎'],
+  },
+  {
+    id: 'databricks',
+    name: 'Databricks',
+    count: 0,
+    coverage: '队列待消化 (5篇)',
+    badge: 'L4 / L5 / Staff',
+    color: 'from-orange-500 to-red-600',
+    tags: ['并发键值存储', 'CIDR 规则匹配', 'Delta Lake 引擎'],
+  },
+  {
+    id: 'netflix',
+    name: 'Netflix',
+    count: 2,
+    coverage: '100% 覆盖',
+    badge: 'L5 / L6 / Ads',
+    color: 'from-red-700 to-rose-900',
+    tags: ['TTL 过期缓存', 'Weighted Cache', '流媒体 CDN'],
+  },
+  {
+    id: 'waymo',
+    name: 'Waymo',
+    count: 0,
+    coverage: '已接入监控',
+    badge: 'L4 / L5 / Robotics',
+    color: 'from-emerald-500 to-cyan-600',
+    tags: ['路径规划与控制', '点云几何算法', '自动驾驶仿真'],
   },
 ];
 
@@ -202,6 +272,13 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       openai: { delta: 0, total: 0 },
       microsoft: { delta: 0, total: 0 },
       spacex: { delta: 0, total: 0 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 0, total: 0 },
+      snowflake: { delta: 0, total: 0 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 0, total: 0 },
+      waymo: { delta: 0, total: 0 },
     },
   },
   {
@@ -217,6 +294,13 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       openai: { delta: 0, total: 0 },
       microsoft: { delta: 0, total: 0 },
       spacex: { delta: 0, total: 0 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 0, total: 0 },
+      snowflake: { delta: 0, total: 0 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 0, total: 0 },
+      waymo: { delta: 0, total: 0 },
     },
   },
   {
@@ -232,6 +316,13 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       openai: { delta: 0, total: 0 },
       microsoft: { delta: 0, total: 0 },
       spacex: { delta: 0, total: 0 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 0, total: 0 },
+      snowflake: { delta: 0, total: 0 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 0, total: 0 },
+      waymo: { delta: 0, total: 0 },
     },
   },
   {
@@ -247,6 +338,13 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       openai: { delta: 4, total: 4 },
       microsoft: { delta: 0, total: 0 },
       spacex: { delta: 0, total: 0 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 0, total: 0 },
+      snowflake: { delta: 0, total: 0 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 0, total: 0 },
+      waymo: { delta: 0, total: 0 },
     },
   },
   {
@@ -262,6 +360,13 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       openai: { delta: 3, total: 7 },
       microsoft: { delta: 0, total: 0 },
       spacex: { delta: 0, total: 0 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 0, total: 0 },
+      snowflake: { delta: 0, total: 0 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 0, total: 0 },
+      waymo: { delta: 0, total: 0 },
     },
   },
   {
@@ -277,12 +382,19 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       openai: { delta: 2, total: 9 },
       microsoft: { delta: 1, total: 1 },
       spacex: { delta: 0, total: 0 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 0, total: 0 },
+      snowflake: { delta: 0, total: 0 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 0, total: 0 },
+      waymo: { delta: 0, total: 0 },
     },
   },
   {
     date: '2026-11-30',
     label: '11月30日 (今天)',
-    all: { delta: 25, total: 154 },
+    all: { delta: 30, total: 159 },
     companies: {
       google: { delta: 5, total: 65 },
       amazon: { delta: 6, total: 21 },
@@ -291,7 +403,14 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
       apple: { delta: 0, total: 9 },
       openai: { delta: 10, total: 19 },
       microsoft: { delta: 1, total: 2 },
-      spacex: { delta: 2, total: 3 },
+      spacex: { delta: 3, total: 3 },
+      airbnb: { delta: 0, total: 0 },
+      uber: { delta: 0, total: 0 },
+      pinterest: { delta: 1, total: 1 },
+      snowflake: { delta: 2, total: 2 },
+      databricks: { delta: 0, total: 0 },
+      netflix: { delta: 2, total: 2 },
+      waymo: { delta: 0, total: 0 },
     },
   },
 ];
@@ -1073,7 +1192,7 @@ export default function HomePage() {
                   各大顶级科技公司高频技术题大盘
                 </h2>
                 <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  全库 {results?.total !== undefined ? results.total : 137} 道技术真题 · 持续更新
+                  全库 {results?.total !== undefined ? results.total : 159} 道技术真题 · 持续更新
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -1122,7 +1241,7 @@ export default function HomePage() {
         </div>
 
         {/* Company Progress Cards (Click to transform into daily change curve) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-4">
           {BIG_TECH_STATS.map((comp) => {
             const isSelected = selectedCompany === comp.id;
             const isCurve = Boolean(cardCurveModes[comp.id]);
