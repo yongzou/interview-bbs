@@ -3638,5 +3638,121 @@
     "interview_date": "2026-10-15",
     "content_hash": "2f2c7b33e243409e",
     "status": "verified"
+  },
+  {
+    "id": "b71bbcaf-1c99-48b8-8e8f-570e2aa95fbb",
+    "company": "Google",
+    "role": "Software Engineer (L5 / SDE III)",
+    "level": "L5",
+    "category": "Coding",
+    "title": "Perfect Wake Peak Number Verification & Adjacent Peak Constraint",
+    "requirements": [
+      "Define a Perfect Wake Number: an integer with no digit 0, no duplicate digits, and where every internal digit is greater than or equal to both adjacent neighbors.",
+      "Implement is_perfect_wake_number(n: int) -> bool in O(log10 N) time.",
+      "Follow-up: Given an upper limit M, count all perfect wake numbers in [1, M] using digit dynamic programming with bitmask state for used digits."
+    ],
+    "leetcode_ref": "LeetCode 902. Numbers At Most N Given Digit Set",
+    "tags": [
+      "#digit-dp",
+      "#bitmask",
+      "#number-theory",
+      "#google-top"
+    ],
+    "interview_date": "2026-10-29",
+    "content_hash": "98b526ff1ecf3e1c",
+    "status": "verified"
+  },
+  {
+    "id": "7862723e-c3e4-4a16-a8c7-741b13f511fd",
+    "company": "Google",
+    "role": "Software Engineer (L4)",
+    "level": "L4",
+    "category": "Coding",
+    "title": "Matrix Neighborhood House Grid Sorting with Monotonic Rows",
+    "requirements": [
+      "Given a 2D integer matrix houses of size M x N, redistribute elements such that each row retains original length, with elements sorted strictly ascending with no duplicates.",
+      "If valid redistribution is impossible due to element frequency pigeonhole constraints, return the original matrix unmodified.",
+      "Follow-up: Minimize total Manhattan/Euclidean displacement distance between original positions and target positions."
+    ],
+    "leetcode_ref": "LeetCode 1329. Sort the Matrix Diagonally",
+    "tags": [
+      "#matrix",
+      "#sorting",
+      "#greedy",
+      "#google-top"
+    ],
+    "interview_date": "2026-10-22",
+    "content_hash": "cd383976a59cfaa0",
+    "status": "verified"
+  },
+  {
+    "id": "449b1949-ee88-4003-a0ea-6421f58d47f6",
+    "company": "Google",
+    "role": "Software Engineer (L4)",
+    "level": "L4",
+    "category": "Coding",
+    "title": "Mahjong Winning Hand Validation & Ready Tile Detection",
+    "requirements": [
+      "Given a 14-tile hand representation, determine if it forms a valid winning Mahjong hand of 4 melds (triplets AAA or sequences ABC) and exactly 1 pair (DD).",
+      "Solve using backtracking / DFS with memoization over tile frequency state vectors in O(1) time under bounded tile domains.",
+      "Follow-up: Given a 13-tile hand, return all possible candidate tiles that would complete a winning hand (听牌判断)."
+    ],
+    "leetcode_ref": "LeetCode 842. Split Array into Fibonacci Sequence",
+    "tags": [
+      "#backtracking",
+      "#dfs",
+      "#game-theory",
+      "#google-top"
+    ],
+    "interview_date": "2026-10-09",
+    "content_hash": "c3871dac0f1063b8",
+    "status": "verified"
+  },
+  {
+    "id": "504e6ec8-8849-44e0-bc2b-5e4f57f01be0",
+    "company": "Google",
+    "role": "Software Engineer (L4 / L5)",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Earliest Arrival Train Itinerary Scheduling with Transfer Layovers",
+    "requirements": [
+      "Given scheduled train journeys trains = [(src, dst, dep_time, arr_time)], find the itinerary from source to destination yielding the earliest arrival time.",
+      "Enforce transfer constraint: transfer at intermediate station Y is valid if and only if dep2 >= arr1 (with optional minimum layover buffer delta).",
+      "Algorithm: Time-dependent shortest path using Dijkstra / Priority Queue with node states keyed by (station, earliest_arrival)."
+    ],
+    "leetcode_ref": "LeetCode 787. Cheapest Flights Within K Stops",
+    "tags": [
+      "#dijkstra",
+      "#graph",
+      "#shortest-path",
+      "#google-top"
+    ],
+    "interview_date": "2026-10-08",
+    "content_hash": "8e9722bc946b71eb",
+    "status": "verified"
+  },
+  {
+    "id": "d554ff1c-a446-43ba-a392-0ba206c2285c",
+    "company": "Google",
+    "role": "Software Engineer (L4 / L5)",
+    "level": "L4 / L5",
+    "category": "System Design",
+    "title": "Google Solution Design: Large-Scale Distributed Asset Synchronization",
+    "requirements": [
+      "Design a client-edge-cloud delta synchronization engine for multimedia assets across low-bandwidth and intermittent connections.",
+      "Support chunked resumable upload with content-addressable storage (SHA-256 deduplication) and CRDT-based metadata conflict resolution.",
+      "Follow-up: Disaster recovery using Google Cloud Spanner global replication and bandwidth-adaptive Anycast routing via GFE."
+    ],
+    "leetcode_ref": "System Design: Google Drive / Dropbox Sync Engine",
+    "tags": [
+      "#system-design",
+      "#solutions-design",
+      "#sync-engine",
+      "#crdt",
+      "#google-top"
+    ],
+    "interview_date": "2026-10-07",
+    "content_hash": "d43bce9a2893d6bd",
+    "status": "verified"
   }
 ]

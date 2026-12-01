@@ -54,9 +54,9 @@ const BIG_TECH_STATS = [
   {
     id: 'google',
     name: 'Google',
-    count: 60,
+    count: 65,
     coverage: '100% 覆盖',
-    badge: 'L3 / L4 / L5',
+    badge: 'L3 / L4 / L5 / L6',
     color: 'from-blue-500 to-indigo-600',
     tags: ['Coding 算法', '分布式系统', 'Googleyness'],
   },
@@ -282,9 +282,9 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
   {
     date: '2026-11-30',
     label: '11月30日 (今天)',
-    all: { delta: 20, total: 149 },
+    all: { delta: 25, total: 154 },
     companies: {
-      google: { delta: 0, total: 60 },
+      google: { delta: 5, total: 65 },
       amazon: { delta: 6, total: 21 },
       meta: { delta: 0, total: 19 },
       nvidia: { delta: 0, total: 16 },
