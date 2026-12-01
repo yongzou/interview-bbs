@@ -3359,5 +3359,284 @@
     "status": "approved",
     "interview_date": "2026-11-29",
     "submitter_id": "forum_crawler_batch"
+  },
+  {
+    "id": "69eda3de-471e-4fa0-9f33-5ab5f35c3ba4",
+    "company": "OpenAI",
+    "role": "Distributed Systems / Research Engineer",
+    "level": "L5 / Senior",
+    "category": "Coding",
+    "title": "Distributed Model Checkpoint In-Memory Versioned Key-Value Store",
+    "requirements": [
+      "Implement set(key, value, timestamp) and get(key, timestamp) returning the version set at the closest timestamp <= given timestamp.",
+      "Support efficient binary search over monotonically increasing per-key versions with O(log N) point-in-time retrieval.",
+      "Follow-up: Handle out-of-order write arrivals and design compaction/snapshot rollback when scaling to 10,000 GPU training nodes."
+    ],
+    "leetcode_ref": "LeetCode 981. Time Based Key-Value Store",
+    "tags": [
+      "#binary-search",
+      "#versioned-kv",
+      "#distributed-checkpoint",
+      "#openai-top"
+    ],
+    "interview_date": "2026-10-25",
+    "content_hash": "3fe3e1392ccd40a3",
+    "status": "verified"
+  },
+  {
+    "id": "df23c283-9722-4b57-ad85-ad0f333c652c",
+    "company": "OpenAI",
+    "role": "Backend Software Engineer",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Streaming Active User Chat Sessions with Memory-Bounded State",
+    "requirements": [
+      "Given an unbounded event stream of (userId, chatId, timestamp), track the real-time count of active chat sessions per user.",
+      "Enforce a sliding-window inactivity TTL (T = 30 minutes); inactive chats must be pruned in O(1) amortized time without full memory sweeps.",
+      "Follow-up: Query top-K most active users in real-time under strict heap and memory constraints."
+    ],
+    "leetcode_ref": "LeetCode 362. Design Hit Counter",
+    "tags": [
+      "#sliding-window",
+      "#stream-processing",
+      "#ttl-cache",
+      "#openai-top"
+    ],
+    "interview_date": "2026-10-22",
+    "content_hash": "d44654fe2f25d7d0",
+    "status": "verified"
+  },
+  {
+    "id": "e37bf005-1f61-417e-a9c6-8d138391623f",
+    "company": "OpenAI",
+    "role": "Full Stack / Backend Engineer",
+    "level": "L4",
+    "category": "Coding",
+    "title": "Historical Social Graph Snapshot & Point-in-Time Reachability",
+    "requirements": [
+      "Design an in-memory social graph service supporting add_friend(u1, u2, timestamp) and remove_friend(u1, u2, timestamp).",
+      "Implement get_friends_at(userId, timestamp) and is_connected_at(u1, u2, timestamp) returning accurate point-in-time state.",
+      "Follow-up: Perform BFS bidirectional shortest path search between two users at an arbitrary historical timestamp T."
+    ],
+    "leetcode_ref": "LeetCode 261. Graph Valid Tree",
+    "tags": [
+      "#graph-snapshot",
+      "#point-in-time",
+      "#bfs",
+      "#openai-top"
+    ],
+    "interview_date": "2026-10-19",
+    "content_hash": "3f245efabc480b56",
+    "status": "verified"
+  },
+  {
+    "id": "c08f2c74-ba7e-4262-891e-e567899d1dd2",
+    "company": "OpenAI",
+    "role": "Infrastructure / System Engineer",
+    "level": "Senior",
+    "category": "System Design",
+    "title": "Competitive Live Gaming State Sync & Authoritative Penalty Freeze",
+    "requirements": [
+      "Design a server-authoritative competitive multiplayer server with low-latency client state synchronization and spectator fan-out.",
+      "Implement a deterministic 1-second server penalty freeze mechanism on input violation without dropping client clock sync or rubber-banding.",
+      "Follow-up: Design WebRTC/UDP delta compression and cross-region game state replication with lag compensation."
+    ],
+    "leetcode_ref": "System Design: Authoritative Multiplayer Game State Sync",
+    "tags": [
+      "#system-design",
+      "#game-server",
+      "#state-sync",
+      "#webrtc",
+      "#openai-top"
+    ],
+    "interview_date": "2026-10-19",
+    "content_hash": "b5614399aee11fca",
+    "status": "verified"
+  },
+  {
+    "id": "2ceb208a-50bf-4137-b98b-0130e6e9f790",
+    "company": "OpenAI",
+    "role": "Foundation Model Infra Engineer",
+    "level": "Senior",
+    "category": "System Design",
+    "title": "Large Language Model Streaming Inference Gateway (ChatGPT Architecture)",
+    "requirements": [
+      "Design a real-time streaming conversational assistant gateway supporting 100M+ DAU using Server-Sent Events (SSE).",
+      "Design multi-tier KV-cache cluster, prefix caching for system prompts, and multi-tenant token-bucket rate limiting (TPM/RPM).",
+      "Follow-up: Dynamic speculative decoding model routing and cross-AZ stateful session failover with sub-100ms first-token latency."
+    ],
+    "leetcode_ref": "System Design: LLM Serving Cluster & vLLM KV-Cache",
+    "tags": [
+      "#system-design",
+      "#llm-serving",
+      "#kv-cache",
+      "#sse",
+      "#openai-top"
+    ],
+    "interview_date": "2026-10-21",
+    "content_hash": "66cbdd3c2b692de9",
+    "status": "verified"
+  },
+  {
+    "id": "7030e91a-8fa6-496c-9b22-5a24c02eaee8",
+    "company": "Anthropic",
+    "role": "Full Stack / Systems Engineer",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Concurrent Multi-Threaded Web Crawler with Hostname Confinement",
+    "requirements": [
+      "Implement a web crawler starting from startUrl using HtmlParser interface that visits only URLs with the identical hostname.",
+      "Transition from a single-threaded queue to a thread-safe multi-threaded worker pool using mutex locks and condition variables.",
+      "Follow-up: Handle circular link graph cycles, domain-level rate limiting (max 5 QPS per host), and graceful shutdown upon completion without deadlocks."
+    ],
+    "leetcode_ref": "LeetCode 1242. Web Crawler Multithreaded",
+    "tags": [
+      "#multithreading",
+      "#concurrency",
+      "#web-crawler",
+      "#anthropic-top"
+    ],
+    "interview_date": "2026-10-27",
+    "content_hash": "d0b1d095a9db3638",
+    "status": "verified"
+  },
+  {
+    "id": "251fb0ad-9904-4dd7-a39f-b31649420398",
+    "company": "Anthropic",
+    "role": "Research / Algorithms Engineer",
+    "level": "L5 / Senior",
+    "category": "Coding",
+    "title": "Von Neumann Unbiasing & Bernoulli Factory Fair Coin Simulation",
+    "requirements": [
+      "Given a biased coin with unknown Heads probability p in (0, 1), write simulate_fair_coin() returning 0 or 1 with exact 50% probability.",
+      "Mathematically prove that the expected number of coin tosses is 1 / (2p(1 - p)).",
+      "Follow-up: Generalize to arbitrary rational target probability q using a coin with bias p (Bernoulli Factory) with minimal expected flips."
+    ],
+    "leetcode_ref": "LeetCode 470. Implement Rand10() Using Rand7()",
+    "tags": [
+      "#probability",
+      "#bernoulli-factory",
+      "#math",
+      "#anthropic-top"
+    ],
+    "interview_date": "2026-11-10",
+    "content_hash": "b1aa2811c573032b",
+    "status": "verified"
+  },
+  {
+    "id": "f88e1871-bdcb-437a-9aba-550255a1e3c3",
+    "company": "Anthropic",
+    "role": "Systems / Multimodal Engineer",
+    "level": "Senior SWE",
+    "category": "Coding",
+    "title": "High-Throughput Image Processing Pipeline & Multiprocessing Optimization",
+    "requirements": [
+      "Build an extensible image processing pipeline applying transforms (resize, crop, normalize, data augmentations) using Pillow API abstractions.",
+      "Optimize batch throughput using Python multiprocessing: contrast GIL limitations in multi-threading with IPC serialization overhead.",
+      "Follow-up: Prevent memory leaks across long-running worker processes and implement zero-copy tensor sharing via shared memory buffers."
+    ],
+    "leetcode_ref": "Design Pattern: Producer-Consumer Image Processing Pipeline",
+    "tags": [
+      "#multiprocessing",
+      "#gil",
+      "#image-processing",
+      "#anthropic-top"
+    ],
+    "interview_date": "2026-10-13",
+    "content_hash": "75bc9c6e6a4ac172",
+    "status": "verified"
+  },
+  {
+    "id": "d5f3d737-fa74-4c5f-b9bf-bb9bd3bcbc06",
+    "company": "Anthropic",
+    "role": "Backend / Core Infra Engineer",
+    "level": "Senior",
+    "category": "Coding",
+    "title": "In-Memory Banking Ledger with Snapshot Isolation & Transaction Rollback",
+    "requirements": [
+      "Implement an in-memory banking system supporting transfer(from_id, to_id, amount, timestamp) and get_balance(acc_id, timestamp).",
+      "Guarantee atomicity and thread safety under concurrent transfers; automatically roll back on insufficient funds or deadlock.",
+      "Follow-up: Compute top-K transacting accounts within sliding time window W efficiently in O(K log N) time."
+    ],
+    "leetcode_ref": "LeetCode 2043. Simple Bank System",
+    "tags": [
+      "#transaction",
+      "#concurrency",
+      "#banking-system",
+      "#anthropic-top"
+    ],
+    "interview_date": "2026-10-13",
+    "content_hash": "18444b7d906bf4f9",
+    "status": "verified"
+  },
+  {
+    "id": "d01e0f4f-5b3f-407d-950c-d8bf7eff6533",
+    "company": "Anthropic",
+    "role": "Inference Infrastructure Engineer",
+    "level": "Senior / Staff",
+    "category": "System Design",
+    "title": "Production LLM Continuous Batching & PagedAttention KV-Cache Service",
+    "requirements": [
+      "Design a distributed LLM serving architecture supporting dynamic continuous batching (iteration-level scheduling).",
+      "Eliminate internal and external KV-cache memory fragmentation using virtual memory paging (PagedAttention design).",
+      "Follow-up: Support multi-turn chat prefix caching and pub/sub event stream distribution across distributed worker GPUs."
+    ],
+    "leetcode_ref": "System Design: vLLM PagedAttention Distributed Serving",
+    "tags": [
+      "#system-design",
+      "#continuous-batching",
+      "#paged-attention",
+      "#kv-cache",
+      "#anthropic-top"
+    ],
+    "interview_date": "2026-10-15",
+    "content_hash": "9ab8a179e6b514f9",
+    "status": "verified"
+  },
+  {
+    "id": "66cdcd8d-01eb-4d10-9b90-5586f086a54c",
+    "company": "SpaceX",
+    "role": "AI / Systems Software Engineer",
+    "level": "L4 / L5",
+    "category": "Coding",
+    "title": "Unix File System Path Normalization with Symbolic Redirection",
+    "requirements": [
+      "Implement canonical normalize_path(path: str) -> str resolving redundant slashes, current directory \".\", and parent directory \"..\".",
+      "Ensure root boundary invariants (cannot navigate above root \"/\") and edge cases with empty tokens.",
+      "Follow-up: Implement round 2 distributed transformer parameter sharding (FSDP forward/backward all-gather pseudo-code)."
+    ],
+    "leetcode_ref": "LeetCode 71. Simplify Path",
+    "tags": [
+      "#stack",
+      "#path-normalization",
+      "#string",
+      "#spacex-top"
+    ],
+    "interview_date": "2026-10-22",
+    "content_hash": "a6ccdd498446f315",
+    "status": "verified"
+  },
+  {
+    "id": "c46959b9-0aeb-43eb-a25f-4ec1a164fd32",
+    "company": "SpaceX",
+    "role": "ML Systems Engineer",
+    "level": "Senior",
+    "category": "Coding",
+    "title": "Speculative Editing Token Rejection & Draft Verification Engine",
+    "requirements": [
+      "Given an original code prompt and modification requirements, implement a draft verification algorithm (speculative editing).",
+      "Accept draft tokens as long as they match target probability distribution; seamlessly branch to base model sampling at divergence point.",
+      "Follow-up: Handle edge cases where draft matches completely, immediate token-0 divergence, and sequence length limit boundary conditions."
+    ],
+    "leetcode_ref": "Design Pattern: Speculative Decoding & Verification Engine",
+    "tags": [
+      "#speculative-decoding",
+      "#token-verification",
+      "#llm-engine",
+      "#spacex-top"
+    ],
+    "interview_date": "2026-10-15",
+    "content_hash": "2f2c7b33e243409e",
+    "status": "verified"
   }
 ]

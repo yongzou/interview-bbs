@@ -408,6 +408,8 @@ def main():
     ap.add_argument("--backfill-step-days", type=int, default=10,
                     help="days to step the watermark back per complete run "
                          "(default 10 days per slice for safe human browsing)")
+    ap.add_argument("--no-early-stop", action="store_true",
+                    help="disable 3-empty-pages early stop rule when scanning deep history")
     args = ap.parse_args()
 
     now = datetime.now()
@@ -440,7 +442,7 @@ def main():
         companies = ["google", "openai", "anthropic", "nvidia", "meta",
                      "apple", "amazon", "microsoft", "spacex", "agentic"]
     else:
-        companies = [args.company]
+        companies = [c.strip().lower() for c in args.company.split(",") if c.strip()]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     seen = set(load_json(SEEN_FILE, []))
@@ -606,7 +608,7 @@ def main():
                     empty_pages += 1
                 else:
                     empty_pages = 0
-                if backfill_done and empty_pages >= 3:
+                if not args.no_early_stop and backfill_done and empty_pages >= 3:
                     log(f"  early stop: {empty_pages} pages with no new "
                         f"threads (daily sweep, backfill done)")
                     sweep_done = True
@@ -648,7 +650,16 @@ def main():
             # rather than risk skipping something new)
             pending.sort(key=lambda p: p.get("created") or "9999",
                          reverse=True)
-            to_fetch = pending[: args.max_threads]
+            if args.company != "all":
+                target_pending = [p for p in pending if p.get("company") in companies]
+                rare_companies = {"openai", "anthropic", "spacex"}
+                rares = [p for p in target_pending if p.get("company") in rare_companies]
+                others = [p for p in target_pending if p.get("company") not in rare_companies]
+                google_cap = 20 if "google" in companies else args.max_threads
+                to_fetch = rares + others[:google_cap]
+                to_fetch = to_fetch[: args.max_threads]
+            else:
+                to_fetch = pending[: args.max_threads]
             log(f"to fetch this run: {len(to_fetch)} "
                 f"(cap {args.max_threads}, queue {len(pending)})")
             fetched = 0

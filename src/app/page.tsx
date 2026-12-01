@@ -99,7 +99,7 @@ const BIG_TECH_STATS = [
   {
     id: 'openai',
     name: 'OpenAI / Anthropic',
-    count: 9,
+    count: 19,
     coverage: '100% 覆盖',
     badge: 'L5 / Senior',
     color: 'from-emerald-600 to-teal-700',
@@ -117,11 +117,11 @@ const BIG_TECH_STATS = [
   {
     id: 'spacex',
     name: 'SpaceX',
-    count: 1,
+    count: 3,
     coverage: '100% 覆盖',
-    badge: 'StarLink Systems',
+    badge: 'StarLink / AI Systems',
     color: 'from-zinc-600 to-stone-800',
-    tags: ['星链波束分配', '图着色调度', '高并发低时延'],
+    tags: ['星链波束分配', '推测编辑验证', 'FSDP 分片调度'],
   },
 ];
 
@@ -282,16 +282,16 @@ const DAILY_TREND_HISTORY: DailyTrendPoint[] = [
   {
     date: '2026-11-30',
     label: '11月30日 (今天)',
-    all: { delta: 8, total: 137 },
+    all: { delta: 20, total: 149 },
     companies: {
       google: { delta: 0, total: 60 },
       amazon: { delta: 6, total: 21 },
       meta: { delta: 0, total: 19 },
       nvidia: { delta: 0, total: 16 },
       apple: { delta: 0, total: 9 },
-      openai: { delta: 0, total: 9 },
+      openai: { delta: 10, total: 19 },
       microsoft: { delta: 1, total: 2 },
-      spacex: { delta: 1, total: 1 },
+      spacex: { delta: 2, total: 3 },
     },
   },
 ];
