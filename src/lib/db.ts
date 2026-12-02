@@ -3,6 +3,8 @@ import seedData from '../data/seed-experiences.json';
 import { normalizeJobTitleAndLevel } from './parser';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -10,7 +12,28 @@ const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PU
 const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
 const supabase = isSupabaseConfigured ? createClient(supabaseUrl!, supabaseKey!) : null;
 
+const SEED_FILE_PATH = path.join(process.cwd(), 'src', 'data', 'seed-experiences.json');
 let localQuestions: QuestionItem[] = [...(seedData as QuestionItem[])];
+let lastSeedMtimeMs = 0;
+
+function getLiveLocalQuestions(): QuestionItem[] {
+  try {
+    if (fs.existsSync(SEED_FILE_PATH)) {
+      const stat = fs.statSync(SEED_FILE_PATH);
+      if (stat.mtimeMs !== lastSeedMtimeMs) {
+        const raw = fs.readFileSync(SEED_FILE_PATH, 'utf-8');
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          localQuestions = parsed as QuestionItem[];
+          lastSeedMtimeMs = stat.mtimeMs;
+        }
+      }
+    }
+  } catch {
+    // Fallback to last known in-memory questions
+  }
+  return localQuestions;
+}
 
 export async function searchExperiences(query: SearchQuestionsQuery): Promise<SearchQuestionsResult> {
   const { company, role, category, since, until, topic, submitter_id, limit = 20 } = query;
@@ -68,8 +91,8 @@ export async function searchExperiences(query: SearchQuestionsQuery): Promise<Se
     }
   }
 
-  // Local fallback filtering
-  let filtered = localQuestions.filter((item) => !item.status || item.status === 'approved');
+  // Local fallback filtering (hot-reloaded from disk when pipeline updates seed-experiences.json)
+  let filtered = getLiveLocalQuestions().filter((item) => !item.status || item.status === 'approved');
 
   if (submitter_id) {
     filtered = filtered.filter((item) => item.submitter_id === submitter_id.trim());
@@ -167,7 +190,12 @@ export async function addExperience(input: SubmitQuestionInput): Promise<Questio
     }
   }
 
-  localQuestions.unshift(newQuestion);
+  const current = getLiveLocalQuestions();
+  current.unshift(newQuestion);
+  try {
+    fs.writeFileSync(SEED_FILE_PATH, JSON.stringify(current, null, 2), 'utf-8');
+    lastSeedMtimeMs = fs.statSync(SEED_FILE_PATH).mtimeMs;
+  } catch {}
   return newQuestion;
 }
 
@@ -176,7 +204,7 @@ export async function getExperienceById(id: string): Promise<QuestionItem | null
     const { data } = await supabase.from('questions').select('*').eq('id', id).single();
     if (data) return data as QuestionItem;
   }
-  return localQuestions.find((item) => item.id === id) || null;
+  return getLiveLocalQuestions().find((item) => item.id === id) || null;
 }
 
 export async function getCompanyStats(): Promise<{ company: string; count: number }[]> {
@@ -192,8 +220,8 @@ export async function getCompanyStats(): Promise<{ company: string; count: numbe
   }
 
   const counts: Record<string, number> = {};
-  for (const item of localQuestions) {
-    if (item.status === 'approved') {
+  for (const item of getLiveLocalQuestions()) {
+    if (!item.status || item.status === 'approved') {
       counts[item.company] = (counts[item.company] || 0) + 1;
     }
   }

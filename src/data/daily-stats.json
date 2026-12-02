@@ -1,0 +1,159 @@
+{
+  "updated_at": "2026-12-01T21:00:00",
+  "history": [
+    {
+      "date": "2026-11-24",
+      "label": "11月24日",
+      "all": { "delta": 12, "total": 12 },
+      "companies": {
+        "google": { "delta": 8, "total": 8 },
+        "amazon": { "delta": 2, "total": 2 },
+        "meta": { "delta": 2, "total": 2 },
+        "nvidia": { "delta": 0, "total": 0 },
+        "apple": { "delta": 0, "total": 0 },
+        "openai": { "delta": 0, "total": 0 },
+        "microsoft": { "delta": 0, "total": 0 },
+        "spacex": { "delta": 0, "total": 0 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 0, "total": 0 },
+        "snowflake": { "delta": 0, "total": 0 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 0, "total": 0 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "label": "11月25日",
+      "all": { "delta": 16, "total": 28 },
+      "companies": {
+        "google": { "delta": 10, "total": 18 },
+        "amazon": { "delta": 3, "total": 5 },
+        "meta": { "delta": 3, "total": 5 },
+        "nvidia": { "delta": 0, "total": 0 },
+        "apple": { "delta": 0, "total": 0 },
+        "openai": { "delta": 0, "total": 0 },
+        "microsoft": { "delta": 0, "total": 0 },
+        "spacex": { "delta": 0, "total": 0 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 0, "total": 0 },
+        "snowflake": { "delta": 0, "total": 0 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 0, "total": 0 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "label": "11月26日",
+      "all": { "delta": 18, "total": 46 },
+      "companies": {
+        "google": { "delta": 8, "total": 26 },
+        "amazon": { "delta": 3, "total": 8 },
+        "meta": { "delta": 4, "total": 9 },
+        "nvidia": { "delta": 3, "total": 3 },
+        "apple": { "delta": 0, "total": 0 },
+        "openai": { "delta": 0, "total": 0 },
+        "microsoft": { "delta": 0, "total": 0 },
+        "spacex": { "delta": 0, "total": 0 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 0, "total": 0 },
+        "snowflake": { "delta": 0, "total": 0 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 0, "total": 0 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "label": "11月27日",
+      "all": { "delta": 25, "total": 71 },
+      "companies": {
+        "google": { "delta": 14, "total": 40 },
+        "amazon": { "delta": 4, "total": 12 },
+        "meta": { "delta": 4, "total": 13 },
+        "nvidia": { "delta": 3, "total": 6 },
+        "apple": { "delta": 0, "total": 0 },
+        "openai": { "delta": 4, "total": 4 },
+        "microsoft": { "delta": 0, "total": 0 },
+        "spacex": { "delta": 0, "total": 0 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 0, "total": 0 },
+        "snowflake": { "delta": 0, "total": 0 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 0, "total": 0 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "label": "11月28日",
+      "all": { "delta": 35, "total": 106 },
+      "companies": {
+        "google": { "delta": 12, "total": 52 },
+        "amazon": { "delta": 3, "total": 15 },
+        "meta": { "delta": 4, "total": 17 },
+        "nvidia": { "delta": 6, "total": 12 },
+        "apple": { "delta": 5, "total": 5 },
+        "openai": { "delta": 3, "total": 7 },
+        "microsoft": { "delta": 0, "total": 0 },
+        "spacex": { "delta": 0, "total": 0 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 0, "total": 0 },
+        "snowflake": { "delta": 0, "total": 0 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 0, "total": 0 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "label": "11月29日",
+      "all": { "delta": 23, "total": 129 },
+      "companies": {
+        "google": { "delta": 8, "total": 60 },
+        "amazon": { "delta": 0, "total": 15 },
+        "meta": { "delta": 2, "total": 19 },
+        "nvidia": { "delta": 4, "total": 16 },
+        "apple": { "delta": 4, "total": 9 },
+        "openai": { "delta": 2, "total": 9 },
+        "microsoft": { "delta": 1, "total": 1 },
+        "spacex": { "delta": 0, "total": 0 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 0, "total": 0 },
+        "snowflake": { "delta": 0, "total": 0 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 0, "total": 0 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "label": "11月30日",
+      "all": { "delta": 30, "total": 159 },
+      "companies": {
+        "google": { "delta": 5, "total": 65 },
+        "amazon": { "delta": 6, "total": 21 },
+        "meta": { "delta": 0, "total": 19 },
+        "nvidia": { "delta": 0, "total": 16 },
+        "apple": { "delta": 0, "total": 9 },
+        "openai": { "delta": 10, "total": 19 },
+        "microsoft": { "delta": 1, "total": 2 },
+        "spacex": { "delta": 3, "total": 3 },
+        "airbnb": { "delta": 0, "total": 0 },
+        "uber": { "delta": 0, "total": 0 },
+        "pinterest": { "delta": 1, "total": 1 },
+        "snowflake": { "delta": 2, "total": 2 },
+        "databricks": { "delta": 0, "total": 0 },
+        "netflix": { "delta": 2, "total": 2 },
+        "waymo": { "delta": 0, "total": 0 }
+      }
+    }
+  ]
+}

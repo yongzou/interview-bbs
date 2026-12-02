@@ -452,17 +452,22 @@ function getSparklinePaths(values: number[], width = 110, height = 36) {
 
 function BigTechCardWithCurve({
   comp,
+  liveCount,
+  trendHistory,
   isSelected,
   isCurveMode,
   onClick,
 }: {
   comp: (typeof BIG_TECH_STATS)[0];
+  liveCount?: number;
+  trendHistory: DailyTrendPoint[];
   isSelected: boolean;
   isCurveMode: boolean;
   onClick: () => void;
 }) {
   const compKey = comp.id.toLowerCase();
-  const history = DAILY_TREND_HISTORY.map((pt) => {
+  const activeHistory = trendHistory.length > 0 ? trendHistory : DAILY_TREND_HISTORY;
+  const history = activeHistory.map((pt) => {
     const cData = pt.companies[compKey];
     return {
       date: pt.date,
@@ -474,7 +479,7 @@ function BigTechCardWithCurve({
 
   const totals = history.map((h) => h.total);
   const firstTotal = totals[0] || 0;
-  const currentTotal = comp.count;
+  const currentTotal = liveCount !== undefined ? liveCount : comp.count;
   const todayDelta = history[history.length - 1]?.delta || 0;
   const { pathD, areaD, lastPt } = getSparklinePaths(totals, 110, 36);
 
@@ -583,11 +588,11 @@ function BigTechCardWithCurve({
         <span className="font-bold text-white text-sm truncate max-w-[64px]" title={comp.name}>
           {comp.name}
         </span>
-        <span className="font-extrabold text-blue-400 text-sm">{comp.count} 篇</span>
+        <span className="font-extrabold text-blue-400 text-sm">{currentTotal} 篇</span>
       </div>
       <div className="text-[10px] text-emerald-400 flex items-center gap-1 mb-2 font-medium">
         <CheckCircle2 className="w-3 h-3" />
-        <span>{comp.coverage}</span>
+        <span>{currentTotal > 0 ? '100% 覆盖' : comp.coverage}</span>
       </div>
       <div className="mt-auto pt-1.5 border-t border-slate-700/50 flex items-center justify-between w-full">
         <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300">
@@ -601,11 +606,18 @@ function BigTechCardWithCurve({
   );
 }
 
-function DailyTrendChart({ selectedCompany }: { selectedCompany: string }) {
-  const [hoverIndex, setHoverIndex] = useState<number>(DAILY_TREND_HISTORY.length - 1);
+function DailyTrendChart({
+  selectedCompany,
+  trendHistory,
+}: {
+  selectedCompany: string;
+  trendHistory: DailyTrendPoint[];
+}) {
+  const activeHistory = trendHistory.length > 0 ? trendHistory : DAILY_TREND_HISTORY;
+  const [hoverIndex, setHoverIndex] = useState<number>(activeHistory.length - 1);
 
   const compKey = selectedCompany.toLowerCase();
-  const dataPoints = DAILY_TREND_HISTORY.map((pt) => {
+  const dataPoints = activeHistory.map((pt) => {
     if (compKey && pt.companies[compKey]) {
       return {
         date: pt.date,
@@ -820,9 +832,31 @@ export default function HomePage() {
      currentUser.email.toLowerCase().includes('yong'))
   );
 
-  // Trend Chart State (Daily Growth Curve)
+  // Trend Chart State (Daily Growth Curve) + Live Dynamic Stats from /api/stats
   const [showTrendChart, setShowTrendChart] = useState<boolean>(true);
   const [cardCurveModes, setCardCurveModes] = useState<Record<string, boolean>>({});
+  const [liveCompanyCounts, setLiveCompanyCounts] = useState<Record<string, number>>({});
+  const [liveTrendHistory, setLiveTrendHistory] = useState<DailyTrendPoint[]>(DAILY_TREND_HISTORY);
+  const [liveTotalCount, setLiveTotalCount] = useState<number | null>(null);
+
+  async function fetchLiveStats() {
+    try {
+      const res = await fetch('/api/stats', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.total === 'number') setLiveTotalCount(data.total);
+      if (data.counts) setLiveCompanyCounts(data.counts);
+      if (Array.isArray(data.history) && data.history.length > 0) {
+        setLiveTrendHistory(data.history.slice(-7));
+      }
+    } catch (e) {
+      console.error('Failed to fetch live stats:', e);
+    }
+  }
+
+  useEffect(() => {
+    fetchLiveStats();
+  }, []);
 
   const allCardsCurve = BIG_TECH_STATS.every((c) => Boolean(cardCurveModes[c.id]));
 
@@ -1192,7 +1226,7 @@ export default function HomePage() {
                   各大顶级科技公司高频技术题大盘
                 </h2>
                 <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  全库 {results?.total !== undefined ? results.total : 159} 道技术真题 · 持续更新
+                  全库 {liveTotalCount !== null ? liveTotalCount : (results?.total !== undefined ? results.total : 159)} 道技术真题 · 持续更新
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -1249,6 +1283,8 @@ export default function HomePage() {
               <BigTechCardWithCurve
                 key={comp.id}
                 comp={comp}
+                liveCount={liveCompanyCounts[comp.id]}
+                trendHistory={liveTrendHistory}
                 isSelected={isSelected}
                 isCurveMode={isCurve}
                 onClick={() => {
@@ -1265,7 +1301,10 @@ export default function HomePage() {
 
         {/* Interactive Daily Growth Trend Curve */}
         {showTrendChart && (
-          <DailyTrendChart selectedCompany={selectedCompany} />
+          <DailyTrendChart
+            selectedCompany={selectedCompany}
+            trendHistory={liveTrendHistory}
+          />
         )}
 
         {/* Public Quality Guarantee & Discreet Admin Trigger */}
