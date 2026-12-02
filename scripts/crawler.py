@@ -156,24 +156,31 @@ def inject_isolated_cookies(ctx):
         if any("auth" in c.get("name", "") for c in existing):
             return
         raw_cookies = json.loads(COOKIES_FILE.read_text(encoding="utf-8"))
-        safe_cookies = []
+        seeded = 0
         for c in raw_cookies:
             dom = (c.get("domain") or "").lower()
-            if "1point3acres.com" in dom:
-                cookie = {
-                    "name": c["name"],
-                    "value": c["value"],
-                    "domain": c["domain"],
-                    "path": c.get("path", "/"),
-                    "secure": bool(c.get("secure", False)),
-                    "httpOnly": bool(c.get("httpOnly", False)),
-                }
-                if c.get("expires") and c["expires"] > 0:
-                    cookie["expires"] = c["expires"]
-                safe_cookies.append(cookie)
-        if safe_cookies:
-            ctx.add_cookies(safe_cookies)
-            log(f"isolated sandbox: seeded {len(safe_cookies)} 1point3acres-only cookies (ZERO host Chrome/Google access)")
+            val = c.get("value") or ""
+            if "1point3acres.com" not in dom or not val:
+                continue
+            if not all(32 <= ord(ch) <= 126 for ch in val):
+                continue
+            cookie = {
+                "name": c["name"],
+                "value": val,
+                "domain": c["domain"],
+                "path": c.get("path", "/"),
+                "secure": bool(c.get("secure", False)),
+                "httpOnly": bool(c.get("httpOnly", False)),
+            }
+            if c.get("expires") and c["expires"] > 0:
+                cookie["expires"] = c["expires"]
+            try:
+                ctx.add_cookies([cookie])
+                seeded += 1
+            except Exception:
+                pass
+        if seeded:
+            log(f"isolated sandbox: seeded {seeded} 1point3acres-only cookies (ZERO host Chrome/Google access)")
     except Exception as e:
         log(f"WARNING: could not seed isolated cookies: {e}")
 
