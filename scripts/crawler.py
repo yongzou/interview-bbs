@@ -25,18 +25,14 @@ Systematic, safe, full crawl -- design:
   days instead of one big weekly binge). State lives in ~/crawler/state.json
   (watermark = oldest date fully covered).
 
-How it works (unchanged core):
-- Copies his logged-in Chrome profile (Local State + Cookies) to a scratch
-  dir, then launches Chrome as a real GUI app via `open` (headless, with a
-  remote-debugging port) and drives it over CDP with Playwright.
-- MUST launch Chrome via `open`: a Chrome process started as a daemon child
-  (SSH / launchd) cannot reach the macOS Keychain, so it cannot decrypt the
-  profile cookies and silently deletes them (2942 -> 0). A Chrome launched
-  via `open` (LaunchServices, GUI app) can read the Keychain, so the session
-  and the cf_clearance cookie survive and Cloudflare lets it through.
-- MUST run in the macOS GUI session (a LaunchAgent in gui/501, or an
-  interactive Terminal). Do NOT run from plain SSH. Trigger a manual run
-  with: launchctl kickstart gui/501/com.yong.crawler-run
+How it works (100% Isolated Zero-Touch Architecture):
+- NEVER reads ~/Library/Application Support/Google/Chrome (Local State / Cookies / Preferences).
+- NEVER launches /Applications/Google Chrome.app or touches macOS Keychain.
+- Runs exclusively inside Playwright's standalone Chromium with an isolated
+  persistent profile (~/crawler/isolated_session) + --use-mock-keychain +
+  --password-store=basic + --disable-sync.
+- If 1point3acres login ever expires in the isolated sandbox, run
+  `python3 ~/crawler/login_helper.py` to refresh it inside the isolated window.
 - The script itself must live OUTSIDE ~/Documents (macOS TCC blocks a
   daemon from reading files under ~/Documents). Keep it in ~/crawler/.
 
@@ -71,18 +67,21 @@ HOME = Path.home()
 # Only the output JSON goes to Documents (write-only for the crawler).
 CRAWL_DIR = HOME / "crawler"
 OUT_DIR = HOME / "Documents" / "Muse" / "interview-experiences"
-PROFILE_SRC = HOME / "Library" / "Application Support" / "Google" / "Chrome"
-PROFILE_RUN = CRAWL_DIR / "profile-run"
+# STRICT ZERO-TOUCH SECURITY POLICY:
+# NEVER read ~/Library/Application Support/Google/Chrome (Local State / Cookies / Preferences).
+# NEVER launch /Applications/Google Chrome.app or touch macOS Keychain.
+# Run 100% inside Playwright's standalone Chromium with an isolated profile + mock keychain.
+ISOLATED_SESSION_DIR = CRAWL_DIR / "isolated_session"
+COOKIES_FILE = CRAWL_DIR / "cookies.json"
 SEEN_FILE = CRAWL_DIR / "seen.json"
 STATE_FILE = CRAWL_DIR / "state.json"
 FAILED_FILE = CRAWL_DIR / "failed.json"
 PENDING_FILE = CRAWL_DIR / "pending.json"
 ERRORS_FILE = CRAWL_DIR / "errors.json"
-CDP_PORT = 9226
 
 CHROME_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
 COMPANY_KEYWORDS = {
@@ -148,81 +147,35 @@ def human_delay(min_sec=8.0, max_sec=15.0, desc=""):
     time.sleep(sec)
 
 
-def copy_profile():
-    """Copy only the necessary Chrome session files and sanitize (ZERO Google/Gmail cookies)."""
-    if PROFILE_RUN.exists():
-        shutil.rmtree(PROFILE_RUN)
-    (PROFILE_RUN / "Default").mkdir(parents=True)
-    shutil.copy2(PROFILE_SRC / "Local State", PROFILE_RUN / "Local State")
-    
-    # Only copy Cookies DB; NEVER copy Preferences/Secure Preferences to avoid touching Google Sync / OAuth
-    src_cookies = PROFILE_SRC / "Default" / "Cookies"
-    if not src_cookies.exists():
-        log("ERROR: source Chrome Cookies DB not found")
-        return False
-        
-    dst_cookies = PROFILE_RUN / "Default" / "Cookies"
-    shutil.copy2(src_cookies, dst_cookies)
-    src_wal = PROFILE_SRC / "Default" / "Cookies-wal"
-    if src_wal.exists():
-        shutil.copy2(src_wal, PROFILE_RUN / "Default" / "Cookies-wal")
-    
-    # Purge all non-target cookies (Google, Gmail, YouTube, etc.) from the sandbox DB
-    con = sqlite3.connect(str(dst_cookies))
-    before = con.execute("SELECT COUNT(*) FROM cookies").fetchone()[0]
-    con.execute(
-        "DELETE FROM cookies WHERE host_key NOT LIKE '%1point3acres%' AND host_key NOT LIKE '%cloudflare%'"
-    )
-    con.commit()
-    acres = con.execute(
-        "SELECT COUNT(*) FROM cookies WHERE host_key LIKE ?",
-        ("%1point3acres%",),
-    ).fetchone()[0]
-    after = con.execute("SELECT COUNT(*) FROM cookies").fetchone()[0]
-    con.close()
-    log(f"profile sanitized: {acres} 1point3acres cookies preserved. Purged {before - after} non-target cookies (including all Google/Gmail sessions).")
-    if acres == 0:
-        log("ERROR: copied profile has no usable 1point3acres session")
-        record_error("COOKIE_EXPIRED", "1point3acres 会话已失效，未检测到有效登录 Cookie", resolution="请在主机 Chrome 中打开一亩三分地论坛并确认登录")
-        return False
-    return True
-
-
-def launch_chrome_via_open():
-    """Launch Chrome as a GUI app (so it can read the Keychain) with CDP."""
-    subprocess.run(["pkill", "-f", "profile-run"], capture_output=True)
-    time.sleep(1)
-    subprocess.Popen([
-        "open", "-n", "-a", "Google Chrome", "--args",
-        f"--user-data-dir={PROFILE_RUN}",
-        "--headless=new",
-        f"--remote-debugging-port={CDP_PORT}",
-        # Headless Chrome defaults to a "HeadlessChrome/..." UA, which
-        # Cloudflare treats as a different browser from the one that earned
-        # the cf_clearance cookie -> it re-challenges. Force a normal UA.
-        f"--user-agent={CHROME_UA}",
-        "--no-first-run",
-        "--disable-dev-shm-usage",
-        "--disable-sync",
-        "--disable-background-networking",
-        "--disable-component-update",
-        "--disable-default-apps",
-        "about:blank",
-    ])
-    for i in range(30):
-        time.sleep(2)
-        try:
-            with urllib.request.urlopen(
-                f"http://localhost:{CDP_PORT}/json/version", timeout=3
-            ) as r:
-                if r.status == 200:
-                    log(f"chrome CDP up after {(i + 1) * 2}s")
-                    return True
-        except Exception:
-            pass
-    log("ERROR: chrome CDP port never came up")
-    record_error("CDP_TIMEOUT", "Chrome CDP 端口 9226 启动超时", resolution="检查是否有残留 Chrome 进程并清理")
-    return False
+def inject_isolated_cookies(ctx):
+    """Optionally seed 1point3acres-only cookies from ~/crawler/cookies.json into the isolated Chromium sandbox."""
+    if not COOKIES_FILE.exists():
+        return
+    try:
+        existing = ctx.cookies("https://www.1point3acres.com")
+        if any("auth" in c.get("name", "") for c in existing):
+            return
+        raw_cookies = json.loads(COOKIES_FILE.read_text(encoding="utf-8"))
+        safe_cookies = []
+        for c in raw_cookies:
+            dom = (c.get("domain") or "").lower()
+            if "1point3acres.com" in dom:
+                cookie = {
+                    "name": c["name"],
+                    "value": c["value"],
+                    "domain": c["domain"],
+                    "path": c.get("path", "/"),
+                    "secure": bool(c.get("secure", False)),
+                    "httpOnly": bool(c.get("httpOnly", False)),
+                }
+                if c.get("expires") and c["expires"] > 0:
+                    cookie["expires"] = c["expires"]
+                safe_cookies.append(cookie)
+        if safe_cookies:
+            ctx.add_cookies(safe_cookies)
+            log(f"isolated sandbox: seeded {len(safe_cookies)} 1point3acres-only cookies (ZERO host Chrome/Google access)")
+    except Exception as e:
+        log(f"WARNING: could not seed isolated cookies: {e}")
 
 
 def match_company(title, companies):
@@ -454,6 +407,7 @@ def main():
         companies = [c.strip().lower() for c in args.company.split(",") if c.strip()]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    ISOLATED_SESSION_DIR.mkdir(parents=True, exist_ok=True)
     seen = set(load_json(SEEN_FILE, []))
     failed = load_json(FAILED_FILE, {})
     # Durable work queue: EVERY thread ever matched lives here until it is
@@ -461,16 +415,11 @@ def main():
     # dropped. The queue is drained newest-first, up to the per-run cap.
     pending = load_json(PENDING_FILE, [])
 
-    if not copy_profile():
-        sys.exit(2)
-    if not launch_chrome_via_open():
-        sys.exit(3)
-
     from playwright.sync_api import sync_playwright
 
     posts = []
     logged_in = False
-    browser = None
+    ctx = None
     reached_cutoff = False
     max_pages_hit = False
     sweep_done = False
@@ -483,10 +432,29 @@ def main():
     run_records = {}  # url -> {company,title,url,created,status} this run
     try:
         with sync_playwright() as p:
-            browser = p.chromium.connect_over_cdp(
-                f"http://localhost:{CDP_PORT}")
-            ctx = browser.contexts[0]
-            page = ctx.new_page()
+            log("Launching 100% isolated Playwright Chromium (mock keychain, ZERO host Chrome/Google access)...")
+            ctx = p.chromium.launch_persistent_context(
+                user_data_dir=str(ISOLATED_SESSION_DIR),
+                headless=True,
+                viewport={"width": 1280, "height": 800},
+                user_agent=CHROME_UA,
+                args=[
+                    "--disable-blink-features=AutomationControlled",
+                    "--use-mock-keychain",
+                    "--password-store=basic",
+                    "--disable-sync",
+                    "--disable-background-networking",
+                    "--disable-component-update",
+                    "--disable-default-apps",
+                    "--no-first-run",
+                ],
+            )
+            inject_isolated_cookies(ctx)
+            page = ctx.pages[0] if ctx.pages else ctx.new_page()
+            page.add_init_script("""
+                Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
+                window.chrome = { runtime: {} };
+            """)
             # --- login / CF check on homepage ---
             page.goto(BASE + "/bbs/", wait_until="domcontentloaded",
                       timeout=60000)
@@ -513,9 +481,10 @@ def main():
                 # Guest mode hides bodies: fetching would be wasted traffic
                 # that still looks like a bot. Abort; the watermark does not
                 # advance, so the next run retries the same window.
-                log("ERROR: not logged in, aborting (refresh login in Chrome "
-                    "first; nothing was fetched, watermark unchanged)")
-                record_error("LOGIN_REQUIRED", "1point3acres 账号未登录，已自动安全休眠以防封号", resolution="请在主机 Chrome 中打开 1point3acres 并登录账号")
+                log("ERROR: not logged in inside isolated sandbox, aborting "
+                    "(run ~/crawler/login_helper.py to refresh 1point3acres login; "
+                    "host Chrome is NEVER touched)")
+                record_error("LOGIN_REQUIRED", "独立沙盒中 1point3acres 账号未登录，已自动安全休眠（绝不触碰主 Chrome）", resolution="运行 python3 ~/crawler/login_helper.py 在独立沙盒窗口中登录一亩三分地")
                 return
 
             # --- scan forum list pages until the cutoff date ---
@@ -719,12 +688,11 @@ def main():
                         record_error("THREAD_RETRY", f"帖子抓取暂未成功，已加入重试: {url}", url=url, resolution="系统将在下次调度时自动重试")
                 human_delay(1.5, 3.0, "切换至下一篇面经")
     finally:
-        if browser is not None:
+        if ctx is not None:
             try:
-                browser.close()
+                ctx.close()
             except Exception:
                 pass
-        subprocess.run(["pkill", "-f", "profile-run"], capture_output=True)
 
     # --- save ---
     ts = datetime.now().strftime("%Y-%m-%d_%H%M%S")
