@@ -12,7 +12,8 @@ export interface QuestionItem {
   tags: string[];
   content_hash: string;
   status: 'approved' | 'pending' | 'rejected';
-  source?: '1point3acres' | 'leetcode' | 'glassdoor';
+  source?: string | null;
+  freq?: number | null;
   interview_date?: string | null; // 内部时间戳，仅用于时间切片过滤，对外不展示
   submitter_id?: string | null; // 提交者识别码，仅用于本人检索
   created_at?: string;
