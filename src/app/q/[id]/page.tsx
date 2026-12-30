@@ -2,13 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft, Flame } from 'lucide-react';
-import { getAllQuestions, getQuestionById } from '@/lib/questions';
+import { getQuestionById } from '@/lib/questions';
 import { formatCompanyLabel } from '@/lib/questions-format';
 import QuestionSections from '@/components/QuestionSections';
 
-export function generateStaticParams() {
-  return getAllQuestions().map((q) => ({ id: q.id }));
-}
+export const dynamic = 'force-dynamic';
 
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const item = getQuestionById(decodeURIComponent(params.id));
