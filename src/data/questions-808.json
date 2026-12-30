@@ -731,10 +731,13 @@
   "category": "Coding",
   "title": "Greedy Scan of Consecutive Note Hand-Position Range and Fingering Assignment",
   "requirements": [
-   "Given a sequence of consecutive notes, split it into groups such that the difference between the maximum and minimum note in each group does not exceed 4 (simulating the span of 5 fingers on one hand). Each hand-position shift increments moves by 1. Also assign finger numbers based on the difference between each note and the group minimum (0 is the thumb, 4 is the pinky).",
-   "Example input: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]; output: moves = 1, fingering list = [4, 3, 2, 1, 0, 4, 3, 2, 1, 0].",
-   "Analyze the difference between maintaining the interval (max - min) and only checking adjacent differences, with counterexamples.",
-   "Proof of greedy extension optimality: why greedily taking as many notes as possible in each group guarantees the minimum total number of hand shifts."
+   "Input: integer array of piano key positions (starting at 1), played in order. One hand placement covers a contiguous range whose lowest and highest notes differ by at most k.",
+   "Return the number of times the hand must be lifted and repositioned; the initial placement does not count as a move.",
+   "Five-finger version: span max - min <= 4; when adding a note would exceed 4, start a new group and increment moves. Also return each note's finger index `note - group_min` (0 = thumb, 4 = little finger).",
+   "Example: notes 10, 9, 8, ..., 1 -> moves = 1, fingers 4,3,2,1,0,4,3,2,1,0 (first group 10-6, second 5-1).",
+   "Confirm whether k is the number of keys covered or the maximum span — the conventions differ by one: notes [1,3,5,7,9,11] with k=4 gives 2 under covered-keys (groups 1,3 / 5,7 / 9,11) but 1 under max-min <= k (1,3,5 / 7,9,11).",
+   "Print-groups variant: return the move count, print the previous group whenever a move occurs, and print the final group at the end.",
+   "Follow-ups: non-integer notes (black keys), separate left/right hands, movement cost proportional to distance."
   ],
   "leetcode_ref": null,
   "tags": [
@@ -743,12 +746,39 @@
    "array",
    "simulation",
    "sliding window",
-   "google-top"
+   "google-top",
+   "medium"
   ],
   "interview_date": "2026-11-20",
   "content_hash": "aa13891bd8588b5c9f538d676b1607b36939d9e29ac4d724d1f4582a902a6696",
   "status": "approved",
-  "freq": 8
+  "freq": 8,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Input: an integer array of piano key positions (positions start at 1), played in order.\n\nOne hand placement covers a contiguous range whose lowest and highest notes differ by at most k. Return the number of times the hand must be lifted and repositioned.\n\n### Five-finger version with finger assignment\nFixed span: five fingers cover five adjacent keys, so a group's max - min must be <= 4. When adding a note would exceed 4, start a new group and increment moves. Also return, for every note, its finger index `note - group_min` (0 = thumb, 4 = little finger). The initial placement does not count as a move."
+   },
+   {
+    "heading": "Examples",
+    "body": "- Five-finger version: notes `10, 9, 8, ..., 1` (ten notes descending) -> moves = 1, fingers `4, 3, 2, 1, 0, 4, 3, 2, 1, 0`. The first group is 10-6 (span 4); adding 5 makes the span 5, so 5-1 becomes the second group.\n- With `notes = [1, 3, 5, 7, 9, 11]` and `k = 4`, the expected output is 2 — that matches only if k counts covered keys (`max - min <= k - 1`: groups 1,3 / 5,7 / 9,11); under `max - min <= k`, greedy gives 1 (1,3,5 / 7,9,11).\n- Earlier examples use `[1,2,3,4,5] -> 0` and `[5,9,1] -> 1`, without stating the reach parameter."
+   },
+   {
+    "heading": "Variants",
+    "body": "### Print the groups\nAnother version omits an explicit k: return how many times the hand moves, then print the previous hand-position group whenever a move occurs and print the final group at the end."
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- Check max - min of the whole group, not adjacent differences: `1, 2, 3, 4, 5, 6` has every adjacent gap equal to 1, but the span reaches 5 and no longer fits one hand.\n- Computing finger indices while scanning gives wrong answers when a lower note arrives later in the same group.\n- Clarify whether a placement is fixed until the hand lifts, whether the covered interval may slide without counting as a lift, and whether the initial placement counts.\n- Confirm whether k is the number of keys covered or the maximum max - min span; the two conventions differ by one.\n- Edge cases: empty input (0 moves, no fingers), a single note, all notes equal."
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- Non-integer notes (black keys), separate left and right hands, or a movement cost proportional to the distance between hand positions."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Practice turning the physical reach rule into an explicit interval invariant before writing code.\n- Implement a one-pass grouping scan, then extend it to emit group boundaries and finger indices without changing the core state transition.\n- Prepare a two-sentence argument for why greedy grouping is optimal.\n- Test: empty, single note, all equal, slowly rising run that exceeds the span, alternating up/down."
+   }
+  ]
  },
  {
   "id": "q-google-007",
@@ -937,14 +967,12 @@
   "category": "Coding",
   "title": "Design an Ad Service with Priority and Non-Consecutive Retrieval",
   "requirements": [
-   "Implement an `AdService` class that manages advertisements.",
-   "The class should provide the following two API methods:",
-   "1. `InsertAd(content: str, score: int)`: Adds a new advertisement to the service. `content` is a string representing the ad's content, and `score` is an integer representing its initial priority score.",
-   "2. `GetAd() -> str`: Retrieves an advertisement based on specific rules.",
-   "The `GetAd` method must satisfy the following three conditions:",
-   "a. It must always return the advertisement with the highest current score.",
-   "b. The same advertisement (identified by its content) cannot be retrieved consecutively. If the highest-scoring ad was just retrieved, the next highest-scoring ad must be returned instead.",
-   "c. After an advertisement is retrieved, its score must be decremented by 1."
+   "Implement class `AdService` with `InsertAd(content: str, score: int)` to add an ad and `GetAd()` to return one ad.",
+   "`GetAd()` must return the ad with the current highest score.",
+   "The same ad may never be returned twice in a row; if the top ad was just served, return the highest-scoring other ad.",
+   "After an ad is returned, its score decreases by 1 and it goes back into contention.",
+   "Ads can be inserted between `GetAd()` calls, so a one-time sort does not work.",
+   "Clarify: tie-break among equal scores, what to return when only one ad exists, and whether scores may go negative or ads are removed at zero."
   ],
   "leetcode_ref": "767 Reorganize String (variant)",
   "tags": [
@@ -953,12 +981,29 @@
    "priority-queue",
    "data-structures",
    "hash-map",
-   "ad-serving"
+   "ad-serving",
+   "object-design",
+   "data-structure",
+   "medium"
   ],
   "interview_date": "2026-11-20",
   "content_hash": "e32b8c207e591ea9722ad675fd762a9f8be549240a2489a1d640b91951b521f4",
   "status": "approved",
-  "freq": 6
+  "freq": 6,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Implement a class `AdService` with two APIs:\n\n- `InsertAd(content: str, score: int)` — add an ad.\n- `GetAd()` — return one ad, subject to:\n  - It must be the ad with the current highest score.\n  - The same ad may never be returned twice in a row.\n  - After an ad is returned, its score decreases by 1."
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- Rules 1 and 2 conflict when the top ad was just served: clarify that the answer is then the highest-scoring other ad, and what to return when only one ad exists.\n- Clarify the tie-break among equal scores and whether scores may go negative or ads are removed at zero.\n- Ads can be inserted between `GetAd()` calls, so a one-time sort does not work."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Implement with a max-heap keyed by `(-score, tie-break)`: pop the top; if it was the last ad served, pop the next one, serve it, and push the first back. Decrement the served ad's score and reinsert it.\n- Practice the \"hold back the last-served item, then push it back\" heap pattern on a few hand-made sequences.\n- Write tests for: single ad, two ads with equal score, insert between gets."
+   }
+  ]
  },
  {
   "id": "q-google-5d36c7ea",
@@ -968,12 +1013,12 @@
   "category": "Coding",
   "title": "Count Magical String Pairs Triplets",
   "requirements": [
-   "Given a string `s` consisting entirely of lowercase English letters.",
-   "Define two non-empty strings `s1` and `s2` as a 'magical string pair' if they contain the exact same set of distinct characters.",
-   "For example, \"abc\" and \"bca\" are a magical string pair. \"aab\" and \"aba\" are also a magical string pair. \"abc\" and \"ab\" are not.",
-   "Find the total number of triplets `(i, j, k)` that satisfy the following conditions:",
-   "1. The indices must adhere to `0 <= i <= j < k < len(s)`.",
-   "2. The substring `s[i...j]` (inclusive) and the substring `s[j+1...k]` (inclusive) form a magical string pair."
+   "Input: a string `s` of lowercase letters.",
+   "Two non-empty strings are a magical pair if the sets of distinct characters they contain are identical.",
+   "Count triplets `(i, j, k)` with `i <= j < k` such that `s[i:j+1]` and `s[j+1:k+1]` form a magical pair — two adjacent substrings meeting at the split after index j with the same distinct-character set.",
+   "Both substrings must be non-empty; j is the last index of the left substring.",
+   "Examples to hand-check: `\"abab\"` -> 1 triplet; `\"aaa\"` -> 4 triplets.",
+   "No constraints are given up front; agree on the string length bound before choosing between O(n^2) per-split counting and the O(26n) grouping."
   ],
   "leetcode_ref": null,
   "tags": [
@@ -983,12 +1028,27 @@
    "substring",
    "hash-set",
    "two-pointers",
-   "counting"
+   "counting",
+   "hard"
   ],
   "interview_date": "2026-11-20",
   "content_hash": "5d36c7ead75b9cac31d124d1ece84045da9dfb5bd0d00cb60ad2a01d462c9ba5",
   "status": "approved",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Input: a string `s` of lowercase letters.\n\nTwo non-empty strings `s1` and `s2` are a **magical pair** if the sets of distinct characters they contain are identical.\n\nCount the triplets `(i, j, k)` with `i <= j < k` such that `s1 = s[i:j+1]` and `s2 = s[j+1:k+1]` form a magical pair — two adjacent substrings meeting at the split after index j have the same distinct-character set."
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- No examples or constraints are provided; agree on the string length bound before choosing between an O(n^2) per-split counting solution and the O(26n) grouping.\n- Both substrings must be non-empty, and j is the last index of `s1`."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Brute force: for each split j, enumerate left substrings ending at j and right substrings starting at j+1, tracking distinct-character sets as 26-bit masks.\n- Count matching masks per split with a hashmap: O(n) per split, O(n^2) total.\n- Key observation: for a fixed split, the left mask changes only as i crosses the last occurrence of some letter, so it takes at most 26 distinct values; symmetrically for the right mask at first occurrences. Build each side's <= 26 (mask, run length) groups and sum `left_count[mask] * right_count[mask]`: about O(26n) overall.\n- Hand-build small tests like `\"abab\"` (1 triplet) and `\"aaa\"` (4 triplets) and count by brute force to check the optimized version."
+   }
+  ]
  },
  {
   "id": "q-google-91acd4ff",
@@ -1491,11 +1551,11 @@
   "category": "Coding",
   "title": "Historical Price Lookup for Timestamps",
   "requirements": [
-   "You are given a list of `queries`, where each element is a timestamp.",
-   "You are also given a `source_of_truth`, which is a list of `(timestamp, price)` tuples. These tuples represent historical price data, where `timestamp` is when the price was valid, and `price` is the value. Assume `source_of_truth` is sorted by timestamp in ascending order.",
-   "For each query timestamp `q_ts` in `queries`, you need to find the corresponding price. The corresponding price is defined as the price from the `source_of_truth` tuple `(s_ts, s_price)` such that `s_ts <= q_ts` and `s_ts` is the largest possible timestamp satisfying this condition. If no such `s_ts` exists (i.e., `q_ts` is earlier than all timestamps in `source_of_truth`), a default value (e.g., `null` or `0`) should be returned.",
-   "Initially, assume the `queries` list is sorted in ascending order.",
-   "Follow-up: Discuss how your solution would change or what considerations would arise if the `queries` list is not sorted."
+   "Input: a source-of-truth list of `(timestamp, price)` tuples sorted by timestamp, and a list of query timestamps.",
+   "For each query, return the price in effect at that time: the latest source-of-truth entry with timestamp <= query; if the query precedes every entry, return None.",
+   "Part 1: assume queries are sorted (two-pointer sweep). Follow-up: queries unsorted (per-query binary search, or sort query indices and reuse the sweep).",
+   "Example: `sot = [(0, \"Price A\"), (50, \"Price B\"), (500, \"Price C\")]`, `queries = [-10, 20, 50, 499, 600]` -> `[None, \"Price A\", \"Price B\", \"Price B\", \"Price C\"]`.",
+   "A query exactly equal to a change timestamp takes the new price, not the old one."
   ],
   "leetcode_ref": "981 Time Based Key-Value Store (variant)",
   "tags": [
@@ -1505,12 +1565,36 @@
    "queries",
    "sorted-array",
    "binary search",
-   "array"
+   "array",
+   "two-pointer",
+   "easy"
   ],
   "interview_date": "2026-11-14",
   "content_hash": "f70a07e2c6641dea5bdc1ad5d3a8ea7b3e38177a381c68a14aa243048b57218f",
   "status": "approved",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Input: a \"source of truth\" list of `(timestamp, price)` tuples (sorted by timestamp), and a list of query timestamps.\n\nFor each query, return the price in effect at that time — the price of the latest source-of-truth entry with timestamp <= query. If the query precedes every entry, return None.\n\nFirst part: assume queries is sorted."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\nsot = [(0, \"Price A\"), (50, \"Price B\"), (500, \"Price C\")]\nqueries = [-10, 20, 50, 499, 600]\noutput = [None, \"Price A\", \"Price B\", \"Price B\", \"Price C\"]\n```"
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- A query exactly equal to a change timestamp (50) takes the new price, not the old one.\n- Queries before the first entry must return None, not the first price."
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- What if queries isn't sorted?"
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Implement the sorted-queries version as a single two-pointer sweep over both lists.\n- Implement the unsorted version with a per-query binary search (upper bound minus one), and alternatively by sorting query indices and reusing the sweep; compare the complexities.\n- Drill LC 981 (Time Based Key-Value Store): its `get` is the same \"latest timestamp <= query\" floor lookup.\n- Hand-check the boundary queries -10, 50, and 600."
+   }
+  ]
  },
  {
   "id": "gd-0a96e431",
@@ -1545,7 +1629,11 @@
   "category": "Coding",
   "title": "Course Schedule Variant",
   "requirements": [
-   "Given a set of courses and their prerequisites, determine if it's possible to finish all courses. This is a variant of the classic Course Schedule problem, which typically involves detecting cycles in a directed graph or finding a topological sort."
+   "Course-ordering variant: given courses and prerequisites, produce an ordering where every course comes after its prerequisites, with validity checks, complexity analysis, and test cases. A cycle prevents a complete ordering.",
+   "Nested-list extension: extend the ordering result to a nested-list format; the grouping rule is unspecified — clarify what each inner list represents before implementing.",
+   "Damaged-node variant: remove damaged nodes and their downstream effects, then find a valid path; follow-up minimizes broken nodes on a required route. Clarify graph direction, path endpoints, and the meaning of broken nodes first.",
+   "Merge-two-ordered-sequences variant: given integer arrays `a` and `b`, the order inside each array is a precedence constraint (`a = [1, 3, 5]` means 1 before 3 before 5). Decide whether they can merge into one sequence preserving both orders; return false on a conflict cycle.",
+   "Example: `a = [1, 2, 3]`, `b = [2, 4, 5]` -> true (e.g. `[1, 2, 3, 4, 5]`); `a = [1, 6, 4]`, `b = [4, 1]` -> false (1 -> 6 -> 4 vs 4 -> 1)."
   ],
   "leetcode_ref": "207 Course Schedule (variant)",
   "tags": [
@@ -1553,12 +1641,31 @@
    "topological-sort",
    "dfs",
    "bfs",
-   "cycle-detection"
+   "cycle-detection",
+   "medium"
   ],
   "interview_date": "2026-11-13",
   "content_hash": "89e2273d89b5408cc007f6bfaf77726c16caa518a00cffd79f474ec3f166b1f2",
   "status": "approved",
-  "freq": 6
+  "freq": 6,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "### Course-ordering variant\nWork through the course-ordering problem, including validity checks, complexity analysis, and test cases.\n\nExtend the result to a nested-list format. The grouping rule is unspecified; clarify what each inner list represents before implementing the extension.\n\n### Damaged-node and path variant\nRemove damaged nodes and their downstream effects, then find a valid path.\n\nA follow-up minimizes broken nodes on a required route. Clarify the graph direction, path endpoints, and meaning of broken nodes before choosing an algorithm.\n\n### Merge-two-ordered-sequences variant\nInput: two integer arrays `a` and `b`. The order of elements inside each array is an ordering constraint — `a = [1, 3, 5]` means 1 must come before 3, and 3 before 5.\n\nDetermine whether the two arrays can be merged into one sequence that preserves the relative order of both. Return false if the constraints conflict; otherwise return true (or any valid merged sequence)."
+   },
+   {
+    "heading": "Examples",
+    "body": "Merge-two-ordered-sequences:\n\n```\na = [1, 2, 3]\nb = [2, 4, 5]\n-> true   (one valid merged order: [1, 2, 3, 4, 5])\n\na = [1, 6, 4]\nb = [4, 1]\n-> false  (a requires 1 -> 6 -> 4, b requires 4 -> 1: contradiction)\n```"
+   },
+   {
+    "heading": "Notes",
+    "body": "- For standard prerequisite ordering, represent each course as a vertex and each prerequisite as an edge from prerequisite to dependent. Include isolated courses. A cycle prevents a complete ordering.\n- Maintain indegrees and a queue of zero-indegree vertices (Kahn's algorithm). Emit a vertex, decrement its outgoing neighbors, enqueue newly ready vertices. If fewer than V vertices are emitted, report failure. O(V + E) time and space; validate an ordering by checking each edge against positions in the output.\n- Topological ordering does not determine the nested-list grouping rule or solve the damaged-node path objective — keep those contracts separate.\n- The merge-two-sequences variant is the same engine in disguise: shared values are the same node, each adjacent pair inside an array is an edge, and a cycle means the merge is impossible. Recognizing it as a graph problem early is the main hurdle."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- In 20 minutes, implement prerequisite ordering with cycle detection; check isolated courses, independent choices, a chain, and a directed cycle.\n- In 10 minutes, write an independent result checker for vertex coverage and every prerequisite constraint. Accept different valid orders.\n- In 10 minutes, list the missing grouping and path-cost rules, and explain which algorithm decisions depend on each answer."
+   }
+  ]
  },
  {
   "id": "q-google-bbb8e925",
@@ -1616,10 +1723,12 @@
   "category": "Coding",
   "title": "Order-Preserving Two-Sequence Deduplication Topological Merge",
   "requirements": [
-   "Given two integer sequences (for example: seq1 = [1, 2, 15, 8], seq2 = [2, 4, 7, 8]), determine whether they can be merged into a single sequence with no duplicate numbers while preserving the relative order of numbers in each original sequence.",
-   "Under what conditions is the merged sequence unique? Which single line of code in the loop can be changed to determine uniqueness?",
-   "If multiple valid merges exist, how do you construct the lexicographically minimal sequence and modify the implementation?",
-   "Walk through the boundary example [[1, 2], [1, 2]] and how to avoid infinite loops."
+   "Input: two integer sequences (e.g. `1,2,15,8` and `2,4,7,8`).",
+   "Decide whether they can be combined into a single duplicate-free sequence preserving the relative order within each original sequence; numbers appearing in both appear once.",
+   "Clarify whether a number can repeat within one sequence and how many sequences may be given.",
+   "Follow-up: under what condition is the merged sequence unique, and what single line in the loop checks it? (Kahn queue never holds more than one node.)",
+   "Follow-up: produce the lexicographically smallest valid merge (swap FIFO queue for a min-heap).",
+   "Follow-up: walk through execution on `[[1, 2], [1, 2]]` verbally; generalize to k sequences."
   ],
   "leetcode_ref": null,
   "tags": [
@@ -1631,12 +1740,37 @@
    "merge",
    "duplicates",
    "relative-order",
-   "dynamic-programming"
+   "dynamic-programming",
+   "graph",
+   "heap",
+   "medium"
   ],
   "interview_date": "2026-11-11",
   "content_hash": "a996adc3bee11882b26db13968c8da052a16c147dc0069e3e3970e4c43ed4152",
   "status": "approved",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Input: two integer sequences.\n\nDecide whether they can be combined into a single sequence with no duplicate numbers that preserves the relative order of the numbers within each original sequence. Numbers that appear in both sequences appear once in the result."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\n1, 2, 15, 8\n2, 4, 7, 8\n```"
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- The prompt is brief; clarify whether a number can repeat within one sequence and how many sequences may be given.\n- An unconventional approach can take the interviewer time to follow — explain the model before coding."
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- Under what condition is the merged sequence unique, and what single line in your loop would you change to check it?\n- How do you produce the lexicographically smallest valid merged sequence? Modify the code.\n- Walk through your code's execution on `[[1, 2], [1, 2]]` verbally."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Model each sequence's adjacent pairs as directed edges and run Kahn's topological sort; a cycle means no valid merge.\n- Uniqueness: the order is unique exactly when the queue never holds more than one node.\n- Lexicographically smallest: swap the FIFO queue for a min-heap.\n- Generalize to k sequences and dry-run the `[[1, 2], [1, 2]]` case."
+   }
+  ]
  },
  {
   "id": "q-meta-002",
@@ -2413,7 +2547,7 @@
   ],
   "content_hash": "ca4d77d699f5879a",
   "status": "approved",
-  "source": "1point3acres",
+  "source": "crawl",
   "interview_date": "2026-10-18",
   "created_at": "2026-11-28T21:33:40",
   "freq": 2
@@ -2640,21 +2774,40 @@
   "category": "Coding",
   "title": "Mahjong Winning Hand Validation & Ready Tile Detection",
   "requirements": [
-   "Given a 14-tile hand representation, determine if it forms a valid winning Mahjong hand of 4 melds (triplets AAA or sequences ABC) and exactly 1 pair (DD).",
-   "Solve using backtracking / DFS with memoization over tile frequency state vectors in O(1) time under bounded tile domains.",
-   "Follow-up: Given a 13-tile hand, return all possible candidate tiles that would complete a winning hand (tenpai / waiting-tile determination)."
+   "Input: array of 14 integers representing tile values (clarify suit / range during the interview).",
+   "A winning hand is one pair (two identical tiles) plus four melds, each a triplet (3 identical tiles) or a run (3 consecutive ranks in the same suit). Output: boolean.",
+   "Minority variant specifies one pair plus two melds while retaining a 14-tile input (only eight tiles accounted for) — clarify the intended meld count and how the remaining six tiles are handled before coding.",
+   "The prompt is intentionally sparse: confirm whether honor tiles (winds/dragons) are included, whether flowers count, and whether the hand is multi-suit.",
+   "Follow-up: special hands such as seven pairs or thirteen orphans; also ready-tile (tenpai) detection from a 13-tile hand."
   ],
   "leetcode_ref": "LeetCode 842. Split Array into Fibonacci Sequence",
   "tags": [
    "#backtracking",
    "#dfs",
    "#game-theory",
-   "#google-top"
+   "#google-top",
+   "recursion",
+   "simulation",
+   "medium"
   ],
   "interview_date": "2026-10-09",
   "content_hash": "c3871dac0f1063b8",
   "status": "approved",
-  "freq": 3
+  "freq": 3,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Input: array of 14 integers representing tile values (clarify suit / range during the interview).\n- A winning hand consists of:\n  - One pair (two identical tiles), and\n  - Four melds, each either a triplet (3 identical tiles) or a run (3 consecutive ranks in the same suit).\n- Minority variant: one pair plus two melds with a 14-tile input accounts for only eight tiles — clarify the intended meld count and how the remaining six tiles should be handled before coding.\n- Output: boolean."
+   },
+   {
+    "heading": "Notes",
+    "body": "- Clarify the rules — the prompt is intentionally sparse. Confirm: honor tiles (winds/dragons) included? Flowers? Multi-suit?\n- Greedy + backtracking is standard: try every possible pair and remove it; on the remaining 12 tiles, repeatedly take the smallest remaining tile and try a triplet of it or a run starting at it; backtrack on failure.\n- For 14 tiles this runs in well under 1 ms; case analysis and clean recursion matter more than micro-optimizations.\n- The same algorithm extends to special hands (seven pairs / thirteen orphans) as a follow-up."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Practice the backtracking decomposer over tile counters; the canonical \"expression add operators\" recursion trains the same skeleton.\n- Keep a tile-frequency-map mental model — sorting makes runs across suits harder to reason about.\n- Pre-plan at least 3 rules-clarification questions before coding."
+   }
+  ]
  },
  {
   "id": "exp_55d2ff875273",
@@ -3200,7 +3353,7 @@
   ],
   "content_hash": "bb6164d7cbebaef0",
   "status": "approved",
-  "source": "1point3acres",
+  "source": "crawl",
   "interview_date": "2026-08-20",
   "created_at": "2026-11-28T21:33:40",
   "freq": 1
@@ -3378,7 +3531,7 @@
   ],
   "content_hash": "529c79e9873fed3f",
   "status": "approved",
-  "source": "1point3acres",
+  "source": "crawl",
   "interview_date": "2026-07-15",
   "created_at": "2026-11-28T21:33:40",
   "freq": 7
@@ -3623,7 +3776,7 @@
   ],
   "content_hash": "a7f71652224ee644",
   "status": "approved",
-  "source": "1point3acres",
+  "source": "crawl",
   "interview_date": "2026-05-29",
   "created_at": "2026-11-28T21:33:40",
   "freq": 1
@@ -8216,10 +8369,12 @@
   "category": "Coding",
   "title": "The Earliest Moment When Everyone Become Friends",
   "requirements": [
-   "Given timestamped friendship records, find the earliest time when everyone is connected in one group.",
-   "Follow-up: handle unfriending/removal of friendships, where union-find deletion is difficult and graph connectivity must be rechecked.",
-   "Follow-up in another report: guarantee the distance between any two people does not exceed k.",
-   "Also listed in a half-year Google coding LeetCode frequency summary (5 mention(s) in that summary)."
+   "Base: given N people and a chronological log of `(timestamp, person_a, person_b, friend)` events, return the earliest timestamp at which all N people are in one connected component. Union-find: process in order, stop at one component.",
+   "Example: N=3, events `[(1,A,B,friend), (5,B,C,friend)]` -> answer 5.",
+   "Follow-up 1: answer multiple queries \"are X and Y friends at time t?\". Friend-only: sort queries by time + incremental union-find. With unfriend: segment tree over edge-lifetime intervals + tree-walk with rollback union-find.",
+   "Follow-up 2: events can also be unfriend (fully dynamic connectivity). Genuinely hard (link-cut tree / Holm-Lichtenberg); in practice write brute-force rebuild per query and state where the optimal algorithm sits. Graph + BFS is accepted by some interviewers if the trade-off is called out.",
+   "Follow-up 3: after building the graph, return the largest hop count needed to reach a friend — clarify source, single-source eccentricity vs graph diameter, and which timeline snapshot; then BFS.",
+   "Follow-up 4 (bounded diameter): find a timestamp after which all users are connected and the maximum distance between any two users is at most k; then unfriend events are added and the all-connected timestamp is asked again."
   ],
   "leetcode_ref": "LeetCode 1101. The Earliest Moment When Everyone Become Friends",
   "tags": [
@@ -8227,13 +8382,32 @@
    "graph",
    "connectivity",
    "google-top",
-   "union find"
+   "union find",
+   "hard"
   ],
   "interview_date": null,
   "content_hash": "3b9a0199636eb7cdb6a86c762fda85adbcf4e178e616e03d492c0f2987216686",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 8
+  "freq": 8,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "### Base problem\nInput: list of N people and a chronological log; each entry is `(timestamp, person_a, person_b, action)` with action = friend.\n\nReturn the earliest timestamp at which all N people are in one connected component. Solve with union-find: process events in order, union the pair, stop when exactly one component remains.\n\n### Follow-up 1 (segment tree)\nAnswer multiple query timestamps: \"are X and Y friends at time t?\". With friend-only events, sorting queries by time plus incremental union-find suffices; once unfriend exists, build a segment tree over edge-lifetime intervals and process queries by tree-walk + rollback union-find.\n\n### Follow-up 2 (fully dynamic connectivity)\nEvents can also be unfriend. This is genuinely hard (link-cut tree / Holm-Lichtenberg). In practice, write a brute-force rebuild on each query and state where the optimal algorithm sits. A graph + BFS variant is accepted by some interviewers if you explicitly call out the trade-off.\n\n### Follow-up 3 (maximum friendship hops)\nAfter building the friendship graph, return the largest hop count needed to reach a friend. Clarify the source person, whether the metric is single-source eccentricity or graph-wide diameter, and which timeline snapshot to use. Expected direction: BFS over the materialized graph.\n\n### Follow-up 4 (bounded-diameter connectivity)\nLog lines like `timestamp, userA connects to userB`, plus total user count. Find a timestamp after which all users are connected and the maximum distance between any two users is at most k. The same round then adds `timestamp, userB unfriends userC` events and asks again for the all-connected timestamp."
+   },
+   {
+    "heading": "Examples",
+    "body": "- Base: N=3, events `[(1,A,B,friend), (5,B,C,friend)]` -> answer `5`.\n- Follow-up 1: after the above events, query `(0, A, C)` -> false, `(5, A, C)` -> true."
+   },
+   {
+    "heading": "Notes",
+    "body": "- The base problem looks innocent; the unfriending follow-up is the actual signal. \"Rebuild graph from scratch per query + BFS\" is a working answer if you articulate why the optimal algorithm is fully dynamic connectivity.\n- The follow-up interviewers fish for is a segment tree over the event timeline; have the offline algorithm ready.\n- Two families converge: (1) offline — sort events by time, union-find, snapshot connectivity at each query T; (2) online with unfriend — vanilla union-find cannot delete, so rebuild per query, use link-cut trees, or offline reverse-time processing (unfriends become adds in reverse). Clarify which is wanted.\n- Bounded diameter cannot be answered by union-find alone: it tells you when the graph connects, but diameter needs distances. Adding edges never increases distances, so the condition is monotone over an add-only log; unfriend breaks monotonicity — worth stating before coding."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Have weighted/path-compressed union-find ready and warm.\n- Practice the offline trick: segment tree over time intervals containing each edge, DFS the tree applying / rolling back unions.\n- Memorize the punchline: \"online deletion breaks union-find; offline is OK; for online you need Holm-Lichtenberg or link-cut tree (O(polylog n)).\""
+   }
+  ]
  },
  {
   "id": "q-google-crawl-002",
@@ -8533,20 +8707,55 @@
   "category": "Coding",
   "title": "Number of Islands",
   "requirements": [
-   "Listed in a half-year Google coding LeetCode frequency summary (7 mention(s) in that summary).",
-   "Solve the LeetCode problem as titled; the summary post gave no further specification."
+   "Binary grid; return the number of 4-connected islands of 1s (LC 200). DFS/BFS marking visited, or Union-Find — all accepted.",
+   "Example: `[[1,1,0,0],[1,1,0,0],[0,0,1,1],[0,0,1,1]]` -> 2.",
+   "Satellite-image variant: `\"X\"` is land, `\".\"` is water, and a coordinate `(r, c)` is also given — clarify what the coordinate is for before writing the traversal.",
+   "Confirm connectivity: some prompts use 8-connectivity instead of 4; edge cases include diagonal connectivity and a grid with no land.",
+   "Follow-up (streaming add-land): land cells arrive one at a time; report the island count after each addition. Example adds `[[0,0],[0,1],[1,1]]` -> counts `[1, 1, 1]`.",
+   "Follow-up (lakes): count inland lakes — a water region touching the grid border is not a lake."
   ],
   "leetcode_ref": "LeetCode 200. Number of Islands",
   "tags": [
    "leetcode",
    "frequency-summary",
-   "google-top"
+   "google-top",
+   "grid",
+   "dfs",
+   "bfs",
+   "union-find",
+   "medium"
   ],
   "interview_date": null,
   "content_hash": "7e9a9dc182ba55175500b32a7cdd52e45ff642e73ed04bfd431363047c059c16",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 3
+  "freq": 3,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Binary grid; return the number of 4-connected islands of `1`s.\n\nDFS or BFS marking visited; Union-Find equally valid.\n\nA satellite-image version frames the grid with `\"X\"` as land and `\".\"` as water, and also gives a coordinate `(r, c)`; part 1 is a BFS traversal of the connected regions."
+   },
+   {
+    "heading": "Examples",
+    "body": "- `[[1,1,0,0],[1,1,0,0],[0,0,1,1],[0,0,1,1]]` -> `2`.\n- Streaming: `[[0,0],[0,1],[1,1]]` adds -> counts `[1, 1, 1]` (each new cell attaches to the existing island)."
+   },
+   {
+    "heading": "Variants",
+    "body": "- A lightly modified island-counting variant appears in new-grad rounds; confirm connectivity and what counts as an island before coding.\n- Some prompts use 8-connectivity instead of 4."
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- The follow-up can arrive after a working BFS and explicitly require a Union-Find rewrite; retrofitting consumes the remaining time. Finish the static version quickly so the union-find follow-up has room.\n- Common edge cases: diagonal connectivity, grid with no land.\n- In the satellite-image version, clarify what the given `(r, c)` coordinate is used for before writing the traversal."
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- Streaming add-land: land cells arrive one at a time; report the island count after each addition.\n- Lakes: count the inland lakes."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Write both the static count and the streaming `addLand` version from memory in under 15 minutes total.\n- Be ready to switch between DFS / BFS / Union-Find on demand.\n- Practice the enclosed-water follow-up: a water region touching the grid border is not a lake."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-014",
@@ -8580,21 +8789,45 @@
   "category": "Coding",
   "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
   "requirements": [
-   "Given an integer array, you may replace at most one element with any other integer value.",
-   "Return the length of the longest non-decreasing subarray obtainable after at most one replacement."
+   "Input: integer array `nums`. You may change at most one element to any value.",
+   "Return the maximum length of a contiguous subarray that is non-decreasing (`nums[i] <= nums[i+1]` for every adjacent pair) after the change.",
+   "Variant: some rounds ask for a strictly increasing run and open with the no-replacement version before adding the one-replacement follow-up — clarify strict vs non-strict before coding.",
+   "Example: `nums = [1, 0, 3, 4, 5, 2, 3]` -> output 5 (change `nums[1]` from 0 to 1; `[1, 1, 3, 4, 5]` is non-decreasing).",
+   "Expect to compare complexity of several approaches; a brute-force first pass is usually followed by a request to optimize to linear."
   ],
   "leetcode_ref": "LeetCode 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element",
   "tags": [
    "array",
    "dynamic programming",
    "prefix suffix",
-   "google-top"
+   "google-top",
+   "dp",
+   "two-pointer",
+   "medium"
   ],
   "interview_date": "2026-09-01",
   "content_hash": "3e8b2e38a3bcbd6111f2be302c9f3022ba7f817b9dfc8601bbcbb8317c114583",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Input: an integer array `nums`.\n- You may change at most one element to any value.\n- Return the maximum length of a contiguous subarray that is non-decreasing (`nums[i] <= nums[i + 1]` for every adjacent pair inside it) after the change.\n- Variant: other rounds ask for a strictly increasing run and open with the no-replacement version (longest increasing subarray) before adding the one-replacement follow-up — clarify strict vs non-strict before coding.\n- Expect to discuss and compare the complexity of several approaches; a brute-force first pass is usually followed by a request to optimize."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\nnums = [1, 0, 3, 4, 5, 2, 3]\nOutput: 5\nChange nums[1] from 0 to 1 -> [1, 1, 3, 4, 5, 2, 3]\n[1, 1, 3, 4, 5] is a non-decreasing subarray of length 5.\n```"
+   },
+   {
+    "heading": "Notes",
+    "body": "- The problem is short, so interviewers expect the linear approach to arrive quickly; writing a slow version first leaves little time for anything else.\n- Edge cases: arrays of length 0-2, replaced element at the first or last position of the run, and whether the replaced value must fit between both neighbors or only one."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Write the plain longest-run scan, then extend it with left-run / right-run arrays (or a two-state DP: \"no change used\" / \"change used\").\n- Test the bridge case: joining the run ending at i-1 with the run starting at i+1 is valid only when `nums[i-1] <= nums[i+1]`; in the strict variant there must be room for a value strictly between the neighbors (`nums[i+1] - nums[i-1] >= 2` for integers). Otherwise the change only extends one side by one.\n- Repeat with the strict-increasing variant to make sure comparisons flip correctly."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-016",
@@ -9648,22 +9881,42 @@
   "category": "Coding",
   "title": "Sliding Window Duplicate Check with Read-Heavy Optimization",
   "requirements": [
-   "Multi-stage problem starting from set-based deduplication and progressing to a sliding-window duplicate check.",
-   "Follow-up: optimize for a read-heavy, write-light workload.",
-   "Follow-up requirements: constant-time query, linear-time update, and linear-space storage."
+   "Base: given an array and a range [l, r], determine whether the elements in that range are all unique.",
+   "Stage 1: duplicate detection with a set. Stage 2: sliding-window duplicate checking.",
+   "Stage 3: many queries over different ranges with a read-heavy, write-light workload — target O(1) per query after linear-time preprocessing, linear space (one version also requires linear-time updates).",
+   "Clarify whether the array can change between queries and whether ranges are inclusive; complexity targets are stated explicitly, so the round is judged on hitting them."
   ],
   "leetcode_ref": null,
   "tags": [
    "sliding window",
    "hash set",
    "deduplication",
-   "optimization"
+   "optimization",
+   "array",
+   "sliding-window",
+   "hashmap",
+   "prefix-sum",
+   "medium"
   ],
   "interview_date": "2026-09-05",
   "content_hash": "1a6e3313de3f14e8c6fa9b2f7df0fd9ff9499f5c6d5f815efd4f422b336c24de",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Base: given an array and a range `[l, r]`, determine whether the elements in that range are all unique.\n- The problem is staged:\n  - Easy: duplicate detection with a set.\n  - Sliding-window duplicate checking.\n  - Many queries over different ranges: optimize for a read-heavy, write-light workload.\n- Target for the final stage: O(1) per query, preprocessing (and updates, in one version) in linear time, linear space."
+   },
+   {
+    "heading": "Notes",
+    "body": "- The interviewer states the complexity targets explicitly, so the round is judged on hitting them, not on a working brute force.\n- Clarify whether the array can change between queries (one version mentions linear-time updates) and whether ranges are inclusive."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Precompute, for each index i, the previous index holding the same value (`prev[i]`) with a single hashmap pass.\n- Turn that into an O(1) query: a range `[l, r]` is duplicate-free exactly when every `prev[j] < l` for j in the range — precompute a running \"furthest start that keeps [start, j] unique\" array so each query is one comparison.\n- Explain the cost of an update to one element (which prev entries change) and why it stays linear."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-061",
@@ -11610,20 +11863,38 @@
   "category": "Coding",
   "title": "Longest Duplicate Substring",
   "requirements": [
-   "LeetCode 1044 referenced by homophone in the post",
-   "Short statement, but implementing the optimal solution is hard"
+   "Given a string, return the longest substring that occurs at least twice; occurrences may overlap.",
+   "Return an empty string if no substring repeats.",
+   "Example: `\"banana\"` -> `\"ana\"`; `\"abcd\"` -> `\"\"`.",
+   "The statement is short but the optimal solution is hard to implement under time pressure — settle target complexity and the full plan before coding; an O(n^2) baseline alone may not pass."
   ],
   "leetcode_ref": "LeetCode 1044. Longest Duplicate Substring",
   "tags": [
    "binary search",
    "rolling hash",
-   "string"
+   "string",
+   "binary-search",
+   "hard"
   ],
   "interview_date": null,
   "content_hash": "2ad05a6116264703994c68949bcf59266df194638380881f6dacc18651c44e68",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Given a string, return the longest substring that occurs at least twice (occurrences may overlap); return an empty string if none exists."
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- The statement is very short, which makes the problem look easy; implementation of the optimal approach is far harder than it first appears.\n- Starting directly on implementation can leave only an O(n^2) solution by the end of the round. Settle on the target complexity and the full plan before writing code."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Solve LC 1044 end to end under a 45-minute timer, writing the O(n^2) baseline first and then the optimal version.\n- Explain out loud why the baseline is too slow for the stated input size and why binary search on length is valid (the monotonicity argument).\n- Implement the rolling-hash window check on its own first, including the modular arithmetic for removing the outgoing character, and test it on `\"banana\"` (answer `\"ana\"`) and `\"abcd\"` (answer `\"\"`)."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-150",
@@ -13105,21 +13376,51 @@
   "category": "Coding",
   "title": "Top-K Frequent IPs in a GB-Scale File",
   "requirements": [
-   "Given a GB-scale file listing IPs, output the top-k most frequent IPs",
-   "Compute exact time and space complexity"
+   "Input: an integer array or a log/chat stream where each line ties a key (user id / IP / word) to an event.",
+   "Return the K keys with the highest count; ordering within the K is typically unspecified, ties allowed.",
+   "Discuss whether runtime can beat O(N log N) and walk through the classical approaches: quickselect on (key, count) pairs (average O(n)), min-heap of size K over the count map (O(n log K)), bucket sort on counts (O(n) with extra space); full sort is the O(n log n) baseline. Be ready to write pseudo-code for at least two.",
+   "Example: chatLog = [\"A says hi\", \"B says hi\", \"A says bye\", \"C says hi\", \"A says yo\"], k=2 -> counts A=3, B=1, C=1 -> output [A, B] or [A, C].",
+   "Follow-up (very large file): streaming — accumulate counts incrementally, then run the heap; a gigabyte-scale IP list variant explicitly requires exact time and space complexity analysis.",
+   "Follow-up (space): when the full count map is too large, external sort by key, then linear scan for counts, then top-K.",
+   "Follow-up (distributed): partition by hash of key, local top-K (or full map) per shard, then merge into global top-K; count-min sketch acceptable as approximate."
   ],
   "leetcode_ref": null,
   "tags": [
    "hash map",
    "heap",
    "top k",
-   "large file"
+   "large file",
+   "hashmap",
+   "scaling",
+   "medium"
   ],
   "interview_date": null,
   "content_hash": "59f813e915b58812137c3e6a7a360b09f7ddcd161fe4d027d1779336cacbbb0b",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Input: either an integer array or a log/chat stream where each line ties a key (user id / IP / word) to an event.\n- Return: the K keys with the highest count; ordering within the K is typically unspecified.\n- Discuss whether the runtime can beat O(N log N), then walk through the classical approaches and pick one:\n  - Quickselect on (key, count) pairs — average O(n).\n  - Min-heap of size K over the count map — O(n log K).\n  - Bucket sort on counts (index by frequency) — O(n) with extra space; a full sort of the counts is the O(n log n) baseline.\n- Be ready to write pseudo-code for at least two; one candidate was explicitly asked to walk through all three."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\nInput:  chatLog = [\"A says hi\", \"B says hi\", \"A says bye\", \"C says hi\", \"A says yo\"], k=2\nCounts: A=3, B=1, C=1\nOutput: [A, B]  // or [A, C] — ties allowed\n```"
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- Very large file: streaming — accumulate counts incrementally, then run the heap.\n- Space optimization: when the full count map is too large, use external sort by key, then linear scan for counts, then top-K.\n- Distributed: partition by hash of key, run local top-K (or full map) per shard, then merge into global top-K (count-min sketch acceptable as approximate)."
+   },
+   {
+    "heading": "Notes",
+    "body": "- The interviewer typically wants a discussion of the three implementations + complexity trade-off, not just one working solution.\n- For the distributed follow-up, mentioning count-min sketch and topK per shard -> global merge got positive feedback.\n- The same family surfaces as \"Top-K IPs\", \"Top-K chatters\", and \"Top-K words\"; the technique is interchangeable.\n- A recent variant uses a gigabyte-scale IP list and explicitly requires exact time and space complexity analysis."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Practice writing quickselect with the partition step (and explain how to recover from a bad pivot).\n- Be able to state amortized vs worst-case time for each approach.\n- Have a one-line answer for streaming: \"hashmap counts + heap of size K maintained online\".\n- Drill the distributed answer once: per-shard top-K, then K-way merge of the partial heaps."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-217",
@@ -13483,21 +13784,45 @@
   "category": "Coding",
   "title": "Autocomplete: Return Words Matching a Prefix Using a Trie",
   "requirements": [
-   "Given an array of word strings, build a trie",
-   "Given a few input letters, return all words that start with that prefix, like Google Search autocomplete"
+   "Build a trie from a dictionary / array of words (LC 208 + 1268).",
+   "Support `searchPrefix(prefix) -> list[str]`: return all words starting with the query prefix, lexicographically sorted unless ranking is specified.",
+   "Example: dict [\"apple\", \"app\", \"apricot\", \"banana\"], prefix \"ap\" -> [\"app\", \"apple\", \"apricot\"].",
+   "Clarify whether \"a few letters\" / \"substring\" truly means arbitrary substring search or the standard prefix/autocomplete contract.",
+   "Follow-ups: deletion, fuzzy match (one-character edit), autocompletion ranking by frequency, returning only the best K completions, and 3 suggestions per prefix length."
   ],
-  "leetcode_ref": null,
+  "leetcode_ref": "LeetCode 208. Implement Trie (Prefix Tree) + LeetCode 1268. Search Suggestions System",
   "tags": [
    "trie",
    "autocomplete",
    "prefix search",
-   "strings"
+   "strings",
+   "tree",
+   "dfs",
+   "medium"
   ],
   "interview_date": null,
   "content_hash": "aeeab08007597f77d26a23be287d416016daae3d1538a868529ce4da710ae7f7",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 6
+  "freq": 6,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Build a trie from a dictionary / array of words.\n- Support `searchPrefix(prefix) -> list[str]`: return all words that start with the query prefix, lexicographically sorted unless ranking is specified.\n- Some interviewers phrase the query as \"a few letters\" or \"substring\"; clarify whether they truly mean arbitrary substring search or the standard prefix/autocomplete contract before coding.\n- Common follow-ups: deletion, fuzzy match (one-character edit), autocompletion ranking by frequency, and returning only the best K completions."
+   },
+   {
+    "heading": "Examples",
+    "body": "- Dict `[\"apple\",\"app\",\"apricot\",\"banana\"]`, prefix `\"ap\"` -> `[\"app\",\"apple\",\"apricot\"]`."
+   },
+   {
+    "heading": "Notes",
+    "body": "- Standard implementation: each trie node has a children map and an `is_end` flag.\n- Two collection patterns at the prefix: (a) DFS from the prefix node and collect all word-end nodes, (b) store the top-K candidates at every node during insert (preferred for autocomplete).\n- The standard sorted-suggestions follow-up wants 3 suggestions per prefix-length — handle with sorted children or per-node sorted lists."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Write the trie class from memory in under 12 minutes.\n- Drill the DFS-collect and the sorted-per-node variants; know which is faster in which scenario.\n- For frequency-ranking, practice the design-autocomplete variant (per-node top-K updated on insert) as a stretch goal."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-234",
@@ -18869,20 +19194,44 @@
   "category": "Coding",
   "title": "Largest Group of Two-Digit Numbers Sharing a Common Digit",
   "requirements": [
-   "An array consists of N two-digit numbers; a group can be chosen only if all numbers in it share at least one digit, e.g. 52, 25, 55 can be chosen together (digit 5) but 11, 52, 34 cannot",
-   "Return the maximum number of array elements that can be chosen together"
+   "Input: integer array (length <= 100), each value a two-digit number (10-99).",
+   "A group is valid only if some digit d in 0-9 appears in every number in the group.",
+   "Return the maximum group size.",
+   "Example: `[52, 25, 55, 11, 34]` -> `[52, 25, 55]` all contain digit 5 -> output 3.",
+   "Example: `[11, 21, 31, 41, 16, 17, 18, 34, 57]` -> seven numbers contain digit 1 -> output 7.",
+   "Do not union transitively: `[12, 23, 34]` is connected through shared digits but no digit is common to all three, so the answer is 2, not 3."
   ],
   "leetcode_ref": null,
   "tags": [
    "array",
    "digits",
-   "oa"
+   "oa",
+   "hashmap",
+   "easy"
   ],
   "interview_date": "2025-12-02",
   "content_hash": "b90dd98948d83debf0986081b2023aa1cdf88b2bb6778eb0365337421ff9b4b2",
   "status": "approved",
   "source": "crawl-2026-12-26",
-  "freq": 1
+  "freq": 1,
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Input: an integer array (length <= 100), each value is a two-digit number (10-99).\n- A group is valid only if there exists at least one digit `d` in {0..9} that appears in every number in the group.\n- Return: the maximum group size."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\nInput:  [52, 25, 55, 11, 34]\nGroup:  [52, 25, 55] all contain digit 5 -> size 3\nOutput: 3\n\nInput:  [11, 21, 31, 41, 16, 17, 18, 34, 57]\nGroup:  [11, 21, 31, 41, 16, 17, 18] all contain digit 1 -> size 7\nOutput: 7\n```"
+   },
+   {
+    "heading": "Notes",
+    "body": "- Each number has at most two distinct digits, so there are only 10 candidate digits to enumerate. A repeated-digit number (e.g. 55) still has one distinct digit.\n- Standard pattern: for each digit d in 0-9, count the numbers containing d; the answer is the largest count — O(10N).\n- Do not union numbers transitively (union-find over shared digits): `[12, 23, 34]` is connected through shared digits, but no digit is common to all three, so the answer is 2, not 3. On the second example, union-find would wrongly merge 34 (via 31) and 57 (via 17) and return 9."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- For each digit d in 0-9, count how many input numbers contain d; return the maximum count.\n- Practice writing it cleanly in 5 minutes — this is the easier of the two OA problems, so save time for the coin board."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-287",
@@ -20459,6 +20808,140 @@
   "source": "crawl-2026-12-26",
   "interview_date": "2026-12-26",
   "created_at": "2026-12-26T23:45:31",
+  "freq": 1
+ },
+ {
+  "id": "q-google-oa-collect-coins-1d-board",
+  "company": "google",
+  "role": "Software Engineer",
+  "level": null,
+  "category": "Coding",
+  "title": "OA: Collect Coins on 1D Board",
+  "requirements": [
+   "Input: a single string of `.`, `T`, `C` (length <= 100): empty cells, player tokens, coins.",
+   "Each turn, pick any token `T` and move it exactly 3 positions to the right (direction fixed, never left); each token can move any number of times.",
+   "A coin is collected when a token lands exactly on its cell (passing through does not collect); each coin can be collected only once.",
+   "A token cannot move onto a cell already occupied by another token (collisions are illegal).",
+   "Output: the maximum number of coins collectable over any sequence of legal moves.",
+   "Example: `T..C..C..` -> token moves +3 onto the first coin, +3 onto the second -> output 2."
+  ],
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Input: a single string of `.`, `T`, `C` (length <= 100).\n- Each turn: pick any `T` and move it exactly 3 positions to the right.\n- Direction is fixed (only right, never left); each token can move any number of times.\n- A coin `C` is collected when a token lands on that cell (passing through does not collect); each coin can be collected only once.\n- A token cannot move onto a cell already occupied by another token (collisions are illegal).\n- Output: the maximum number of coins collectable over any sequence of legal moves."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\nInput:  T..C..C..\nMoves:  T moves +3 -> ...T..C..  (lands on the first C and collects it)\n        T moves +3 -> ......T..  (lands on the second C and collects it)\nOutput: 2\n```"
+   },
+   {
+    "heading": "Notes",
+    "body": "- Tokens sharing a residue class mod 3 with a coin's position (and starting to its left) are the candidates for collecting it; multiple tokens can compete for the same coin.\n- Under the rules as stated, tokens in one residue class cannot pass each other, but the rightmost token can always advance first, so every coin with a same-residue token somewhere to its left is collectible: answer = number of `C` at index i with some `T` at j < i, `j % 3 == i % 3`. O(N) time. Because this makes the problem simple, confirm whether the real prompt adds a constraint (e.g. a move budget) before settling.\n- Only 2 basic test cases are shown and there are no hidden tests, so add your own: multiple tokens on the same residue class, blocked passages, tokens behind another token."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Group cells by `index % 3`; within each group, scan left-to-right and assign coins to the nearest earlier token, respecting the no-overlap constraint.\n- Greedy assignment per residue class works because moves are independent across classes.\n- Practice with: tokens trapped behind another token, all coins on the same residue, no tokens at all."
+   }
+  ],
+  "leetcode_ref": null,
+  "tags": [
+   "array",
+   "greedy",
+   "simulation",
+   "medium",
+   "oa"
+  ],
+  "interview_date": null,
+  "status": "approved",
+  "freq": 3
+ },
+ {
+  "id": "q-google-streaming-points-k-within-distance",
+  "company": "google",
+  "role": "Software Engineer",
+  "level": null,
+  "category": "Coding",
+  "title": "Streaming Points: Emit K Within Distance",
+  "requirements": [
+   "Input is a continuous stream of floating-point positions; maintain all active points not yet emitted.",
+   "When a qualifying group of 3 points exists under the distance threshold, output those 3 points and remove them from the active set.",
+   "Follow-up: support K points instead of exactly 3.",
+   "Clarify the predicate: on a line, \"all selected points fit inside an interval of length d\" and \"every pair is within d\" are the same (max - min <= d); the interviewer phrased it as every pair within the threshold.",
+   "Trap: anchoring the window at the new point x and only searching [x, x + d] misses groups lying in [x - d, x + d]; neighbors on both sides must be considered. Confirm the predicate with a tiny numeric example before coding."
+  ],
+  "sections": [
+   {
+    "heading": "Requirements",
+    "body": "- Input is a continuous stream of floating-point positions.\n- Maintain all active points not yet emitted.\n- When a qualifying group of 3 points exists under the given distance threshold, output those 3 points and remove them from the active set.\n- Follow-up: support K points instead of exactly 3.\n\nThe critical clarification is how the window is scoped around each incoming point x:\n\n- On a line, \"all selected points fit inside an interval of length d\" and \"every pair is within d\" are the same predicate (`max - min <= d`); the interviewer phrased it as every pair being within the threshold.\n- The trap is anchoring the window at the new point and only searching `[x, x + d]`. A qualifying group containing x can lie anywhere in `[x - d, x + d]`, so neighbors on both sides must be considered."
+   },
+   {
+    "heading": "Notes",
+    "body": "- A balanced ordered set / TreeSet-style structure is a natural fit because each new point only needs nearby neighbors.\n- Skeleton: any newly qualifying group must contain the new point (otherwise it would have been emitted earlier). Insert x, take the sorted neighbors in `[x - d, x + d]`, and slide a window of K consecutive points that includes x; emit and remove the first window with `last - first <= d`. O(log n + K) per insertion.\n- Be careful with floating-point comparison and epsilon policy.\n- Confirm the predicate with a tiny numeric example before coding."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Practice range queries over sorted points with insertion and deletion.\n- Write the K-generalization in words before coding: identify the local candidate window, test the predicate, then remove exactly the emitted points.\n- Rehearse explaining float comparison, tie-breaking, and what to do when multiple groups qualify."
+   }
+  ],
+  "leetcode_ref": null,
+  "tags": [
+   "data-structure",
+   "sorting",
+   "sliding-window",
+   "medium",
+   "ambiguous-spec"
+  ],
+  "interview_date": null,
+  "status": "approved",
+  "freq": 1
+ },
+ {
+  "id": "q-google-swipe-keyboard-word-detection-trie",
+  "company": "google",
+  "role": "Software Engineer",
+  "level": null,
+  "category": "Coding",
+  "title": "Swipe-Keyboard Word Detection",
+  "requirements": [
+   "Context: a phone keyboard's swipe (glide) input; the finger's path produces a string of letters it passed over, including extra letters between the intended ones.",
+   "Input: the swiped string and a word list. Return the words from the list that can be read from the swiped string. The interviewer opens with a phone demo and no formal I/O — pin down the input format yourself.",
+   "Example: `str = \"cxsasert\"`, `word_list = [\"cat\", \"sat\", \"you\", \"insert\"]` -> finds \"cat\" and \"sat\".",
+   "Approach: build a trie, then Word Search II-style DFS where each character is either matched against a trie child or skipped as a passed-over letter.",
+   "Doubled letters: matching \"gokgle\" -> \"google\" needs one swiped character to be reused; clarify how doubled letters appear in the swipe before claiming the skip logic handles it.",
+   "Deduplicate words reachable via multiple skip paths (e.g. with a set), and keep result collection thread-safe — return the list rather than storing it in an instance field."
+  ],
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "Context: a phone keyboard's swipe (glide) input. The finger's path produces a string of letters it passed over, including extra letters between the intended ones.\n\nInput: the swiped string and a word list. Return the words from the list that can be read from the swiped string.\n\nThe interviewer opens with a phone demo and no formal I/O; you must pin down the input format yourself."
+   },
+   {
+    "heading": "Examples",
+    "body": "```\nstr = \"cxsasert\"\nword_list = [\"cat\", \"sat\", \"you\", \"insert\"]\n-> finds \"cat\" and \"sat\"\n```"
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- Storing results in an instance field like `self.found_words` is unsafe under concurrent calls; return the result list from the function instead.\n- Dry-run `\"gokgle\" -> \"google\"` before claiming the skip logic handles it: with only take/skip it fails at the second o. Clarify how doubled letters appear in the swipe.\n- The same word can be reached through different skip paths and appear more than once — deduplicate (e.g., with a set).\n- The interviewer is highly conversational and asks for reasoning every few lines, which eats into coding time; the planned follow-up may end up being discussed verbally only.\n- Needing hints on the core skip logic is costly in hiring-committee review."
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- How would `\"gokgle\"` map to `\"google\"`?\n- Thread safety of the result container.\n- Duplicate results from multiple skip paths."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Implement LC 212 (Word Search II) trie + DFS from scratch until it's automatic.\n- Write the two-branch (take / skip) DFS over (trie node, string index) and dry-run `\"cxsasert\"`.\n- Add memoization on (node, index) and discuss how it limits duplicate paths and blow-up."
+   }
+  ],
+  "leetcode_ref": null,
+  "tags": [
+   "trie",
+   "dfs",
+   "backtracking",
+   "string",
+   "medium"
+  ],
+  "interview_date": null,
+  "status": "approved",
   "freq": 1
  }
 ]
