@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Search, ChevronDown, ChevronUp, ExternalLink, Flame, X } from 'lucide-react';
 import { QuestionItem } from '@/types';
 import { formatCompanyLabel } from '@/lib/questions-format';
+import QuestionSections from '@/components/QuestionSections';
 
 interface Props {
   questions: QuestionItem[];
@@ -287,13 +288,19 @@ export default function QuestionBrowser({
                   </div>
 
                   {isOpen && (
-                    <div className="px-4 pb-4 pt-2 border-t border-slate-100 bg-slate-50/70 space-y-2">
-                      <div className="text-xs font-semibold text-slate-600">题目要求 / Requirements</div>
-                      <ol className="list-decimal list-inside space-y-1.5 text-sm text-slate-800 leading-relaxed">
-                        {(item.requirements || []).map((req, idx) => (
-                          <li key={idx}>{req}</li>
-                        ))}
-                      </ol>
+                    <div className="px-4 pb-4 pt-3 border-t border-slate-100 bg-slate-50/70 space-y-3">
+                      {item.sections && item.sections.length > 0 ? (
+                        <QuestionSections sections={item.sections} compact />
+                      ) : (
+                        <>
+                          <div className="text-xs font-semibold text-slate-600">题目要求 / Requirements</div>
+                          <ol className="list-decimal list-inside space-y-1.5 text-sm text-slate-800 leading-relaxed">
+                            {(item.requirements || []).map((req, idx) => (
+                              <li key={idx}>{req}</li>
+                            ))}
+                          </ol>
+                        </>
+                      )}
                       <div className="pt-2 flex items-center justify-between text-xs text-slate-500">
                         <span>{item.role}</span>
                         <Link

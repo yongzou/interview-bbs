@@ -8271,7 +8271,33 @@
   "content_hash": "9a5219b21fb688b54270b329428669d16a265e28120c021ad88b7d0aff452601",
   "status": "approved",
   "source": "crawl-2026-12-25",
-  "freq": 15
+  "freq": 15,
+  "sections": [
+   {
+    "heading": "Problem",
+    "body": "The base task in every variant: given a list of intervals (start, end) — or pickup/return pairs, meeting time pairs, server job runs — answer one or more of:\n\n- **Min rooms / cars / servers needed** to honor all intervals concurrently (the canonical min-meeting-rooms problem).\n- **Assignment**: which interval goes to which room/car, so the caller can use the rental record.\n- **Single-interval overlap test** between two intervals."
+   },
+   {
+    "heading": "Examples",
+    "body": "- Canonical min-meeting-rooms example: `[[0,30],[5,10],[15,20]] -> 2`.\n- On-call consolidation: `A[10,50], B[20,60], C[30,40], D[30,40] -> [10,20]: A, [20,30]: A,B, [30,40]: A,B,C,D, [40,50]: A,B, [50,60]: B`.\n- Single-interval overlap: `intervalsOverlap([1,5],[4,7]) -> true`.\n- Long-running job: a 36-hour daily job is impossible under the truncate rule; reserve a separate server."
+   },
+   {
+    "heading": "Variants",
+    "body": "### Parking-lot capacity\nArrival and departure intervals represent cars occupying a parking lot. Compute the peak simultaneous occupancy using the same interval-overlap model.\n\n### Cyclic time (24h wrap)\nIntervals wrap around midnight; if an interval ends after the day boundary, it carries into the next day.\n\nFollow-up: \"if N is huge, how do you optimize?\" — expect a sweep-line discussion.\n\n### Daily-recurring server jobs\nSame set of jobs runs every day. If a job can't finish in one day, truncate at midnight and resume next day. A server can run multiple identical jobs that overlap on the same machine; different jobs need separate servers.\n\nFollow-up: a single job that runs many days needs its own dedicated server.\n\n### On-call rotation consolidation\nInput: on-call rotations {name, start, end} using half-open intervals. Output maximal contiguous segments during which the active on-call set does not change; omit gaps with nobody on call. Segments are sorted by start, and names in each segment are the active set for that time range.\n\nMetadata variant: each duty record includes employee ID, employee name, start time, and end time. Return the employee count and identifying information for each time segment.\n\n### Gate entry / exit with priority rules\nArray of (timestamp, action) where action is enter or exit; each index is a different person. Return for each person what time they actually enter/exit, applying tie-break rules:\n\n- If the prior tick had an enter, enter wins on a tie.\n- If the prior tick had an exit, exit wins on a tie.\n- If the prior tick had no activity, exit wins.\n- Within the winning class, lower index wins.\n\n### Google Calendar free-time intersection\nInput: requested attendees plus each person's busy calendar intervals. Return every time range where all requested attendees are free.\n\n### Car-rental assignment\nInput: rental orders containing an order ID, pickup time, and return time. Assign every order to a car so that no assigned intervals overlap, minimize the number of cars, and return each car's complete order list. Model each car explicitly with its own rental record.\n\nA current output variant instead returns a dictionary from each reservation ID to its assigned car ID; the follow-up asks for the final fleet size. A return at time t and another pickup at time t may reuse the same car.\n\nFollow-up: if the fleet is capped at K cars and all requests cannot be served, define how the allocator detects and handles the failure.\n\n### Exact-concurrency intervals\nCompute the maximum number of simultaneously active meetings. Given a target concurrency X, also return every maximal time range during which exactly X meetings are active. Define the event ordering when one meeting starts at the same timestamp another ends; this choice controls whether a zero-width overlap is counted.\n\n### Maximum-profit job scheduling\nEach job has startTime, endTime, and profit. Choose a set of non-overlapping jobs maximizing total profit (LC 1235). Asked as the first question of an L4 onsite round.\n\n### CPU task completion time\nInput: an array of scheduled task start times (e.g. {1, 4, 6}), a per-task CPU execution time, and the maximum number of CPUs that can run in parallel. Return the time at which the last task finishes. A task that arrives when every CPU is busy has to wait for the earliest CPU to free up. Asked as an L4 onsite coding round.\n\n### Meeting Rooms III-style variant\nAn L5 onsite coding round used a modified \"Meeting Rooms III\" (room assignment with delayed meetings) prompt; confirm the exact allocation and delay rules before coding."
+   },
+   {
+    "heading": "Pitfalls",
+    "body": "- Asked in Round 1 coding, Round 2 onsite coding, phone screen, and as a warm-up in the FDE loop. Almost every other coding loop contains some flavor of this family.\n- Interviewers commonly chain two follow-ups: (1) reconstruct the assignment, (2) scale out to many shards / regions.\n- For \"distributed across shards\", expect open-ended discussion: per-shard sweep, cross-shard merge, reconciliation; the interviewer often acknowledges the question is intentionally vague.\n- The on-call metadata variant includes detailed complexity follow-ups: account for heap operations, stored employee information, and output size separately, and explain each symbol in the complexity expression.\n- Solving the problem is not always enough: an L5 candidate who felt every onsite problem was solved, including the Meeting Rooms III-style round, still received \"mixed\" overall feedback."
+   },
+   {
+    "heading": "Follow-ups",
+    "body": "- Reconstruct which room / car / server each interval was assigned to.\n- Scale out to many shards / regions.\n- If N is huge, how do you optimize?\n- Fleet capped at K."
+   },
+   {
+    "heading": "Preparation",
+    "body": "- Drill three solutions cold: sweep-line / prefix delta, min-heap on end time, sort + greedy room assignment.\n- Be ready to convert between the three when interviewers add follow-ups (\"give me the assignment\", \"now handle cyclic days\").\n- Prepare a 1-minute pitch on map-reduce style sharding (per-shard intervals -> merged timeline -> global max).\n- Simulate the CPU-pool variant by hand: a min-heap of CPU free times, with each task starting at max(arrival, earliest free time)."
+   }
+  ]
  },
  {
   "id": "q-google-crawl-003",

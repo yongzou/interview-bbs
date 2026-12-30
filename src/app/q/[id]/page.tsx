@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft, Flame } from 'lucide-react';
 import { getAllQuestions, getQuestionById } from '@/lib/questions';
 import { formatCompanyLabel } from '@/lib/questions-format';
+import QuestionSections from '@/components/QuestionSections';
 
 export function generateStaticParams() {
   return getAllQuestions().map((q) => ({ id: q.id }));
@@ -73,16 +74,20 @@ export default function QuestionDetailPage({ params }: { params: { id: string } 
 
           <h1 className="text-2xl font-bold text-slate-900 leading-snug">{item.title}</h1>
 
-          <section className="space-y-3 pt-2 border-t border-slate-100">
-            <h2 className="text-sm font-semibold text-slate-700 uppercase tracking-wide">
-              Requirements
-            </h2>
-            <ol className="list-decimal list-inside space-y-2.5 text-base text-slate-800 leading-relaxed">
-              {(item.requirements || []).map((req, idx) => (
-                <li key={idx}>{req}</li>
-              ))}
-            </ol>
-          </section>
+          {item.sections && item.sections.length > 0 ? (
+            <QuestionSections sections={item.sections} />
+          ) : (
+            <section className="space-y-3 pt-2 border-t border-slate-100">
+              <h2 className="text-sm font-semibold text-slate-700 uppercase tracking-wide">
+                Requirements
+              </h2>
+              <ol className="list-decimal list-inside space-y-2.5 text-base text-slate-800 leading-relaxed">
+                {(item.requirements || []).map((req, idx) => (
+                  <li key={idx}>{req}</li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {(item.tags || []).length > 0 && (
             <section className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">

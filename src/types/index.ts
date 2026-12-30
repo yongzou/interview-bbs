@@ -1,5 +1,10 @@
 export type QuestionCategory = 'Coding' | 'System Design' | 'ML Architecture' | 'Mobile System Design' | 'Behavioral';
 
+export interface QuestionSection {
+  heading: string;
+  body: string;
+}
+
 export interface QuestionItem {
   id: string;
   company: string;
@@ -8,6 +13,7 @@ export interface QuestionItem {
   category: QuestionCategory;
   title: string;
   requirements: string[]; // 题设与递进要求 1, 2, 3...
+  sections?: QuestionSection[] | null;
   leetcode_ref?: string | null;
   tags: string[];
   content_hash: string;
