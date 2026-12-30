@@ -1,8 +1,16 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { AUTH_COOKIE_NAME, isValidAuthCookie } from '@/lib/auth';
+import { AUTH_COOKIE_NAME, verifySessionToken } from '@/lib/auth';
 
-const PUBLIC_PATHS = ['/login', '/api/auth/login', '/api/auth/logout'];
+const PUBLIC_PATHS = [
+  '/login',
+  '/register',
+  '/admin',
+  '/api/auth/login',
+  '/api/auth/register',
+  '/api/auth/logout',
+  '/api/admin/login',
+];
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -16,16 +24,21 @@ export async function middleware(request: NextRequest) {
   }
 
   const cookie = request.cookies.get(AUTH_COOKIE_NAME)?.value;
-  const authed = await isValidAuthCookie(cookie);
-  if (authed) {
+  const session = await verifySessionToken(cookie);
+
+  if (pathname.startsWith('/api/admin/')) {
+    if (!session || session.role !== 'admin') {
+      return NextResponse.json({ error: 'Admin authentication required' }, { status: 401 });
+    }
+    return NextResponse.next();
+  }
+
+  if (session) {
     return NextResponse.next();
   }
 
   if (pathname.startsWith('/api/')) {
-    return NextResponse.json(
-      { error: 'Authentication required' },
-      { status: 401 }
-    );
+    return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
   }
 
   const loginUrl = request.nextUrl.clone();
