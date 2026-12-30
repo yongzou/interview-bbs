@@ -6,11 +6,17 @@ const PUBLIC_PATHS = [
   '/login',
   '/register',
   '/admin',
+  '/robots.txt',
   '/api/auth/login',
   '/api/auth/register',
   '/api/auth/logout',
   '/api/admin/login',
 ];
+
+function withNoIndex(res: NextResponse): NextResponse {
+  res.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  return res;
+}
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -20,7 +26,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/_next/') ||
     pathname === '/favicon.ico'
   ) {
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   const cookie = request.cookies.get(AUTH_COOKIE_NAME)?.value;
@@ -28,17 +34,17 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith('/api/admin/')) {
     if (!session || session.role !== 'admin') {
-      return NextResponse.json({ error: 'Admin authentication required' }, { status: 401 });
+      return withNoIndex(NextResponse.json({ error: 'Admin authentication required' }, { status: 401 }));
     }
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   if (session) {
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   if (pathname.startsWith('/api/')) {
-    return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+    return withNoIndex(NextResponse.json({ error: 'Authentication required' }, { status: 401 }));
   }
 
   const loginUrl = request.nextUrl.clone();
@@ -48,7 +54,7 @@ export async function middleware(request: NextRequest) {
   if (nextPath && nextPath !== '/') {
     loginUrl.searchParams.set('next', nextPath);
   }
-  return NextResponse.redirect(loginUrl, 307);
+  return withNoIndex(NextResponse.redirect(loginUrl, 307));
 }
 
 export const config = {
